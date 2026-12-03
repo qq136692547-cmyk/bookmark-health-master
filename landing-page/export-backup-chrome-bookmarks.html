@@ -6,9 +6,9 @@
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
+    gtag('set', 'cookie_domain', 'none');
     gtag('js', new Date());
-
-    gtag('config', 'G-E242MNXMRD');
+    gtag('config', 'G-E242MNXMRD', { cookie_domain: 'none' });
   </script>
 
   <meta charset="UTF-8">
@@ -29,9 +29,66 @@
   <meta property="og:description" content="Lossless one-click atomic undo. Restores bookmarks to their exact parent folder and index position without duplicates.">
   <meta property="og:image" content="https://bhm.geoscore.help/assets/twitter-card.png">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Backup & Restore Chrome Bookmarks Safely (Atomic Time-Machine)">
+  <meta name="twitter:description" content="Lossless one-click atomic undo. Restores bookmarks to their exact parent folder and index position without duplicates.">
+  <meta name="twitter:image" content="https://bhm.geoscore.help/assets/twitter-card.png">
 
   <link rel="icon" type="image/png" href="assets/icon-128.png">
   <link rel="stylesheet" href="styles.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "Backup & Restore Chrome Bookmarks Safely (Atomic Undo Time-Machine)",
+        "description": "Never fear losing bookmarks again. Automatic Netscape HTML backups, sibling-anchor index tracking, and 1-click lossless rollback before every cleanup.",
+        "url": "https://bhm.geoscore.help/export-backup-chrome-bookmarks",
+        "datePublished": "2026-11-10T08:00:00Z",
+        "dateModified": "2026-12-02T18:45:00Z",
+        "image": "https://bhm.geoscore.help/assets/03-time-machine-undo.png",
+        "author": {
+          "@type": "Organization",
+          "name": "BHM-PRO Core Architecture Team",
+          "url": "https://bhm.geoscore.help/"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Bookmark Health Master",
+          "url": "https://bhm.geoscore.help/",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://bhm.geoscore.help/assets/icon-128.png"
+          }
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://bhm.geoscore.help/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Blog & Guides",
+            "item": "https://bhm.geoscore.help/blog"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Backup & Recovery Guide",
+            "item": "https://bhm.geoscore.help/export-backup-chrome-bookmarks"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
 </head>
 <body>
   <div class="ambient-glow"></div>
@@ -79,7 +136,7 @@
         Traditional cleaners simply delete URLs. If you make a mistake, there is no undo button in Chrome's native bookmark manager.
       </p>
       <p style="color: #cbd5e1; font-size: 0.95rem; line-height: 1.7; margin-bottom: 14px;">
-        <strong>BHM-PRO's Move Journal Engine:</strong> Before every single batch quarantine or reorganization action, BHM-PRO records a cryptographically hashed delta journal capturing:
+        <strong>BHM-PRO's Move Journal Engine:</strong> Before every single batch quarantine or reorganization action, BHM-PRO records an append-only Move Journal in local storage (<code>chrome.storage.local</code>) capturing:
       </p>
       <ul style="color: #cbd5e1; font-size: 0.95rem; line-height: 1.8; padding-left: 20px;">
         <li>Exact original parent folder ID and title hierarchy.</li>
@@ -92,7 +149,7 @@
     <div style="background: rgba(15, 23, 42, 0.8); border: 1px solid rgba(51, 65, 85, 0.8); border-radius: 14px; padding: 24px; margin-bottom: 32px;">
       <h2 style="font-size: 1.3rem; color: #f8fafc; margin-bottom: 12px;">1-Click Lossless In-Place Rollback</h2>
       <p style="color: #cbd5e1; font-size: 0.95rem; line-height: 1.7;">
-        Made a mistake or changed your mind? Simply navigate to Tab 3 (Time Machine Snapshots) and click <strong>Rollback</strong>. In less than 150 milliseconds, every single moved bookmark is transported back to its exact original slot without generating duplicate folders.
+        Made a mistake or changed your mind? Simply navigate to Tab 3 (Time Machine Snapshots) and click <strong>Rollback</strong>. With a single click, every moved bookmark is transported back to its exact original slot in ascending index order without generating duplicate folders.
       </p>
     </div>
 

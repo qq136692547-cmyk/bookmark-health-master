@@ -6,9 +6,9 @@
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
+    gtag('set', 'cookie_domain', 'none');
     gtag('js', new Date());
-
-    gtag('config', 'G-E242MNXMRD');
+    gtag('config', 'G-E242MNXMRD', { cookie_domain: 'none' });
   </script>
 
   <meta charset="UTF-8">
@@ -20,9 +20,9 @@
   <meta name="description" content="The privacy-first Chrome extension that detects broken 404 bookmarks with DNS-over-HTTPS diagnostics, auto-clusters 16 Cloud & Dev Ecosystems, and provides atomic undo snapshots.">
   <meta name="keywords" content="bookmark manager, chrome extension, broken link checker, dead link finder, 404 checker, bookmark cleaner, DoH diagnostics, 16 Cloud & Dev Ecosystems, privacy first, local first">
   <meta name="author" content="BHM-PRO Team">
-  <meta name="dateModified" content="2026-11-26T00:00:00Z">
-  <meta name="last-modified" content="2026-11-26T00:00:00Z">
-  <meta property="article:modified_time" content="2026-11-26T00:00:00Z">
+  <meta name="dateModified" content="2026-12-02T18:45:00Z">
+  <meta name="last-modified" content="2026-12-02T18:45:00Z">
+  <meta property="article:modified_time" content="2026-12-02T18:45:00Z">
   <meta property="article:published_time" content="2026-11-10T08:00:00Z">
   <link rel="canonical" href="https://bhm.geoscore.help/">
 
@@ -109,11 +109,6 @@
             "priceCurrency": "USD"
           }
         ],
-        "aggregateRating": {
-          "@type": "AggregateRating",
-          "ratingValue": "5.0",
-          "reviewCount": "128"
-        },
         "description": "Privacy-first Chrome extension for dead link audits with DoH diagnostics, 16 Cloud & Dev Ecosystems auto-clustering, and atomic undo snapshots."
       },
       {
@@ -132,7 +127,7 @@
             "name": "How does the DNS-over-HTTPS (DoH) diagnostic work?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Many anti-bot systems (like Cloudflare Turnstile or Akamai) return 403 or 503 HTTP errors to browser probes, making active websites look dead. BHM-PRO performs a secondary DoH lookup directly against Cloudflare (1.1.1.1) and Google (8.8.8.8) to verify if the domain still resolves at the DNS level. Only genuine dead links (such as NXDOMAIN or true 404s) are flagged."
+              "text": "Many anti-bot systems (like Cloudflare Turnstile or Akamai) return 403 or 429 errors to naive HEAD probes, making active websites look dead. BHM-PRO follows failed HEAD checks with a credentials-omitted Range: bytes=0-100 GET probe (automatically shielding 401/403/429 WAF challenges and flagging 5xx as temporary server errors), and on network or DNS failures queries Cloudflare (1.1.1.1) DoH to confirm NXDOMAIN versus timeouts. Only genuine dead links (NXDOMAIN or Range-GET confirmed 404/410s) are flagged."
             }
           },
           {
@@ -148,7 +143,7 @@
             "name": "Can I use my Lifetime Buyout license on multiple computers?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes! Your Lifetime Buyout license is valid for all personal Chrome browser profiles and computers (Mac, Windows, Linux) that you personally own and operate."
+              "text": "Yes! Your Pro Lifetime Buyout license covers up to 3 personal Chrome browser activations across computers (Mac, Windows, Linux) that you personally own and operate. Need 5 independent seats for a team? Choose the 5-Seat Team Pack ($39)."
             }
           },
           {
@@ -177,8 +172,7 @@
     "description": "High-performance, privacy-first local browser extensions for power users and software developers.",
     "sameAs": [
       "https://github.com/qq136692547-cmyk/bookmark-health-master",
-      "https://chromewebstore.google.com/detail/nomieaphhhhhikklfhmhhjcdgicaikgn",
-      "https://twitter.com/bhm_pro"
+      "https://chromewebstore.google.com/detail/nomieaphhhhhikklfhmhhjcdgicaikgn"
     ],
     "contactPoint": {
       "@type": "ContactPoint",
@@ -226,7 +220,7 @@
         "@type": "HowToStep",
         "position": 2,
         "name": "Verify DoH NXDOMAIN Dead Links",
-        "text": "Review flagged links. BHM-PRO verifies DNS NXDOMAIN via Cloudflare and Google to prevent falsely deleting active sites behind anti-bot WAFs."
+        "text": "Review flagged links. BHM-PRO shields 401/403/429 WAF gates via Range-GET (bytes=0-100) and verifies DNS NXDOMAIN via Cloudflare (1.1.1.1) DoH on network errors to prevent falsely deleting active sites."
       },
       {
         "@type": "HowToStep",
@@ -246,10 +240,11 @@
     "headline": "Dual-Stage DoH Dead Link Diagnostics & Local-First Chrome Extension Architecture",
     "description": "Technical analysis on eliminating false positives behind Cloudflare WAFs using DNS-over-HTTPS fallback and atomic sibling-anchor rollback.",
     "datePublished": "2026-11-10T08:00:00Z",
-    "dateModified": "2026-11-26T00:00:00Z",
+    "dateModified": "2026-12-02T18:45:00Z",
     "author": {
-      "@type": "Person",
-      "name": "BHM-PRO Core Architecture Team"
+      "@type": "Organization",
+      "name": "BHM-PRO Core Architecture Team",
+      "url": "https://bhm.geoscore.help/"
     },
     "publisher": {
       "@type": "Organization",
@@ -402,7 +397,7 @@
               <span class="sim-val" id="simScannedVal">1,248</span>
             </div>
             <div class="sim-stat">
-              <span class="sim-label" data-i18n="demo.statDead">Dead Links (404/DoH):</span>
+              <span class="sim-label" data-i18n="demo.statDead">Dead 404s Detected:</span>
               <span class="sim-val sim-val-dead" id="simDeadVal">0</span>
             </div>
             <div class="sim-stat">
@@ -562,7 +557,7 @@
           <ul class="comparison-list">
             <li>
               <span>✅</span>
-              <div data-i18n-html="comp.good1"><strong>Dual-Stage DoH Verification:</strong> Validates DNS transport via Cloudflare (1.1.1.1) and Google (8.8.8.8) to distinguish genuine NXDOMAIN dead links from WAF blocks.</div>
+              <div data-i18n-html="comp.good1"><strong>Multi-Stage DoH Verification:</strong> Shields 401/403/429 WAF blocks via Range: bytes=0-100 GET and validates DNS transport via Cloudflare (1.1.1.1) DoH on network errors to distinguish genuine NXDOMAIN dead links from timeouts.</div>
             </li>
             <li>
               <span>✅</span>
@@ -608,7 +603,7 @@
         <div class="tab-content">
           <h3 data-i18n="feat.tab1Title">Dual-Stage DNS-over-HTTPS (DoH) Prober</h3>
           <p data-i18n="feat.tab1Desc">
-            When a bookmark link fails to respond, traditional tools immediately declare it "dead". BHM-PRO triggers a secondary diagnostic handshake through Cloudflare and Google DoH endpoints to check if the authoritative domain still exists.
+            When a bookmark link fails an initial HEAD check, traditional tools immediately declare it "dead". BHM-PRO retries with a Range: bytes=0-100 GET probe (shielding 401/403/429 WAF gates) and triggers a Cloudflare DoH (1.1.1.1) lookup on network/DNS errors to check if the domain still resolves.
           </p>
           <ul class="tab-feature-bullets">
             <li data-i18n="feat.tab1Bullet1">🎯 Filters out temporary network dropouts and aggressive WAF bot challenges.</li>
@@ -630,7 +625,7 @@
             Tired of hunting for the AWS Console, Google Cloud Run, GitHub Repo, or Cloudflare DNS settings buried in bookmarks? BHM-PRO uses regex heuristics to identify official platforms and group them into pristine ecosystem folders.
           </p>
           <ul class="tab-feature-bullets">
-            <li data-i18n="feat.tab2Bullet1">⚡ Ecosystems: AWS, Google, Microsoft, Cloudflare, GitHub, Apple, Meta, ByteDance, Vercel, Supabase, OpenAI, Anthropic, and more.</li>
+            <li data-i18n="feat.tab2Bullet1">⚡ Ecosystems: AWS, Google, Microsoft (Azure &amp; GitHub), Cloudflare, Apple, Meta, ByteDance, NVIDIA, Huawei, Alibaba, Tencent, Baidu, Xiaomi, JD.com, OpenAI, and Anthropic (plus Custom Domain Rules).</li>
             <li data-i18n="feat.tab2Bullet2">⚡ Smart subdomain mapping: accurately differentiates public documentation from tenant apps via Longest-Suffix Specificity.</li>
             <li data-i18n="feat.tab2Bullet3">⚡ Protected Folder Whitelists, Default Loose-Root Safe Scope &amp; Personal Custom Domain Rules — never scrambles your existing folders.</li>
           </ul>
@@ -665,7 +660,7 @@
         <div class="tab-content">
           <h3 data-i18n="feat.tab4Title">Sibling-Anchor Atomic Rollback Journal</h3>
           <p data-i18n="feat.tab4Desc">
-            Never fear reorganizing or cleaning bookmarks again. Every batch action taken in BHM-PRO creates a cryptographic delta snapshot in your browser's private local storage.
+            Never fear reorganizing or cleaning bookmarks again. Every batch action taken in BHM-PRO creates a timestamped Move Journal and Netscape HTML snapshot in your browser's private local storage.
           </p>
           <ul class="tab-feature-bullets">
             <li data-i18n="feat.tab4Bullet1">⏳ Restores exact index positions, parent folder IDs, and sibling hierarchy.</li>
@@ -722,8 +717,8 @@
           <div class="arch-icon">
             <svg width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
           </div>
-          <h4 data-i18n="arch.card2Title">Zero Telemetry Architecture</h4>
-          <p data-i18n="arch.card2Desc">BHM-PRO has no telemetry collectors, analytics beacons, or remote logging servers. Your bookmark names, folder structures, and web history never leave your computer.</p>
+          <h4 data-i18n="arch.card2Title">Zero Telemetry &amp; RFC 1918 Intranet Fuse</h4>
+          <p data-i18n="arch.card2Desc">BHM-PRO has no telemetry collectors, analytics beacons, or remote logging servers. Your bookmark names, folder structures, and web history never leave your computer. Prober automatically shields RFC 1918 private subnets from SSRF.</p>
         </div>
 
         <div class="arch-card">
@@ -760,27 +755,27 @@
           <ul class="plan-features">
             <li>
               <svg width="18" height="18" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
-              <span data-i18n="price.freePerk1">Full scan & audit report (zero risk)</span>
+              <span data-i18n="price.freePerk1">Full scan &amp; audit report</span>
             </li>
             <li>
               <svg width="18" height="18" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
-              <span data-i18n="price.freePerk2">Dual-stage DoH link verification</span>
+              <span data-i18n="price.freePerk2">Dual-stage DoH check</span>
             </li>
             <li>
               <svg width="18" height="18" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
-              <span data-i18n="price.freePerk3">RFC1918 intranet & /logout protection</span>
+              <span data-i18n="price.freePerk3">RFC1918 &amp; /logout shielding</span>
             </li>
             <li>
               <svg width="18" height="18" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
-              <span data-i18n="price.freePerk4">Chrome SidePanel visual search</span>
+              <span data-i18n="price.freePerk4">Basic SidePanel search</span>
             </li>
             <li>
               <svg width="18" height="18" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
-              <span data-i18n="price.freePerk5">Mandatory pre-action Netscape HTML backup</span>
+              <span data-i18n="price.freePerk5">Mandatory pre-action HTML backup export</span>
             </li>
             <li>
               <svg width="18" height="18" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
-              <span data-i18n="price.freePerk6">Manual review & cleanup preview (up to 20 items)</span>
+              <span data-i18n="price.freePerk6">Manual review &amp; cleanup quarantine (up to 10 items; +50 bonus via Health Report)</span>
             </li>
           </ul>
           <a href="https://chromewebstore.google.com/detail/nomieaphhhhhikklfhmhhjcdgicaikgn" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-block" data-i18n="price.freeBtn">
@@ -793,7 +788,7 @@
         <div class="pricing-card featured">
           <div class="ribbon" data-i18n="price.ltdRibbon">Most Popular · Early Bird</div>
           <h3 class="plan-name" data-i18n="price.ltdName">Pro Lifetime</h3>
-          <p class="plan-desc" data-i18n="price.ltdDesc">Perpetual license for developers, power users, and researchers.</p>
+          <p class="plan-desc" data-i18n="price.ltdDesc">Everything in Free, plus unlimited 1-click automation for power users.</p>
           <div class="plan-price">
             <span class="strike-price" data-i18n="price.ltdStrike">$29</span>
             <span class="currency" data-i18n="price.ltdCurrency">$</span>
@@ -803,11 +798,11 @@
           <ul class="plan-features">
             <li>
               <svg width="18" height="18" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
-              <span data-i18n-html="price.ltdPerk1"><strong>Unlimited</strong> 1-click bulk quarantine & deduplication</span>
+              <span data-i18n-html="price.ltdPerk1"><strong>Unlimited</strong> 1-click bulk quarantine &amp; exact URL deduplication</span>
             </li>
             <li>
               <svg width="18" height="18" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
-              <span data-i18n-html="price.ltdPerk2"><strong>16 Cloud & Dev Ecosystems</strong> auto-clustering</span>
+              <span data-i18n-html="price.ltdPerk2"><strong>16 Ecosystems + Protected Folders + Custom Domain Rules</strong></span>
             </li>
             <li>
               <svg width="18" height="18" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
@@ -838,13 +833,13 @@
 
         <!-- Tier 3: Team / Power Pack -->
         <div class="pricing-card">
-          <div class="ribbon team-ribbon" data-i18n="price.teamRibbon">Team & Enterprise · 5 Seats</div>
+          <div class="ribbon team-ribbon" data-i18n="price.teamRibbon">Best for Work &amp; Reimbursement</div>
           <h3 class="plan-name" data-i18n="price.teamName">Team / Power Pack</h3>
-          <p class="plan-desc" data-i18n="price.teamDesc">Shared firepower for engineering teams, agencies, and research labs.</p>
+          <p class="plan-desc" data-i18n="price.teamDesc">Everything in Pro Lifetime, designed for engineering teams and business expensing.</p>
           <div class="plan-price">
             <span class="currency" data-i18n="price.teamCurrency">$</span>
             <span class="amount" data-i18n="price.teamAmount">39</span>
-            <span class="period" data-i18n="price.teamPeriod">/ 5 licenses</span>
+            <span class="period" data-i18n="price.teamPeriod">/ 5 license keys</span>
           </div>
           <ul class="plan-features">
             <li>
@@ -894,19 +889,19 @@
 
       <!-- Anti-Subscription Micro-FAQ -->
       <div class="pricing-micro-faq">
-        <h4 class="pricing-micro-faq-title" data-i18n="price.faqTitle">Anti-Subscription Guarantees</h4>
+        <h4 class="pricing-micro-faq-title" data-i18n="price.faqTitle">Pricing &amp; Anti-Subscription FAQ</h4>
         <div class="pricing-micro-faq-grid">
           <div class="pricing-micro-faq-item">
             <h5 data-i18n="price.faq1Q">Why a one-time payment instead of a subscription?</h5>
-            <p data-i18n="price.faq1A">Because BHM-PRO executes 100% inside your browser. We don't run expensive background servers or harvest your data, so there's no ongoing server bill to pass along to you. Pay once, own it forever.</p>
+            <p data-i18n="price.faq1A">Because BHM-PRO runs 100% locally with zero cloud servers to maintain, we don't charge monthly rent. Your bookmarks live on your device, not our servers. Pay once, own it forever.</p>
           </div>
           <div class="pricing-micro-faq-item">
             <h5 data-i18n="price.faq2Q">How does offline licensing work? Does it phone home?</h5>
-            <p data-i18n="price.faq2A">Your activation key is an offline Ed25519 cryptographic token. The extension verifies it locally using a public key with zero outbound telemetry or license check pingbacks.</p>
+            <p data-i18n="price.faq2A">BHM-PRO verifies your Ed25519 digital signature entirely in your browser using our embedded public key in milliseconds. Zero telemetry, zero external server calls, 100% offline.</p>
           </div>
           <div class="pricing-micro-faq-item">
             <h5 data-i18n="price.faq3Q">What if it doesn't save me hours of cleanup?</h5>
-            <p data-i18n="price.faq3A">We offer a no-questions-asked 14-day money-back guarantee. Just reply to your Gumroad receipt email or reach out to support, and your purchase will be refunded immediately.</p>
+            <p data-i18n="price.faq3A">We offer a hassle-free 14-day 100% money-back guarantee. If you are not satisfied, email bhm@geoscore.help with your Order ID for an immediate, full refund.</p>
           </div>
         </div>
       </div>
@@ -1012,7 +1007,7 @@
             <svg class="faq-icon" width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
           </button>
           <div class="faq-answer">
-            <p data-i18n-html="faq.a2">Many anti-bot systems (like Cloudflare Turnstile or Akamai) return 403 or 503 HTTP errors to browser probes, making active websites look dead. BHM-PRO performs a secondary DoH lookup directly against Cloudflare (1.1.1.1) and Google (8.8.8.8) to verify if the domain still resolves at the DNS level. Only genuine dead links (such as NXDOMAIN or true 404s) are flagged.</p>
+            <p data-i18n-html="faq.a2">Many anti-bot systems (like Cloudflare Turnstile or Akamai) return 403 or 429 errors to naive HEAD probes, making active websites look dead. BHM-PRO follows failed HEAD checks with a credentials-omitted Range: bytes=0-100 GET probe (automatically shielding 401/403/429 WAF challenges and flagging 5xx as temporary server errors), and on network or DNS failures queries Cloudflare (1.1.1.1) DoH to confirm NXDOMAIN versus timeouts. Only genuine dead links (NXDOMAIN or Range-GET confirmed 404/410s) are flagged.</p>
           </div>
         </div>
 
@@ -1032,7 +1027,7 @@
             <svg class="faq-icon" width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
           </button>
           <div class="faq-answer">
-            <p data-i18n-html="faq.a4">Yes! Your Lifetime Buyout license is valid for all personal Chrome browser profiles and computers (Mac, Windows, Linux) that you personally own and operate.</p>
+            <p data-i18n-html="faq.a4">Yes! Your Pro Lifetime Buyout license covers up to 3 personal Chrome browser activations across computers (Mac, Windows, Linux) that you personally own and operate. Need 5 independent seats for a team? Choose the 5-Seat Team Pack ($39).</p>
           </div>
         </div>
 
@@ -1134,7 +1129,7 @@
             <strong>About BHM-PRO:</strong> Bookmark Health Master is an open-core, 100% local-first browser extension engineered by L.D. Studio. We build privacy-respecting developer utilities designed to eliminate cloud tracking, prevent data loss, and empower knowledge workers worldwide.
           </p>
           <p style="margin-top: 8px; font-size: 0.8rem; color: #64748b;">
-            <time datetime="2026-11-26">Published: November 10, 2026 &bull; Last Modified: November 26, 2026</time> &bull; Version 2.2.0 (Chrome MV3)
+            <time datetime="2026-12-02">Published: November 10, 2026 &bull; Last Modified: December 2, 2026</time> &bull; Version 2.2.0 (Chrome MV3)
           </p>
         </div>
 

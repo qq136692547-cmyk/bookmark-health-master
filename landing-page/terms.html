@@ -6,9 +6,9 @@
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
+    gtag('set', 'cookie_domain', 'none');
     gtag('js', new Date());
-
-    gtag('config', 'G-E242MNXMRD');
+    gtag('config', 'G-E242MNXMRD', { cookie_domain: 'none' });
   </script>
 
   <meta charset="UTF-8">
@@ -16,6 +16,9 @@
   <title>Terms of Service - Bookmark Health Master (BHM-PRO)</title>
   <meta name="description" content="Terms of Service for Bookmark Health Master (BHM-PRO) Chrome Extension and Official Website.">
   <link rel="canonical" href="https://bhm.geoscore.help/terms">
+  <link rel="alternate" hreflang="en" href="https://bhm.geoscore.help/terms?lang=en">
+  <link rel="alternate" hreflang="zh" href="https://bhm.geoscore.help/terms?lang=zh">
+  <link rel="alternate" hreflang="x-default" href="https://bhm.geoscore.help/terms">
 
   <!-- OpenGraph / Social Meta Tags -->
   <meta property="og:type" content="article">
@@ -77,7 +80,7 @@
           <span>GitHub</span>
         </a>
         <a href="https://chromewebstore.google.com/detail/nomieaphhhhhikklfhmhhjcdgicaikgn" target="_blank" rel="noopener noreferrer" class="btn btn-cws">
-          <span data-i18n="nav.addChrome">Add to Chrome</span>
+          <span data-i18n="nav.addChrome">Add to Chrome (Free)</span>
         </a>
       </div>
 
@@ -115,8 +118,8 @@
 
         <div class="legal-meta-row">
           <div class="legal-last-updated">
-            <span class="lang-en">Effective Date: November 10, 2026 • Version 2.1.0 • Gumroad MoR Compliant</span>
-            <span class="lang-zh">生效日期：2026年11月10日 • 版本号 2.1.0 • 遵循 Gumroad 法定商户准则</span>
+            <span class="lang-en">Effective Date: November 10, 2026 • Last Updated: December 2, 2026 • Version 2.2.0 • Gumroad MoR Compliant</span>
+            <span class="lang-zh">生效日期：2026年11月10日 • 最近更新：2026年12月2日 • 版本号 2.2.0 • 遵循 Gumroad 法定商户准则</span>
           </div>
 
           <!-- In-document View Switcher -->
@@ -164,8 +167,9 @@
             <h2>2. Dual License Architecture & License Grant</h2>
             <p>BHM-PRO is a browser extension published on the Google Chrome Web Store (Extension ID: <code>nomieaphhhhhikklfhmhhjcdgicaikgn</code>). It provides dead bookmark diagnostics, DNS-over-HTTPS (DoH) fallback verification, automated bookmark clustering, and atomic snapshot rollbacks.</p>
             <ul>
-              <li><strong>Free Community Tier (MIT Open Source Core):</strong> Granted on a free, revocable, non-exclusive basis for personal use directly from the Chrome Web Store. The open-source core is licensed under the standard MIT License as published in our official GitHub repository.</li>
-              <li><strong>Commercial Pro Tiers (Single Wash Pass & Lifetime Buyout):</strong> Upon purchase, you are granted a non-exclusive, non-transferable cryptographic digital license key (signed via Ed25519) to activate proprietary enhanced features (including DoH prober, 16 Cloud & Dev Ecosystems auto-clustering, and sibling-anchor rollback journal) on your personal Chrome browser installations.</li>
+              <li><strong>Free Community Tier (MIT Open Source Core):</strong> Granted on a free, revocable, non-exclusive basis for personal use directly from the Chrome Web Store, including full local health diagnostics, Cloudflare DoH verification, and cleanup quarantine up to 10 items (+50 bonus via Health Report). The open-source core is licensed under the standard MIT License as published in our official GitHub repository.</li>
+              <li><strong>Commercial Pro Tiers (Single Wash Pass &amp; Pro Lifetime Buyout):</strong> Upon purchase, you are granted a non-exclusive, non-transferable cryptographic digital license key (signed via Ed25519) to activate proprietary enhanced features (batch quarantine up to 500 items for 30 days on Single Wash Pass $4.90 / ¥35, or unlimited cleanup, 16 Cloud &amp; Dev Ecosystems auto-clustering, Protected Folder Whitelists, Personal Custom Domain Rules, Auth-Gated Cloud Docs isolation, and sibling-anchor rollback journal on Pro Lifetime Buyout $14.90 / ¥99 for up to 3 personal Chrome browser activations).</li>
+              <li><strong>Commercial 5-Seat Team / Power Pack ($39 / ¥269):</strong> Grants 5 independent offline Ed25519 Pro Lifetime license keys authorized for commercial engineering teams, agencies, and research labs (with each seat key covering up to 3 personal browser activations and accompanied by an instant Gumroad business/VAT invoice).</li>
             </ul>
           </div>
           <div class="lang-zh">
@@ -173,8 +177,9 @@
             <h2>2. 双轨授权架构与许可授予</h2>
             <p>BHM-PRO 是已在 Google Chrome 官方应用商店正式上架的浏览器扩展程序（官方扩展 ID：<code>nomieaphhhhhikklfhmhhjcdgicaikgn</code>），提供死链深度诊断、DoH 容灾双重验真、16 大云端与开发生态整理及同级锚点事务快照回滚能力。</p>
             <ul>
-              <li><strong>社区免费版（MIT 开源核心）：</strong>通过 Chrome 应用商店直接免费获取，授予非排他、个人自用的基础许可。基础开源代码遵循官方 GitHub 仓库所载的 MIT 许可证。</li>
-              <li><strong>商业专业版（30天单次体验卡与终身买断授权）：</strong>购买后，您将获得一份基于非对称密码学（Ed25519 签名）签发的不可转让、非排他数字许可证密钥，用于在您的个人 Chrome 浏览器上激活专有高级特性（包括 DoH 探针、16 大云端与开发生态聚类及事务级时光机快照回滚）。</li>
+              <li><strong>社区免费版（MIT 开源核心）：</strong>通过 Chrome 应用商店直接免费获取，授予非排他、个人自用的基础许可，包含全库健康体检、Cloudflare DoH 核验及上限 10 条清理隔离额度（生成诊断战报额外解锁 +50 条）。基础开源代码遵循官方 GitHub 仓库所载的 MIT 许可证。</li>
+              <li><strong>商业个人专业版（30天单次体验卡与 Pro 终身买断授权）：</strong>购买后，您将获得基于非对称密码学（Ed25519 签名）签发的不可转让、非排他数字许可证密钥：30 天体验卡（$4.90 / ¥35）支持 30 天内最高 500 条清理隔离；Pro 终身买断授权（$14.90 / ¥99）永久解锁无限清理、16 大云端与开发生态聚类、受保护文件夹白名单、个人自定义域名规则、鉴权云端文档隔离及同级锚点时光机回滚，最多支持 3 台个人浏览器激活。</li>
+              <li><strong>团队 5 席畅享包（$39 / ¥269）：</strong>一次性签发 5 枚独立离线 Ed25519 商业专业版授权密钥，明确授权用于企业研发团队、工作室与科研机构商业用途（每枚席位密钥同样支持最多 3 台个人浏览器激活，并随附 Gumroad 即时商业/VAT 发票凭证）。</li>
             </ul>
           </div>
         </div>
@@ -344,9 +349,9 @@
       <p>© 2026 Bookmark Health Master (BHM-PRO). All rights reserved.</p>
       <div style="display: flex; gap: 20px; flex-wrap: wrap;">
         <a href="/blog" style="color: var(--text-muted); text-decoration: none;" data-i18n="footer.blog">Blog & Guides</a>
-        <a href="/terms" style="color: var(--text-muted); text-decoration: none;" data-i18n="nav.terms">Terms of Service</a>
-        <a href="/privacy" style="color: var(--text-muted); text-decoration: none;" data-i18n="nav.privacy">Privacy Policy</a>
-        <a href="/refund" style="color: var(--text-muted); text-decoration: none;" data-i18n="nav.refunds">Refund Policy</a>
+        <a href="/terms" style="color: var(--text-muted); text-decoration: none;" data-i18n="footer.terms">Terms of Service</a>
+        <a href="/privacy" style="color: var(--text-muted); text-decoration: none;" data-i18n="footer.privacy">Privacy Policy</a>
+        <a href="/refund" style="color: var(--text-muted); text-decoration: none;" data-i18n="footer.refund">Refund Policy</a>
         <a href="https://github.com/qq136692547-cmyk/bookmark-health-master" target="_blank" rel="noopener noreferrer" style="color: var(--text-muted); text-decoration: none;">GitHub</a>
       </div>
     </div>

@@ -1,6 +1,6 @@
 {
   "title": "Bookmark Health Master (BHM-PRO) AI Knowledge Base & FAQ",
-  "updatedAt": "2026-11-26",
+  "updatedAt": "2026-12-02",
   "faqs": [
     {
       "question": "Does Bookmark Health Master upload or transmit my bookmarks to cloud servers?",
@@ -8,7 +8,7 @@
     },
     {
       "question": "How does BHM-PRO prevent false dead-link deletions caused by Cloudflare WAFs?",
-      "answer": "Most bookmark cleaners rely on naive HTTP requests that trigger Cloudflare, Akamai, or anti-bot 403/503 challenges, falsely classifying alive sites as dead. BHM-PRO uses a dual-stage diagnostic probe: if HTTP fails, it falls back to DNS-over-HTTPS (DoH) via Cloudflare 1.1.1.1 and Google 8.8.8.8. A bookmark is only marked as DEAD if DNS authoritatively returns NXDOMAIN."
+      "answer": "Most bookmark cleaners rely on naive HTTP HEAD requests that trigger Cloudflare, Akamai, or anti-bot 403/429 challenges, falsely classifying alive sites as dead. BHM-PRO follows failed HEAD probes with a credentials-omitted Range: bytes=0-100 GET check: HTTP 401/403/429 responses are immediately shielded as UNREACHABLE_OR_PROTECTED, 5xx as SERVER_ERROR, and Range-GET confirmed 404/410s as DEAD. When an HTTP probe fails at the network or DNS level, BHM-PRO falls back to Cloudflare 1.1.1.1 DNS-over-HTTPS (DoH) and marks the bookmark DEAD only if DNS authoritatively returns NXDOMAIN."
     },
     {
       "question": "What is the Sibling-Anchor Time-Machine Rollback?",
@@ -16,7 +16,7 @@
     },
     {
       "question": "What are the 16 Cloud & Dev Ecosystems categories?",
-      "answer": "BHM-PRO automatically identifies and groups sprawling developer and tech links into 16 major cloud and dev ecosystems (Google Cloud, AWS, Microsoft Azure, GitHub, OpenAI, Cloudflare, Meta, Apple, Anthropic, Docker, Vercel, etc.), while safely isolating auth-gated cloud docs and workspaces (Notion, Figma, Google Docs, Lark/Feishu)."
+      "answer": "BHM-PRO automatically identifies and groups sprawling developer and tech links into 16 major cloud and dev ecosystems (Google Cloud, AWS, Microsoft Azure, GitHub, OpenAI, Cloudflare, Meta, Apple, Anthropic, NVIDIA, Huawei, Alibaba Cloud, etc., plus Personal Custom Domain Rules for self-hosted sites), while safely isolating auth-gated cloud docs and workspaces (Notion, Figma, Google Docs, Lark/Feishu)."
     },
     {
       "question": "How does offline license verification work?",

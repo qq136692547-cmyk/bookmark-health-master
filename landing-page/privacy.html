@@ -6,9 +6,9 @@
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
+    gtag('set', 'cookie_domain', 'none');
     gtag('js', new Date());
-
-    gtag('config', 'G-E242MNXMRD');
+    gtag('config', 'G-E242MNXMRD', { cookie_domain: 'none' });
   </script>
 
   <meta charset="UTF-8">
@@ -16,6 +16,9 @@
   <title>Privacy Policy - Bookmark Health Master (BHM-PRO)</title>
   <meta name="description" content="Strict zero-telemetry local-first commitment. All bookmark audits and actions remain in your browser sandbox.">
   <link rel="canonical" href="https://bhm.geoscore.help/privacy">
+  <link rel="alternate" hreflang="en" href="https://bhm.geoscore.help/privacy?lang=en">
+  <link rel="alternate" hreflang="zh" href="https://bhm.geoscore.help/privacy?lang=zh">
+  <link rel="alternate" hreflang="x-default" href="https://bhm.geoscore.help/privacy">
 
   <!-- OpenGraph / Social Meta Tags -->
   <meta property="og:type" content="article">
@@ -77,7 +80,7 @@
           <span>GitHub</span>
         </a>
         <a href="https://chromewebstore.google.com/detail/nomieaphhhhhikklfhmhhjcdgicaikgn" target="_blank" rel="noopener noreferrer" class="btn btn-cws">
-          <span data-i18n="nav.addChrome">Add to Chrome</span>
+          <span data-i18n="nav.addChrome">Add to Chrome (Free)</span>
         </a>
       </div>
 
@@ -115,8 +118,8 @@
 
         <div class="legal-meta-row">
           <div class="legal-last-updated">
-            <span class="lang-en">Last Updated: November 10, 2026 • Manifest V3 Compliant • Zero Telemetry</span>
-            <span class="lang-zh">最近更新：2026年11月10日 • 遵循 Chrome MV3 规范 • 严格零遥测</span>
+            <span class="lang-en">Last Updated: December 2, 2026 • Manifest V3 Compliant • Zero Extension Telemetry</span>
+            <span class="lang-zh">最近更新：2026年12月2日 • 遵循 Chrome MV3 规范 • 扩展本体严格零遥测</span>
           </div>
 
           <!-- In-document View Switcher -->
@@ -149,22 +152,24 @@
         <div class="legal-pair">
           <div class="lang-en">
             <span class="lang-badge lang-badge-en">EN</span>
-            <h2>1. Information We Do NOT Collect</h2>
-            <p>Unlike cloud-based bookmark aggregators, BHM-PRO operates with zero remote telemetry:</p>
+            <h2>1. Information We Do NOT Collect &amp; Website Analytics Disclosure</h2>
+            <p>Unlike cloud-based bookmark aggregators, the BHM-PRO Chrome extension operates with zero remote telemetry:</p>
             <ul>
               <li><strong>No Bookmark Synchronizing:</strong> Your bookmarks remain strictly inside your browser's native SQLite storage (<code>chrome.bookmarks</code>). We operate zero remote user bookmark databases.</li>
-              <li><strong>No Analytics or Trackers:</strong> We do not embed Google Analytics, Mixpanel, Segment, Hotjar, or any user tracking SDKs within the extension or official landing page.</li>
-              <li><strong>No Browsing Fingerprinting:</strong> No tracking cookies, device canvas fingerprinting, or browsing activity profiling.</li>
+              <li><strong>Zero Telemetry Inside the Extension:</strong> The Chrome extension itself embeds zero Google Analytics, Mixpanel, Segment, Hotjar, or third-party tracking SDKs, and sends zero analytics beacons.</li>
+              <li><strong>Official Website Analytics (<code>bhm.geoscore.help</code> only):</strong> Our public marketing website uses <strong>Google Analytics 4 (<code>G-E242MNXMRD</code>)</strong> and <strong>Cloudflare Web Analytics</strong> solely to measure aggregated page views and checkout CTA engagement. GA4 may set first-party measurement cookies (<code>_ga</code> / <code>_ga_*</code>) strictly on <code>bhm.geoscore.help</code>, while Cloudflare Web Analytics is cookieless. These web-page metrics never run inside the extension and never access your bookmarks or browsing history.</li>
+              <li><strong>No Browsing Fingerprinting:</strong> The extension performs zero device canvas fingerprinting or browsing activity profiling.</li>
             </ul>
           </div>
           <div class="lang-zh">
             <span class="lang-badge lang-badge-zh">中文</span>
-            <h2>1. 我们绝不收集的隐私信息</h2>
-            <p>与依赖云端同步的传统书签清理工具截然不同，BHM-PRO 坚持纯粹的零遥测原则：</p>
+            <h2>1. 我们绝不收集的隐私信息与官网统计披露</h2>
+            <p>与依赖云端同步的传统书签清理工具截然不同，BHM-PRO Chrome 扩展程序本体坚持纯粹的零遥测原则：</p>
             <ul>
               <li><strong>无云端同步与存储：</strong>您的所有书签数据均严格保存在本地浏览器的原生 SQLite 存储区（<code>chrome.bookmarks</code>）。我们不设立任何远程书签云端数据库。</li>
-              <li><strong>无埋点与跟踪代码：</strong>扩展程序本体及官方落地页绝不集成 Google Analytics、Mixpanel、Segment、Hotjar 或任何第三方用户画像追踪 SDK。</li>
-              <li><strong>无设备指纹与浏览追踪：</strong>不使用跟踪 Cookie、不生成 Canvas 硬件指纹、不对您的日常网络浏览行为进行任何形式的分析与留存。</li>
+              <li><strong>扩展本体严格零遥测：</strong>Chrome 扩展程序内部绝不集成 Google Analytics、Mixpanel、Segment、Hotjar 或任何第三方用户画像追踪 SDK，不发送任何遥测信标。</li>
+              <li><strong>官方网站流量统计（仅限 <code>bhm.geoscore.help</code> 网页）：</strong>我们的公开宣传官网使用 <strong>Google Analytics 4（<code>G-E242MNXMRD</code>）</strong> 与 <strong>Cloudflare Web Analytics</strong> 统计网页访问量与购买按钮点击转化数据。GA4 仅在 <code>bhm.geoscore.help</code> 域名下写入第一方统计 Cookie（<code>_ga</code> / <code>_ga_*</code>），Cloudflare Web Analytics 采用无 Cookie 模式。该统计仅作用于公开官网页面，绝不会运行在扩展程序内部，也绝不接触您的任何书签数据或浏览历史。</li>
+              <li><strong>无设备指纹与浏览追踪：</strong>扩展程序绝不生成 Canvas 硬件指纹，也不对您的日常网络浏览行为进行任何形式的分析与留存。</li>
             </ul>
           </div>
         </div>
@@ -201,7 +206,7 @@
             <span class="lang-badge lang-badge-en">EN</span>
             <h2>3. How Local Features Operate & Dual-Stage DoH</h2>
             <ul>
-              <li><strong>Dead Link Probing:</strong> HTTP HEAD/GET probes are executed directly by your browser. When DNS-over-HTTPS (DoH) diagnostics is enabled, only the bare Fully Qualified Domain Name (FQDN, e.g. <code>example.com</code>) is queried via public Cloudflare (<code>1.1.1.1</code>) or Google (<code>8.8.8.8</code>) DoH endpoints to distinguish NXDOMAIN (deregistered domains) from server rate limits. Full paths, query strings, and fragments are NEVER transmitted.</li>
+              <li><strong>Dead Link Probing:</strong> HTTP HEAD and <code>Range: bytes=0-100</code> GET probes execute directly in your browser with <code>credentials: 'omit'</code>. HTTP <code>401</code>/<code>403</code>/<code>429</code> responses are shielded as protected, while confirmed <code>404</code>/<code>410</code> responses on Range-GET are marked dead. When a probe encounters a network or DNS connection error, only the bare domain hostname (FQDN, e.g. <code>example.com</code>) is queried via Cloudflare's public DoH endpoint (<code>https://cloudflare-dns.com/dns-query</code> / <code>1.1.1.1</code>) to distinguish NXDOMAIN (deregistered domains) from timeouts or blocks. Full paths, query strings, cookies, and fragments are NEVER transmitted.</li>
               <li><strong>16 Cloud & Dev Ecosystems Organization:</strong> Pattern matching and clustering algorithms run entirely in-memory within the Chrome SidePanel / Extension background service worker.</li>
               <li><strong>Atomic Undo Snapshots:</strong> Snapshots and rollback journals are stored exclusively in your browser's private <code>chrome.storage.local</code> partition.</li>
             </ul>
@@ -210,7 +215,7 @@
             <span class="lang-badge lang-badge-zh">中文</span>
             <h2>3. 本地功能运行原理与双阶段 DoH 探针机制</h2>
             <ul>
-              <li><strong>死链状态探测：</strong>HTTP HEAD/GET 探针直接由您的本地浏览器发起。当启用 DNS-over-HTTPS (DoH) 辅助诊断时，仅会将裸域名（FQDN，例如 <code>example.com</code>）提交至公开权威的 Cloudflare (<code>1.1.1.1</code>) 或 Google (<code>8.8.8.8</code>) DoH 服务端以鉴别域名是否注销（NXDOMAIN），绝不传输完整 URL 路径、查询参数（Query）或身份 Token。</li>
+              <li><strong>死链状态探测：</strong>HTTP HEAD 与 <code>Range: bytes=0-100</code> GET 探针直接由您的本地浏览器以 <code>credentials: 'omit'</code> 无凭据模式发起。HTTP <code>401</code>/<code>403</code>/<code>429</code> 将被自动保护，Range-GET 确认的 <code>404</code>/<code>410</code> 判定为死链；仅在遭遇网络/DNS 连接异常时，才会将裸域名（FQDN，例如 <code>example.com</code>）提交至公开的 Cloudflare DoH 服务端（<code>https://cloudflare-dns.com/dns-query</code> / <code>1.1.1.1</code>）以鉴别域名是否注销（NXDOMAIN），绝不传输完整 URL 路径、查询参数、Cookie 或身份标识。</li>
               <li><strong>16 大云端与开发生态整理：</strong>归类与正则启发式算法完全在 Chrome 侧边栏（SidePanel）及 Service Worker 内存中本地运行，无需任何外部分析接口。</li>
               <li><strong>同级锚点原子级快照回滚：</strong>所有历史事务日志与撤销快照均完全密封于您本地浏览器的私有存储区 <code>chrome.storage.local</code> 中。</li>
             </ul>
@@ -274,23 +279,29 @@
           <div class="lang-en">
             <span class="lang-badge lang-badge-en">EN</span>
             <h2>6. Chrome Permissions Justification</h2>
-            <p>BHM-PRO strictly adheres to the principle of least privilege, requesting only the minimal permissions required to function:</p>
+            <p>BHM-PRO strictly adheres to the principle of least privilege, requesting only the minimal permissions declared in <code>manifest.json</code>:</p>
             <ul>
-              <li><code>bookmarks</code>: Required to read, audit, organize, and restore your bookmarks.</li>
-              <li><code>storage</code>: Required to save local undo journals and your Pro activation status locally.</li>
+              <li><code>bookmarks</code>: Required to read, audit, organize, quarantine, and restore your bookmarks.</li>
+              <li><code>storage</code> &amp; <code>unlimitedStorage</code>: Required to persist local undo journals (Move Journals), Netscape HTML backup snapshots, and offline Pro activation state in <code>chrome.storage.local</code> without quota truncation.</li>
               <li><code>sidePanel</code>: Required to display the official Chrome SidePanel interface.</li>
-              <li><code>declarativeNetRequest</code>: Utilized during link health checks to strip Origin and Referer request headers, shielding your browsing privacy from checked hosts.</li>
+              <li><code>activeTab</code>: Used strictly when you click "Bookmark Current Page" in the SidePanel to read the current tab's title and URL without requesting broad background browsing permissions.</li>
+              <li><code>alarms</code>: Required to manage Service Worker keepalive cycles during active scans and perform periodic hygiene cleanup of stale temporary probe rules.</li>
+              <li><code>declarativeNetRequest</code>: Used strictly during active user-initiated health scans via temporary session rules (<code>updateSessionRules</code>) to strip the <code>Origin</code> request header exclusively on probe requests sent by the extension to bookmarked domains, without monitoring or altering normal tab browsing.</li>
+              <li><code>optional_host_permissions</code> (<code>*://*/*</code>): Never requested at installation; dynamically requested only when you explicitly start a health scan so your browser can dispatch low-overhead <code>HEAD</code> / <code>Range-GET</code> probes locally.</li>
             </ul>
           </div>
           <div class="lang-zh">
             <span class="lang-badge lang-badge-zh">中文</span>
             <h2>6. Chrome 扩展权限最小化合规声明</h2>
-            <p>BHM-PRO 严格遵循最小权限原则（Least Privilege），仅申请实现核心功能所不可或缺的权限项：</p>
+            <p>BHM-PRO 严格遵循最小权限原则（Least Privilege），仅申请 <code>manifest.json</code> 中实现核心功能所必需的权限项：</p>
             <ul>
-              <li><code>bookmarks</code>：用于读取书签元数据、诊断死链状态、执行生态聚类归纳及快照回滚写入。</li>
-              <li><code>storage</code>：用于在本地沙箱保存历史撤销事务日志及离线专业版激活凭据。</li>
+              <li><code>bookmarks</code>：用于读取书签元数据、诊断死链状态、执行生态聚类归纳、安全隔离及快照回滚写入。</li>
+              <li><code>storage</code> 与 <code>unlimitedStorage</code>：用于在本地沙箱 <code>chrome.storage.local</code> 中可靠持久化存储历史撤销事务日志（Move Journals）、Netscape HTML 备份快照及离线专业版激活状态。</li>
               <li><code>sidePanel</code>：用于唤起并展示 Google Chrome 原生侧边栏常驻工作台。</li>
-              <li><code>declarativeNetRequest</code>：仅用于在死链探查期间动态剔除请求头中的 Origin 和 Referer，防止目标站点获取您的浏览上下文。</li>
+              <li><code>activeTab</code>：仅在您于侧边栏主动点击“收藏当前页”时读取当前活动标签页的标题与网址，绝不申请后台全网浏览权限。</li>
+              <li><code>alarms</code>：用于在主动扫描期间维持 Service Worker 调度心跳并定期巡检清理异常残留的临时会话探测规则。</li>
+              <li><code>declarativeNetRequest</code>：仅在用户主动发起书签健康体检期间，通过会话级临时规则（<code>updateSessionRules</code>）针对扩展自身发往待测书签域名的探测请求移除 <code>Origin</code> 请求头，扫描结束或中断立即卸载，绝不监控或修改普通网页浏览流量。</li>
+              <li><code>optional_host_permissions</code>（<code>*://*/*</code>）：安装时绝不索取；仅在用户明确点击开始健康扫描时按需动态申请，用于由本地浏览器直接发起轻量 <code>HEAD</code> / <code>Range-GET</code> 连通性探测。</li>
             </ul>
           </div>
         </div>
@@ -344,9 +355,9 @@
       <p>© 2026 Bookmark Health Master (BHM-PRO). All rights reserved.</p>
       <div style="display: flex; gap: 20px; flex-wrap: wrap;">
         <a href="/blog" style="color: var(--text-muted); text-decoration: none;" data-i18n="footer.blog">Blog & Guides</a>
-        <a href="/terms" style="color: var(--text-muted); text-decoration: none;" data-i18n="nav.terms">Terms of Service</a>
-        <a href="/privacy" style="color: var(--text-muted); text-decoration: none;" data-i18n="nav.privacy">Privacy Policy</a>
-        <a href="/refund" style="color: var(--text-muted); text-decoration: none;" data-i18n="nav.refunds">Refund Policy</a>
+        <a href="/terms" style="color: var(--text-muted); text-decoration: none;" data-i18n="footer.terms">Terms of Service</a>
+        <a href="/privacy" style="color: var(--text-muted); text-decoration: none;" data-i18n="footer.privacy">Privacy Policy</a>
+        <a href="/refund" style="color: var(--text-muted); text-decoration: none;" data-i18n="footer.refund">Refund Policy</a>
         <a href="https://github.com/qq136692547-cmyk/bookmark-health-master" target="_blank" rel="noopener noreferrer" style="color: var(--text-muted); text-decoration: none;">GitHub</a>
       </div>
     </div>

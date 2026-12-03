@@ -104,19 +104,19 @@ function showCheckoutFallback(priceId, reason) {
   if (existing) existing.remove();
 
   const safeReason = escapeHtml(reason || (isZh ? '支付结算组件未能正常初始化浮层模式。' : 'The payment checkout library could not initialize overlay mode.'));
-  const title = isZh ? '支付网关安全提醒' : 'Payment Gateway Notice';
-  const stepsTitle = isZh ? '推荐排查与解决步骤：' : 'Recommended Next Steps:';
-  const step1 = isZh
+  const safeTitle = escapeHtml(isZh ? '支付网关安全提醒' : 'Payment Gateway Notice');
+  const safeStepsTitle = escapeHtml(isZh ? '推荐排查与解决步骤：' : 'Recommended Next Steps:');
+  const safeStep1Html = isZh
     ? '如果您开启了广告拦截插件 (如 uBlock Origin, Brave Shields, AdGuard)，请对本站暂时放行后刷新页面。'
     : 'If you use an ad-blocker (uBlock Origin, Brave Shields, AdGuard), please pause it for this page and refresh.';
-  const step2 = isZh
+  const safeStep2 = escapeHtml(isZh
     ? '请确保浏览器未禁用第三方 Cookie 或跨域结算安全框架。'
-    : 'Ensure cookies and cross-origin frames are allowed for payment checkout.';
-  const step3 = isZh
+    : 'Ensure cookies and cross-origin frames are allowed for payment checkout.');
+  const safeStep3Html = isZh
     ? '或者直接发送邮件至 <a href="mailto:bhm@geoscore.help?subject=BHM-PRO%20购买协助" style="color: #60a5fa; text-decoration: underline;">bhm@geoscore.help</a> 获取人工优先结算协助。'
     : 'Or directly email us at <a href="mailto:bhm@geoscore.help?subject=BHM-PRO%20Purchase%20Assistance" style="color: #60a5fa; text-decoration: underline;">bhm@geoscore.help</a> for immediate priority checkout assistance.';
-  const closeBtn = isZh ? '关闭' : 'Close';
-  const refreshBtn = isZh ? '刷新页面' : 'Refresh Page';
+  const safeCloseBtn = escapeHtml(isZh ? '关闭' : 'Close');
+  const safeRefreshBtn = escapeHtml(isZh ? '刷新页面' : 'Refresh Page');
 
   const modal = document.createElement('div');
   modal.className = 'checkout-fallback-modal';
@@ -135,7 +135,7 @@ function showCheckoutFallback(priceId, reason) {
       <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px;">
         <div style="display: flex; align-items: center; gap: 10px;">
           <span style="font-size: 28px;">🛡️</span>
-          <h3 style="font-size: 20px; font-weight: 700; color: #60a5fa; margin: 0;">${title}</h3>
+          <h3 style="font-size: 20px; font-weight: 700; color: #60a5fa; margin: 0;">${safeTitle}</h3>
         </div>
         <button onclick="this.closest('.checkout-fallback-modal').remove()" style="background: none; border: none; color: #94a3b8; font-size: 24px; cursor: pointer; padding: 4px;">&times;</button>
       </div>
@@ -143,16 +143,16 @@ function showCheckoutFallback(priceId, reason) {
         ${safeReason}
       </p>
       <div style="background: #0f172a; border: 1px solid #334155; border-radius: 10px; padding: 16px; margin-bottom: 20px;">
-        <h4 style="font-size: 13px; text-transform: uppercase; letter-spacing: 0.05em; color: #38bdf8; margin-bottom: 8px;">${stepsTitle}</h4>
+        <h4 style="font-size: 13px; text-transform: uppercase; letter-spacing: 0.05em; color: #38bdf8; margin-bottom: 8px;">${safeStepsTitle}</h4>
         <ul style="padding-left: 20px; margin: 0; color: #94a3b8; font-size: 13px; line-height: 1.7;">
-          <li>${step1}</li>
-          <li>${step2}</li>
-          <li>${step3}</li>
+          <li>${safeStep1Html}</li>
+          <li>${safeStep2}</li>
+          <li>${safeStep3Html}</li>
         </ul>
       </div>
       <div style="display: flex; gap: 12px; justify-content: flex-end;">
-        <button onclick="this.closest('.checkout-fallback-modal').remove()" style="background: #334155; color: #fff; border: none; padding: 10px 20px; border-radius: 8px; font-weight: 600; cursor: pointer;">${closeBtn}</button>
-        <button onclick="location.reload()" style="background: #2563eb; color: #fff; border: none; padding: 10px 20px; border-radius: 8px; font-weight: 600; cursor: pointer;">${refreshBtn}</button>
+        <button onclick="this.closest('.checkout-fallback-modal').remove()" style="background: #334155; color: #fff; border: none; padding: 10px 20px; border-radius: 8px; font-weight: 600; cursor: pointer;">${safeCloseBtn}</button>
+        <button onclick="location.reload()" style="background: #2563eb; color: #fff; border: none; padding: 10px 20px; border-radius: 8px; font-weight: 600; cursor: pointer;">${safeRefreshBtn}</button>
       </div>
     </div>
   `;
@@ -246,15 +246,15 @@ function showSuccessNotification(orderId, email) {
   const safeOrderId = escapeHtml(orderId);
   const safeEmail = escapeHtml(email);
 
-  const title = isZh ? '🎉 支付成功！' : '🎉 Payment Successful!';
-  const desc = isZh
+  const safeTitle = escapeHtml(isZh ? '🎉 支付成功！' : '🎉 Payment Successful!');
+  const safeDescHtml = isZh
     ? `感谢您升级至 BHM-PRO！您的 Ed25519 数字授权密钥已经铸造完成，并已同步发送至 <strong>${safeEmail || '您的邮箱'}</strong>。`
     : `Thank you for upgrading to BHM-PRO! Your Ed25519 digital license key has been minted and will be sent to <strong>${safeEmail || 'your email'}</strong>.`;
-  const orderLabel = isZh ? '订单编号: ' : 'Order ID: ';
-  const lookupHint = isZh
+  const safeOrderLabel = escapeHtml(isZh ? '订单编号: ' : 'Order ID: ');
+  const safeLookupHint = escapeHtml(isZh
     ? '您也可以在下方自助找回模块中直接提取密钥。'
-    : 'You can also retrieve your license immediately below using your Order ID and Email.';
-  const btnText = isZh ? '我知道了' : 'Got It';
+    : 'You can also retrieve your license immediately below using your Order ID and Email.');
+  const safeBtnText = escapeHtml(isZh ? '我知道了' : 'Got It');
 
   const modal = document.createElement('div');
   modal.className = 'payment-success-modal-overlay';
@@ -271,11 +271,11 @@ function showSuccessNotification(orderId, email) {
   modal.innerHTML = `
     <div style="background: #1e293b; border: 1px solid #10b981; border-radius: 16px; padding: 32px; max-width: 500px; text-align: center; color: #fff; box-shadow: 0 25px 60px rgba(0,0,0,0.7);">
       <div style="font-size: 40px; margin-bottom: 12px;">🎉</div>
-      <h3 style="font-size: 22px; font-weight: 800; margin-bottom: 8px; color: #34d399;">${title}</h3>
-      <p style="color: #94a3b8; font-size: 14px; margin-bottom: 16px;">${desc}</p>
-      ${safeOrderId ? `<div style="background: #0f172a; border: 1px solid #334155; padding: 12px; border-radius: 8px; font-family: monospace; font-size: 13px; margin-bottom: 20px; word-break: break-all;">${orderLabel}${safeOrderId}</div>` : ''}
-      <p style="color: #cbd5e1; font-size: 13px; margin-bottom: 20px;">${lookupHint}</p>
-      <button onclick="this.closest('.payment-success-modal-overlay').remove()" style="background: #2563eb; color: #fff; border: none; padding: 10px 24px; border-radius: 8px; font-weight: 700; cursor: pointer;">${btnText}</button>
+      <h3 style="font-size: 22px; font-weight: 800; margin-bottom: 8px; color: #34d399;">${safeTitle}</h3>
+      <p style="color: #94a3b8; font-size: 14px; margin-bottom: 16px;">${safeDescHtml}</p>
+      ${safeOrderId ? `<div style="background: #0f172a; border: 1px solid #334155; padding: 12px; border-radius: 8px; font-family: monospace; font-size: 13px; margin-bottom: 20px; word-break: break-all;">${safeOrderLabel}${safeOrderId}</div>` : ''}
+      <p style="color: #cbd5e1; font-size: 13px; margin-bottom: 20px;">${safeLookupHint}</p>
+      <button onclick="this.closest('.payment-success-modal-overlay').remove()" style="background: #2563eb; color: #fff; border: none; padding: 10px 24px; border-radius: 8px; font-weight: 700; cursor: pointer;">${safeBtnText}</button>
     </div>
   `;
   document.body.appendChild(modal);
@@ -332,57 +332,57 @@ async function handleLicenseLookup(e) {
       resultBox.className = 'lookup-result success';
 
       if (Array.isArray(data.licenseKeys) && data.licenseKeys.length > 1) {
-        const teamTitle = isZh
+        const safeTeamTitle = escapeHtml(isZh
           ? `✅ 团队包授权密钥查询成功（共 ${data.licenseKeys.length} 枚独立席位）：`
-          : `✅ Team Pack Licenses Retrieved (${data.licenseKeys.length} Independent Seats):`;
-        const copySeatText = isZh ? '📋 复制' : '📋 Copy';
-        const copyAllText = isZh
+          : `✅ Team Pack Licenses Retrieved (${data.licenseKeys.length} Independent Seats):`);
+        const safeCopySeatText = escapeHtml(isZh ? '📋 复制' : '📋 Copy');
+        const safeCopyAllText = escapeHtml(isZh
           ? `📋 一键复制全部 ${data.licenseKeys.length} 枚密钥`
-          : `📋 Copy All ${data.licenseKeys.length} Keys`;
-        const tierHint = isZh
+          : `📋 Copy All ${data.licenseKeys.length} Keys`);
+        const safeTierHintHtml = isZh
           ? `授权版本: <strong>${safeTier}</strong> • 每位团队成员使用独立席位密钥粘贴至 BHM-PRO 即可激活。`
           : `Tier: <strong>${safeTier}</strong> • Assign one independent seat key per team member to activate BHM-PRO.`;
 
-        const keysHtml = data.licenseKeys.map((rawKey, idx) => {
+        const safeKeysHtml = data.licenseKeys.map((rawKey, idx) => {
           const safeSeatKey = escapeHtml(rawKey);
-          const seatLabel = isZh ? `席位 #${idx + 1}` : `Seat #${idx + 1}`;
+          const safeSeatLabel = escapeHtml(isZh ? `席位 #${idx + 1}` : `Seat #${idx + 1}`);
           return `
             <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; background: rgba(0,0,0,0.5); padding: 8px 10px; border-radius: 6px; margin: 6px 0; border: 1px solid rgba(16,185,129,0.3);">
               <div style="min-width: 0; flex: 1;">
-                <span style="display: inline-block; font-size: 11px; font-weight: 700; color: #38bdf8; margin-bottom: 2px;">${escapeHtml(seatLabel)}</span>
+                <span style="display: inline-block; font-size: 11px; font-weight: 700; color: #38bdf8; margin-bottom: 2px;">${safeSeatLabel}</span>
                 <div style="word-break: break-all; font-family: monospace; font-size: 12px; color: #6ee7b7;">${safeSeatKey}</div>
               </div>
-              <button type="button" data-key="${safeSeatKey}" onclick="copyLicenseKeyToClipboard(this, this.getAttribute('data-key'))" style="flex-shrink: 0; background: #2563eb; color: #fff; border: none; padding: 6px 12px; border-radius: 6px; font-weight: 600; cursor: pointer; font-size: 12px;">${copySeatText}</button>
+              <button type="button" data-key="${safeSeatKey}" onclick="copyLicenseKeyToClipboard(this, this.getAttribute('data-key'))" style="flex-shrink: 0; background: #2563eb; color: #fff; border: none; padding: 6px 12px; border-radius: 6px; font-weight: 600; cursor: pointer; font-size: 12px;">${safeCopySeatText}</button>
             </div>
           `;
         }).join('');
 
         const safeAllKeys = escapeHtml(data.licenseKeys.join('\n'));
         resultBox.innerHTML = `
-          <strong>${teamTitle}</strong><br>
-          <div style="margin: 8px 0;">${keysHtml}</div>
+          <strong>${safeTeamTitle}</strong><br>
+          <div style="margin: 8px 0;">${safeKeysHtml}</div>
           <div style="display: flex; gap: 10px; align-items: center; margin-top: 10px; flex-wrap: wrap;">
-            <button type="button" data-key="${safeAllKeys}" onclick="copyLicenseKeyToClipboard(this, this.getAttribute('data-key'))" style="background: #2563eb; color: #fff; border: none; padding: 6px 14px; border-radius: 6px; font-weight: 600; cursor: pointer; font-size: 12px;">${copyAllText}</button>
-            <small style="color: #94a3b8;">${tierHint}</small>
+            <button type="button" data-key="${safeAllKeys}" onclick="copyLicenseKeyToClipboard(this, this.getAttribute('data-key'))" style="background: #2563eb; color: #fff; border: none; padding: 6px 14px; border-radius: 6px; font-weight: 600; cursor: pointer; font-size: 12px;">${safeCopyAllText}</button>
+            <small style="color: #94a3b8;">${safeTierHintHtml}</small>
           </div>
         `;
       } else {
         const primaryKey = data.licenseKey || data.licenseKeys[0];
         const safeKey = escapeHtml(primaryKey);
-        const successTitle = isZh ? '✅ 授权密钥查询成功：' : '✅ License Retrieved Successfully:';
-        const copyBtnText = isZh ? '📋 复制授权码' : '📋 Copy License Key';
-        const tierHint = isZh
+        const safeSuccessTitle = escapeHtml(isZh ? '✅ 授权密钥查询成功：' : '✅ License Retrieved Successfully:');
+        const safeCopyBtnText = escapeHtml(isZh ? '📋 复制授权码' : '📋 Copy License Key');
+        const safeTierHintHtml = isZh
           ? `授权版本: <strong>${safeTier}</strong> • 复制后粘贴至 BHM-PRO 侧边栏或大盘即可直接激活。`
           : `Tier: <strong>${safeTier}</strong> • Paste into BHM-PRO SidePanel or Dashboard to activate.`;
 
         resultBox.innerHTML = `
-          <strong>${successTitle}</strong><br>
+          <strong>${safeSuccessTitle}</strong><br>
           <div style="background: rgba(0,0,0,0.5); padding: 10px; border-radius: 6px; margin: 8px 0; word-break: break-all; font-family: monospace; font-size: 12px; color: #6ee7b7; border: 1px solid rgba(16,185,129,0.3);">
             ${safeKey}
           </div>
           <div style="display: flex; gap: 10px; align-items: center; margin-top: 8px; flex-wrap: wrap;">
-            <button type="button" data-key="${safeKey}" onclick="copyLicenseKeyToClipboard(this, this.getAttribute('data-key'))" style="background: #2563eb; color: #fff; border: none; padding: 6px 14px; border-radius: 6px; font-weight: 600; cursor: pointer; font-size: 12px;">${copyBtnText}</button>
-            <small style="color: #94a3b8;">${tierHint}</small>
+            <button type="button" data-key="${safeKey}" onclick="copyLicenseKeyToClipboard(this, this.getAttribute('data-key'))" style="background: #2563eb; color: #fff; border: none; padding: 6px 14px; border-radius: 6px; font-weight: 600; cursor: pointer; font-size: 12px;">${safeCopyBtnText}</button>
+            <small style="color: #94a3b8;">${safeTierHintHtml}</small>
           </div>
         `;
       }
@@ -787,7 +787,9 @@ function setupGA4Tracking() {
 
 // DOM Ready
 document.addEventListener('DOMContentLoaded', () => {
-  initPaddle();
+  if (PRIMARY_PAYMENT === 'paddle') {
+    initPaddle();
+  }
   setupTabs();
   setupFAQ();
   setupMobileMenu();

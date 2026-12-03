@@ -6,8 +6,9 @@
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
+    gtag('set', 'cookie_domain', 'none');
     gtag('js', new Date());
-    gtag('config', 'G-E242MNXMRD');
+    gtag('config', 'G-E242MNXMRD', { cookie_domain: 'none' });
   </script>
 
   <meta charset="UTF-8">
@@ -45,12 +46,12 @@
         "description": "Engineering comparison between Raindrop.io cloud bookmark SaaS ($28/yr) and Bookmark Health Master BHM-PRO ($14.90 lifetime, 100% local-first MV3 architecture, DoH dead link verification, and atomic rollback).",
         "url": "https://bhm.geoscore.help/raindrop-alternative-local-first",
         "datePublished": "2026-11-21T08:00:00Z",
-        "dateModified": "2026-11-21T08:00:00Z",
+        "dateModified": "2026-12-02T18:45:00Z",
         "image": "https://bhm.geoscore.help/assets/04-native-sidepanel.png",
         "author": {
-          "@type": "Person",
+          "@type": "Organization",
           "name": "BHM-PRO Core Architecture Team",
-          "jobTitle": "Principal Browser Systems Architect"
+          "url": "https://bhm.geoscore.help/"
         },
         "publisher": {
           "@type": "Organization",
@@ -189,7 +190,7 @@
             </tr>
             <tr>
               <td><strong>Cloudflare / WAF False Positives</strong></td>
-              <td>Eliminated via DoH cross-validation (1.1.1.1 &amp; 8.8.8.8) &amp; <code>credentials: 'omit'</code></td>
+              <td>Eliminated via Range-GET 401/403/429 WAF shielding, Cloudflare DoH cross-validation (1.1.1.1), &amp; <code>credentials: 'omit'</code></td>
               <td>Data-center IP crawlers frequently flagged by WAF bot challenges</td>
             </tr>
             <tr>
@@ -239,7 +240,7 @@
       </p>
       <ul>
         <li><strong>Dual-Stage DoH Dead Link Probing:</strong> Instead of trusting a single <code>403 Forbidden</code> from Cloudflare or Akamai, BHM-PRO runs a stateless probe (<code>credentials: 'omit'</code>) followed by an RFC 8484 DNS-over-HTTPS query to verify whether a domain is genuinely unregistered (<code>NXDOMAIN</code>).</li>
-        <li><strong>16 Cloud &amp; Dev Ecosystems Auto-Clustering:</strong> Deterministic regex heuristics sort scattered GitHub repos, AWS consoles, GCP services, Cloudflare zones, and Vercel deployments into clean folders in milliseconds—with zero external LLM calls.</li>
+        <li><strong>16 Cloud &amp; Dev Ecosystems Auto-Clustering:</strong> Deterministic regex heuristics sort scattered GitHub repos, AWS consoles, GCP services, Cloudflare zones, and OpenAI/Anthropic/NVIDIA hubs into clean folders in milliseconds—with zero external LLM calls.</li>
         <li><strong>Auth-Gated Cloud Docs Isolation:</strong> Collaborative links on Notion, Figma, Google Docs, and Lark/Feishu are automatically shielded from false 401/403 quarantine.</li>
         <li><strong>Atomic Time-Machine Rollback:</strong> Every batch cleanup exports a Netscape HTML backup and logs exact parent folder IDs and ascending zero-based sibling indices so 1-click undo restores your tree in-place without index drift.</li>
       </ul>

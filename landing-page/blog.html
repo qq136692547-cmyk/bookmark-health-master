@@ -6,8 +6,9 @@
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
+    gtag('set', 'cookie_domain', 'none');
     gtag('js', new Date());
-    gtag('config', 'G-E242MNXMRD');
+    gtag('config', 'G-E242MNXMRD', { cookie_domain: 'none' });
   </script>
 
   <meta charset="UTF-8">
@@ -49,14 +50,14 @@
   }
   </script>
 
-  <!-- Schema.org JSON-LD Structured Data: Person / Author Entity -->
+  <!-- Schema.org JSON-LD Structured Data: Organization / Author Entity -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "Person",
+    "@type": "Organization",
     "name": "BHM-PRO Core Architecture Team",
-    "jobTitle": "Principal Browser Systems Architect",
-    "worksFor": {
+    "url": "https://bhm.geoscore.help/",
+    "parentOrganization": {
       "@type": "Organization",
       "name": "L.D. Studio"
     }
@@ -72,11 +73,11 @@
     "description": "Comprehensive engineering guides covering Chrome 404 dead link detection with RFC 8484 DoH, 16 Cloud & Dev Ecosystems clustering, and 100% local-first privacy.",
     "url": "https://bhm.geoscore.help/blog",
     "datePublished": "2026-11-10T08:00:00Z",
-    "dateModified": "2026-11-26T00:00:00Z",
+    "dateModified": "2026-12-02T18:45:00Z",
     "author": {
-      "@type": "Person",
+      "@type": "Organization",
       "name": "BHM-PRO Core Architecture Team",
-      "jobTitle": "Principal Browser Systems Architect"
+      "url": "https://bhm.geoscore.help/"
     },
     "publisher": {
       "@type": "Organization",
@@ -97,7 +98,7 @@
         "name": "Why do standard bookmark checkers delete healthy bookmarks?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Standard checkers use simple HTTP HEAD probes that get blocked by Cloudflare or Akamai WAFs, triggering false 403/503 errors. BHM-PRO cross-validates with RFC 8484 DNS-over-HTTPS."
+          "text": "Standard checkers use simple HTTP HEAD probes that trigger Cloudflare or Akamai 403/429 WAF blocks or 503 challenges. BHM-PRO follows failed HEAD probes with Range: bytes=0-100 GET (shielding 401/403/429 and flagging 5xx as server errors) and verifies network/DNS failures via Cloudflare 1.1.1.1 DNS-over-HTTPS."
         }
       },
       {
@@ -167,13 +168,13 @@
             "description": "Learn how to find and clean broken 404 bookmarks in Google Chrome safely without false alarms from Cloudflare. 100% local-first prober with atomic rollback.",
             "url": "https://bhm.geoscore.help/clean-dead-chrome-bookmarks",
             "datePublished": "2026-11-10T08:00:00Z",
-            "dateModified": "2026-11-20T12:00:00Z",
+            "dateModified": "2026-12-02T18:45:00Z",
             "image": "https://bhm.geoscore.help/assets/01-health-scan-doh.png",
             "articleSection": "404 Cleaner & DNS Diagnostics",
             "timeRequired": "PT3M",
             "author": {
               "@type": "Organization",
-              "name": "BHM-PRO Architecture Team"
+              "name": "BHM-PRO Core Architecture Team"
             },
             "publisher": {
               "@type": "Organization",
@@ -191,13 +192,13 @@
             "description": "Auto-cluster GitHub, AWS, Google Cloud, Cloudflare, and Apple bookmarks into clean hierarchies without cloud data leakage. 100% local-first extension.",
             "url": "https://bhm.geoscore.help/organize-developer-bookmarks",
             "datePublished": "2026-11-10T08:00:00Z",
-            "dateModified": "2026-11-20T12:00:00Z",
+            "dateModified": "2026-12-02T18:45:00Z",
             "image": "https://bhm.geoscore.help/assets/02-16-titans-organizer.png",
             "articleSection": "Developer Tools & Ecosystem Clustering",
             "timeRequired": "PT4M",
             "author": {
               "@type": "Organization",
-              "name": "BHM-PRO Architecture Team"
+              "name": "BHM-PRO Core Architecture Team"
             },
             "publisher": {
               "@type": "Organization",
@@ -215,13 +216,13 @@
             "description": "Why uploading your private bookmarks to cloud databases is dangerous. Discover BHM-PRO's 100% local-first, zero-telemetry architecture with lifetime buyout.",
             "url": "https://bhm.geoscore.help/local-first-bookmark-manager",
             "datePublished": "2026-11-10T08:00:00Z",
-            "dateModified": "2026-11-20T12:00:00Z",
+            "dateModified": "2026-12-02T18:45:00Z",
             "image": "https://bhm.geoscore.help/assets/04-native-sidepanel.png",
             "articleSection": "Privacy Architecture & Cryptography",
             "timeRequired": "PT3M",
             "author": {
               "@type": "Organization",
-              "name": "BHM-PRO Architecture Team"
+              "name": "BHM-PRO Core Architecture Team"
             },
             "publisher": {
               "@type": "Organization",
@@ -239,13 +240,13 @@
             "description": "Never fear losing bookmarks again. Automatic Netscape HTML backups, sibling-anchor index tracking, and 1-click lossless rollback restored in ascending sequence.",
             "url": "https://bhm.geoscore.help/export-backup-chrome-bookmarks",
             "datePublished": "2026-11-10T08:00:00Z",
-            "dateModified": "2026-11-20T12:00:00Z",
+            "dateModified": "2026-12-02T18:45:00Z",
             "image": "https://bhm.geoscore.help/assets/03-time-machine-undo.png",
             "articleSection": "Data Safety & Time-Machine Rollback",
             "timeRequired": "PT3M",
             "author": {
               "@type": "Organization",
-              "name": "BHM-PRO Architecture Team"
+              "name": "BHM-PRO Core Architecture Team"
             },
             "publisher": {
               "@type": "Organization",
@@ -263,13 +264,13 @@
             "description": "Compare Raindrop.io ($28/yr cloud subscription) vs BHM-PRO ($14.90 one-time buyout, 100% local MV3 sandbox, DoH verification, and atomic rollback).",
             "url": "https://bhm.geoscore.help/raindrop-alternative-local-first",
             "datePublished": "2026-11-21T08:00:00Z",
-            "dateModified": "2026-11-21T08:00:00Z",
+            "dateModified": "2026-12-02T18:45:00Z",
             "image": "https://bhm.geoscore.help/assets/04-native-sidepanel.png",
             "articleSection": "Competitor Comparison & Local-First",
             "timeRequired": "PT4M",
             "author": {
               "@type": "Organization",
-              "name": "BHM-PRO Architecture Team"
+              "name": "BHM-PRO Core Architecture Team"
             },
             "publisher": {
               "@type": "Organization",
@@ -287,13 +288,13 @@
             "description": "Engineering breakdown of Cloudflare/Akamai WAF 403 false positives on naive HEAD requests, and BHM-PRO's Range-GET + credentials: 'omit' + RFC 8484 DoH fix.",
             "url": "https://bhm.geoscore.help/fix-cloudflare-403-bookmark-checkers",
             "datePublished": "2026-11-21T08:00:00Z",
-            "dateModified": "2026-11-21T08:00:00Z",
+            "dateModified": "2026-12-02T18:45:00Z",
             "image": "https://bhm.geoscore.help/assets/01-health-scan-doh.png",
             "articleSection": "WAF Diagnostics & RFC 8484 DoH",
             "timeRequired": "PT5M",
             "author": {
               "@type": "Organization",
-              "name": "BHM-PRO Architecture Team"
+              "name": "BHM-PRO Core Architecture Team"
             },
             "publisher": {
               "@type": "Organization",
@@ -311,13 +312,13 @@
             "description": "How engineering teams organize AWS, GitHub, GCP, and Notion bookmarks locally using 16 Cloud & Dev Ecosystems clustering and the $39 5-Seat Team Pack.",
             "url": "https://bhm.geoscore.help/chrome-bookmarks-for-developers",
             "datePublished": "2026-11-21T08:00:00Z",
-            "dateModified": "2026-11-21T08:00:00Z",
+            "dateModified": "2026-12-02T18:45:00Z",
             "image": "https://bhm.geoscore.help/assets/02-16-titans-organizer.png",
             "articleSection": "Cloud & Dev Team Workflows",
             "timeRequired": "PT4M",
             "author": {
               "@type": "Organization",
-              "name": "BHM-PRO Architecture Team"
+              "name": "BHM-PRO Core Architecture Team"
             },
             "publisher": {
               "@type": "Organization",
@@ -399,7 +400,7 @@
           <span>GitHub</span>
         </a>
         <a href="https://chromewebstore.google.com/detail/nomieaphhhhhikklfhmhhjcdgicaikgn" target="_blank" rel="noopener noreferrer" class="btn btn-cws">
-          <span data-i18n="nav.addChrome">Add to Chrome</span>
+          <span data-i18n="nav.addChrome">Add to Chrome (Free)</span>
         </a>
       </div>
 
@@ -415,7 +416,7 @@
   <main class="container" style="padding-top: 40px;">
     <!-- Breadcrumb -->
     <nav class="breadcrumb-nav" aria-label="Breadcrumb">
-      <a href="/" data-i18n="blog.backHome">Home</a>
+      <a href="/" data-i18n="nav.home">Home</a>
       <span class="breadcrumb-separator" aria-hidden="true">/</span>
       <span style="color: var(--text-main);">Blog &amp; Guides</span>
     </nav>
@@ -434,7 +435,7 @@
     <section class="blog-overview-section">
       <h2>Engineering Foundations of Bookmark Health Master (BHM-PRO)</h2>
       <p>
-        Modern web browsers manage thousands of accumulated URLs across personal, research, and professional workflows. Over 78% of power users accumulate bookmark libraries exceeding 2,000+ entries, leading to bookmark rot, broken internal routes, and high cognitive overhead. Bookmark Health Master (BHM-PRO) is engineered from the ground up to solve these structural challenges using 100% local, zero-telemetry browser runtime primitives. Rated 5.0 on Chrome Web Store user reviews and developer feedback, BHM-PRO delivers enterprise reliability without cloud subscription traps.
+        Modern web browsers manage thousands of accumulated URLs across personal, research, and professional workflows. Over 78% of power users accumulate bookmark libraries exceeding 2,000+ entries, leading to bookmark rot, broken internal routes, and high cognitive overhead. Bookmark Health Master (BHM-PRO) is engineered from the ground up to solve these structural challenges using 100% local, zero-telemetry browser runtime primitives. Built for privacy-conscious engineers and power users, BHM-PRO delivers enterprise-grade local reliability without cloud subscription traps.
       </p>
       <p>
         Unlike naive bookmark extension utilities that rely on simplistic HTTP HEAD requests or transmit sensitive intranet links to cloud analytics servers, BHM-PRO executes all operations inside the isolated Chrome Manifest V3 sandbox. Our technical documentation and open engineering guides dissect the cryptographic, algorithmic, and networking architecture that powers our production suite.
@@ -442,9 +443,9 @@
 
       <div class="blog-overview-grid">
         <div class="blog-pillar-item">
-          <h3>🩺 Dual-Stage RFC 8484 DoH</h3>
+          <h3>🩺 Multi-Stage Range-GET &amp; Cloudflare DoH</h3>
           <p>
-            Eliminates Cloudflare and Akamai WAF false positives. HTTP HEAD fallback directly queries Cloudflare (1.1.1.1) and Google (8.8.8.8) encrypted DNS endpoints to differentiate true NXDOMAIN expirations from anti-scraping rate limits.
+            Eliminates Cloudflare and Akamai WAF false positives. Failed HEAD checks fall back to Range: bytes=0-100 GET (shielding 401/403/429 challenges), while network/DNS errors query Cloudflare (1.1.1.1) DoH to differentiate true NXDOMAIN expirations from timeouts or edge blocks.
           </p>
         </div>
 
@@ -456,9 +457,9 @@
         </div>
 
         <div class="blog-pillar-item">
-          <h3>🛡️ 100% Local-First &amp; Zero Telemetry</h3>
+          <h3>🛡️ 100% Local-First &amp; Zero Extension Telemetry</h3>
           <p>
-            Zero external servers, zero telemetry SDKs, and zero tracking cookies. Web Crypto API Ed25519 digital signature verification guarantees perpetual offline license activation without cloud dependencies.
+            Inside the Chrome extension: zero external servers, zero telemetry SDKs, and zero tracking cookies. Web Crypto API Ed25519 digital signature verification guarantees perpetual offline license activation without cloud dependencies.
           </p>
         </div>
 
@@ -496,7 +497,7 @@
               Why naive HTTP checkers trigger Cloudflare 403 blocks and delete active bookmarks. Learn how BHM-PRO's dual-stage RFC8484 DoH prober verifies true NXDOMAIN dead links with atomic quarantine.
             </p>
             <div class="blog-card-footer">
-              <span style="font-size: 0.8rem; color: var(--text-dim);">By BHM-PRO Architecture Team</span>
+              <span style="font-size: 0.8rem; color: var(--text-dim);">By BHM-PRO Core Architecture Team</span>
               <a href="/clean-dead-chrome-bookmarks" class="btn btn-primary" style="padding: 8px 16px; font-size: 0.85rem;" data-i18n="blog.card1Btn">Read Guide →</a>
             </div>
           </div>
@@ -521,7 +522,7 @@
               How to auto-cluster 2,000+ scattered AWS, GitHub, GCP, and Cloudflare links into structured hierarchies while safeguarding dynamic Notion, Figma, and Google Docs.
             </p>
             <div class="blog-card-footer">
-              <span style="font-size: 0.8rem; color: var(--text-dim);">By BHM-PRO Architecture Team</span>
+              <span style="font-size: 0.8rem; color: var(--text-dim);">By BHM-PRO Core Architecture Team</span>
               <a href="/organize-developer-bookmarks" class="btn btn-primary" style="padding: 8px 16px; font-size: 0.85rem;" data-i18n="blog.card2Btn">Read Guide →</a>
             </div>
           </div>
@@ -546,7 +547,7 @@
               Private staging URLs, internal docs, and medical portals should never leave your browser sandbox. Explore BHM-PRO's zero-telemetry design and offline Ed25519 Web Crypto licensing.
             </p>
             <div class="blog-card-footer">
-              <span style="font-size: 0.8rem; color: var(--text-dim);">By BHM-PRO Architecture Team</span>
+              <span style="font-size: 0.8rem; color: var(--text-dim);">By BHM-PRO Core Architecture Team</span>
               <a href="/local-first-bookmark-manager" class="btn btn-primary" style="padding: 8px 16px; font-size: 0.85rem;" data-i18n="blog.card3Btn">Read Guide →</a>
             </div>
           </div>
@@ -571,7 +572,7 @@
               Eliminate the fear of accidental mass deletion. Sibling-anchor index tracking, Netscape HTML export, and 1-click lossless rollback restored in ascending sequence.
             </p>
             <div class="blog-card-footer">
-              <span style="font-size: 0.8rem; color: var(--text-dim);">By BHM-PRO Architecture Team</span>
+              <span style="font-size: 0.8rem; color: var(--text-dim);">By BHM-PRO Core Architecture Team</span>
               <a href="/export-backup-chrome-bookmarks" class="btn btn-primary" style="padding: 8px 16px; font-size: 0.85rem;" data-i18n="blog.card4Btn">Read Guide →</a>
             </div>
           </div>
@@ -596,7 +597,7 @@
               Head-to-head comparison between Raindrop.io ($28/yr cloud subscription) and BHM-PRO ($14.90 lifetime, 100% local MV3 sandbox, DoH validation, and atomic rollback).
             </p>
             <div class="blog-card-footer">
-              <span style="font-size: 0.8rem; color: var(--text-dim);">By BHM-PRO Architecture Team</span>
+              <span style="font-size: 0.8rem; color: var(--text-dim);">By BHM-PRO Core Architecture Team</span>
               <a href="/raindrop-alternative-local-first" class="btn btn-primary" style="padding: 8px 16px; font-size: 0.85rem;" data-i18n="blog.card5Btn">Read Guide →</a>
             </div>
           </div>
@@ -621,7 +622,7 @@
               Deep dive into Cloudflare/Akamai WAF blocks on naive HEAD requests, and how Range-GET fallback, credentials: 'omit', and DoH NXDOMAIN checks prevent false deletions.
             </p>
             <div class="blog-card-footer">
-              <span style="font-size: 0.8rem; color: var(--text-dim);">By BHM-PRO Architecture Team</span>
+              <span style="font-size: 0.8rem; color: var(--text-dim);">By BHM-PRO Core Architecture Team</span>
               <a href="/fix-cloudflare-403-bookmark-checkers" class="btn btn-primary" style="padding: 8px 16px; font-size: 0.85rem;" data-i18n="blog.card6Btn">Read Guide →</a>
             </div>
           </div>
@@ -646,7 +647,7 @@
               Standardize engineering bookmarks across 16 Cloud &amp; Dev Ecosystems, shield Auth-Gated Cloud Docs, and equip 5 engineers with the $39 Team Pack &amp; VAT invoice.
             </p>
             <div class="blog-card-footer">
-              <span style="font-size: 0.8rem; color: var(--text-dim);">By BHM-PRO Architecture Team</span>
+              <span style="font-size: 0.8rem; color: var(--text-dim);">By BHM-PRO Core Architecture Team</span>
               <a href="/chrome-bookmarks-for-developers" class="btn btn-primary" style="padding: 8px 16px; font-size: 0.85rem;" data-i18n="blog.card7Btn">Read Guide →</a>
             </div>
           </div>
@@ -693,7 +694,7 @@
             <li><a href="/#features" data-i18n="footer.features">Features</a></li>
             <li><a href="/#pricing" data-i18n="footer.pricing">Pricing Plans</a></li>
             <li><a href="/#license-lookup" data-i18n="footer.retrieve">Retrieve License</a></li>
-            <li><a href="/#about" data-i18n="footer.about">About Us</a></li>
+            <li><a href="/#about" data-i18n="footer.about">About BHM-PRO</a></li>
           </ul>
         </div>
 
@@ -759,7 +760,7 @@
             <strong>About BHM-PRO:</strong> Bookmark Health Master is an open-core, 100% local-first browser extension engineered by L.D. Studio. We build privacy-respecting developer utilities designed to eliminate cloud tracking, prevent data loss, and empower knowledge workers worldwide.
           </p>
           <p style="margin-top: 8px; font-size: 0.8rem; color: #64748b;">
-            <time datetime="2026-11-26">Published: November 10, 2026 &bull; Last Modified: November 26, 2026</time> &bull; Version 2.2.0 (Chrome MV3)
+            <time datetime="2026-12-02">Published: November 10, 2026 &bull; Last Modified: December 2, 2026</time> &bull; Version 2.2.0 (Chrome MV3)
           </p>
         </div>
 

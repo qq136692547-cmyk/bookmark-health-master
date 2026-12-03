@@ -27,14 +27,15 @@ Like many of you, my browser bookmarks accumulated over a decade into a chaotic 
 To fix this for myself, I built **Bookmark Health Master (BHM)** as a 100% local-first Chrome Extension (Manifest V3):
 
 ### Technical Innovations:
-- **Dual-Stage Dead Link Diagnostics**: When an HTTP probe fails or returns 403/503, BHM falls back to querying authoritative DNS over HTTPS (DoH via Cloudflare 1.1.1.1 and Google 8.8.8.8). A URL is only classified as DEAD if DNS returns `NXDOMAIN` (authoritatively non-existent or dropped domain). Otherwise, it is preserved as `UNREACHABLE_OR_PROTECTED`.
+- **Multi-Stage Dead Link Diagnostics**: Stage 1 `HEAD` falls back to Stage 2 `Range: bytes=0-100` `GET` (`credentials: 'omit'`), which shields `401`/`403`/`429` WAF/auth challenges directly as `UNREACHABLE_OR_PROTECTED`. When HTTP probing hits a network/TLS/DNS failure, Stage 3 queries **Cloudflare DNS-over-HTTPS (DoH via `1.1.1.1` / `cloudflare-dns.com`)** and only classifies a link as `DEAD` when DNS confirms `NXDOMAIN`.
+- **v2.2.0 Safe Scope & Folder Protection**: Defaults to *Loose Root Bookmarks Only* (`loose_only`), lets you lock existing folders via a **Protected Folder Whitelist**, supports **Personal Custom Domain Rules** with top priority, and performs exact URL deduplication while preserving semantic `?query` params and `#hash` fragments.
 - **RFC 1918 & Intranet Shielding**: Explicitly blocks requests to private IPv4 ranges, IPv6 unique locals, and pseudo-schemes (`javascript:`, `chrome:`, `file:`) to protect local network devices.
 - **DNR Session Isolation**: Dynamically installs DeclarativeNetRequest session rules to strip `Origin` and `Referer` headers from probe fetches, preventing probed origins from tracing background pings.
-- **Sibling-Anchor Time-Machine Rollback**: Rather than simple bulk moves that destroy folder indexing, operations record an append-only `MoveJournal` that rolls back in exact ascending index order with 100% positional fidelity.
-- **Zero Telemetry**: No analytics SDKs, no trackers, no external backend required for core scanning. Everything runs in the browser's local sandbox.
+- **Sibling-Anchor Time-Machine Rollback**: Rather than simple bulk moves that destroy folder indexing, operations record an append-only `MoveJournal` in `chrome.storage.local` that rolls back in exact ascending index order with 100% positional fidelity.
+- **Zero Extension Telemetry**: No analytics SDKs, no trackers, and no external backend inside the Chrome extension. Everything runs in the browser's local sandbox.
 
 ### Open-Core Architecture:
-The core scanning engine, DoH resolver, intranet shielding, and Netscape HTML backups are completely open source under the MIT license. For power users with massive bookmark trees, an optional Lifetime Buyout ($14.90) unlocks uncapped 16 Tech Titan clustering and perpetual undo journals.
+The core scanning engine, DoH resolver, intranet shielding, and Netscape HTML backups are open source under the MIT license. For power users with massive bookmark trees, an optional Lifetime Buyout ($14.90, up to 3 personal browsers) unlocks unlimited dead-link/duplicate cleanup, 16 Cloud & Dev Ecosystems clustering, and Custom Domain Rules (plus a $4.90 30-day Single Wash Pass and $39 5-Seat Team Pack).
 
 We also designed the license verification to be **100% offline**: digital tokens are verified client-side using `crypto.subtle.verify()` with an Ed25519 public key—zero phone-home heartbeats.
 
@@ -70,8 +71,9 @@ Almost every bookmark manager in the Chrome Web Store today suffers from one of 
 2. Their link checkers naively delete alive links because Cloudflare/WAFs return HTTP 403/503 to unauthenticated requests.
 
 ### How BHM is built:
-- **100% Local-First & Zero Telemetry**: Absolutely no telemetry, no Google Analytics, no PostHog, no tracking scripts. All data stays inside `chrome.storage.local`.
-- **Dual-Stage DoH Verification**: When an HTTP check encounters a bot block (403/503) or timeout, it queries DNS-over-HTTPS (DoH) via Cloudflare 1.1.1.1 and Google 8.8.8.8. It only flags a link as DEAD if DNS confirms an authoritative `NXDOMAIN`.
+- **100% Local-First & Zero Extension Telemetry**: Zero telemetry, zero Google Analytics, zero PostHog, and zero tracking scripts inside the Chrome extension. All bookmark data and undo journals stay inside `chrome.storage.local`.
+- **Multi-Stage WAF Shielding & DoH Verification**: Uses `HEAD` + `Range: bytes=0-100` `GET` (`credentials: 'omit'`) to protect `401`/`403`/`429` WAF/auth responses from false deletion, and queries **Cloudflare DNS-over-HTTPS (DoH `1.1.1.1`)** on network/DNS errors—only flagging a link as DEAD if DNS confirms an authoritative `NXDOMAIN`.
+- **Safe Reorganization (v2.2.0)**: Defaults to *Loose Root Only* (`loose_only`), supports a **Protected Folder Whitelist**, **Personal Custom Domain Rules**, and query/hash-preserving deduplication.
 - **Intranet SSRF Shielding**: Strict RFC 1918 validation blocks probes against internal IPs (`192.168.0.0/16`, `10.0.0.0/8`, `127.0.0.1`, etc.).
 - **Move Journal & Atomic Undo**: All organizing operations record a sibling-anchor journal, allowing 100% position fidelity on rollback.
 - **MIT License**: Clean Vanilla JS codebase, zero npm dependencies in runtime.
@@ -103,14 +105,15 @@ When testing existing tools, I found that ~15% of my completely valid links (AWS
 So I spent the last few months building **Bookmark Health Master (BHM)**.
 
 ### Key Highlights:
-1. **DNS-over-HTTPS (DoH) Fallback**: Uses Cloudflare/Google DoH to verify `NXDOMAIN` status before ever marking a link dead. If the DNS is alive, the link is preserved.
-2. **Sibling-Anchor Rollback**: Mass reorganizing can destroy your muscle memory if indices shift. BHM tracks original parent IDs and sibling indices to restore items to their exact original order.
-3. **Collaborative Docs Protection**: Auto-detects Google Docs, Sheets, Notion, and Feishu/Lark links and isolates them so active team docs are never dumped into generic company folders.
-4. **SidePanel UI**: Native Chrome SidePanel integration alongside the web page.
+1. **Multi-Stage WAF Shield & Cloudflare DoH Fallback**: `HEAD` + `Range: bytes=0-100` `GET` shields `401`/`403`/`429` WAF challenges directly, and network/DNS errors query Cloudflare `1.1.1.1` DoH to verify `NXDOMAIN` status before marking a link dead.
+2. **Safe Scope & Protected Folders (v2.2.0)**: Defaults to organizing only loose root bookmarks (`loose_only`), lets you lock curated folders via a Protected Folder Whitelist, and supports Custom Domain Rules for self-hosted URLs.
+3. **Sibling-Anchor Rollback**: Mass reorganizing can destroy your muscle memory if indices shift. BHM tracks original parent IDs and sibling indices to restore items to their exact original order.
+4. **Collaborative Docs Protection**: Auto-detects Google Docs, Sheets, Notion, and Feishu/Lark links and isolates them so active team docs are never dumped into generic company folders.
+5. **SidePanel UI**: Native Chrome SidePanel integration alongside the web page.
 
 ### The Business Model (Open-Core):
 - Core link prober, DoH engine, and backups are open source under the MIT license.
-- Power users can buy a $14.90 Lifetime Buyout for unlimited Titan clustering and history.
+- Power users can buy a $14.90 Lifetime Buyout (up to 3 personal browsers) for unlimited cleanup, 16 Cloud & Dev Ecosystems clustering, and Custom Domain Rules.
 - License verification runs 100% offline via Ed25519 WebCrypto (zero server phone-homes).
 
 Check out the project:
@@ -141,9 +144,9 @@ Building background link verifiers in Chrome Manifest V3 has some tricky enginee
 
 In building **Bookmark Health Master**, we implemented a few interesting architecture patterns to solve these issues:
 
-### 1. Dual-Stage Probing with DoH Fallback
-Instead of trusting HTTP status codes alone, when an HTTP request fails or returns an ambiguous code, we send a parallel JSON DoH request (`https://cloudflare-dns.com/dns-query?name=...&type=A`).
-If DoH returns `Status: 3` (`NXDOMAIN`), we know with cryptographic certainty the domain has expired or dropped. If DoH returns `NOERROR` with active IP answers, the site is simply blocking automated probes and is marked `UNREACHABLE_OR_PROTECTED` rather than deleted.
+### 1. Multi-Stage Probing (`HEAD` → `Range GET` → Cloudflare DoH)
+Instead of trusting `HEAD` status codes alone, `HEAD` errors or `404`/`410` fall back to a `Range: bytes=0-100` `GET` probe (`credentials: 'omit'`), which immediately preserves `401`/`403`/`429` WAF or auth challenges as `UNREACHABLE_OR_PROTECTED`. When the HTTP fetch throws a network/DNS/TLS error, we send a JSON DoH request (`https://cloudflare-dns.com/dns-query?name=...&type=A`) with `credentials: 'omit'`.
+If DoH returns `Status: 3` (`NXDOMAIN`), we have authoritative DNS confirmation that the domain no longer resolves. If DoH returns `NOERROR` with active IP answers, the site is simply unreachable or blocking probes and is marked `UNREACHABLE_OR_PROTECTED` rather than deleted.
 
 ### 2. Ephemeral DeclarativeNetRequest Rules
 To prevent background fetches from leaking sensitive referer data to probed servers, the service worker registers dynamic session rules with Chrome's `declarativeNetRequest` API to strip `Origin` and `Referer` headers for probe URLs, cleaning up after the batch completes.
@@ -174,19 +177,19 @@ Happy to discuss MV3 performance tuning, service worker lifecycle tricks, or DoH
 > 
 > [Attach landing-page/assets/01-health-scan-doh.png]
 
-### Tweet 2 (The DoH Breakthrough)
-> 2/ How BHM fixes false positives:
+### Tweet 2 (The WAF Shield & DoH Breakthrough)
+> 2/ How BHM stops false deletions:
 > 
-> When an HTTP check encounters a WAF block or error, it executes a Stage 2 fallback using DNS-over-HTTPS (DoH via @Cloudflare 1.1.1.1 & @Google 8.8.8.8).
+> Stage 1 `HEAD` → Stage 2 `Range: bytes=0-100` `GET` (`401`/`403`/`429` protected as WAF/auth) → Stage 3 @Cloudflare `1.1.1.1` DNS-over-HTTPS fallback on network errors.
 > 
-> A link is ONLY marked DEAD if DNS authoritatively confirms `NXDOMAIN`. Zero false deletions. 🛡️
+> A domain is ONLY flagged DEAD if DNS confirms `NXDOMAIN`. 🛡️
 
-### Tweet 3 (Local-First & Zero Telemetry)
-> 3/ 100% Local-First & Zero Telemetry 🔒
+### Tweet 3 (Local-First & Safe Scope)
+> 3/ 100% Local-First Extension + v2.2.0 Folder Protection 🔒
 > 
-> - 0 analytics SDKs (no GA, no Mixpanel, no trackers)
-> - Strict RFC 1918 shielding protects your local network (192.168.x.x, localhost)
-> - Dynamic DeclarativeNetRequest strips Referer headers during checks
+> - 0 analytics SDKs or trackers inside the Chrome extension
+> - Strict RFC 1918 shielding protects your intranet (`192.168.x.x`, `localhost`)
+> - Defaults to Loose-Root scope (`loose_only`) + Protected Folder Whitelist + Custom Domain Rules
 > - Your bookmarks NEVER leave your device.
 
 ### Tweet 4 (Time-Machine Rollback)

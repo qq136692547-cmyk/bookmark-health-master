@@ -45,8 +45,8 @@ Most bookmark cleaners rely on naive HTTP scrapers that break:
 
 ## ✨ Key Features & Visual Walkthrough
 
-### 1. Dual-Stage Dead Link Diagnostics (DoH NXDOMAIN)
-Traditional cleaners mistake Cloudflare WAF anti-crawler challenges (HTTP 403 / 503) for dead links. BHM-PRO uses an intelligent dual-stage probe: if HTTP fails, it falls back to **DNS-over-HTTPS (DoH)** via Cloudflare `1.1.1.1` and Google `8.8.8.8` to query the authorative DNS status. A link is only marked **DEAD** when DNS confirms `NXDOMAIN` (domain deregistered or abandoned), eliminating false deletions.
+### 1. Multi-Stage Dead Link Diagnostics (WAF Shield + Cloudflare DoH NXDOMAIN)
+Traditional cleaners mistake Cloudflare WAF anti-crawler challenges (HTTP 403 / 429) for dead links. BHM-PRO uses a hardened multi-stage probe: `HEAD` falls back to `Range: bytes=0-100` `GET` (`credentials: 'omit'`) to protect `401`/`403`/`429` WAF and auth responses directly, and on network/DNS errors falls back to **Cloudflare DNS-over-HTTPS (`1.1.1.1` / `cloudflare-dns.com`)** to verify `NXDOMAIN` status. A domain is only marked **DEAD** when DNS confirms `NXDOMAIN` (deregistered or abandoned), eliminating false deletions.
 
 <p align="center">
   <img src="landing-page/assets/01-health-scan-doh.png" alt="Dual-Stage Health Scan with DoH" width="850" />
@@ -108,12 +108,13 @@ Detects and quarantines exact duplicate bookmarks while strictly preserving `?qu
          | - Domain Bucketing      |       | - DNR Referer Stripping |
          +-------------------------+       +-----------+-------------+
                                                        |
-                                        [ HTTP Probe Fails / 403 / 503 ]
+                                        [ HTTP Error / Timeout ]
                                                        |
                                            +-----------v-------------+
-                                           |  DoH Engine (Stage 2)   |
+                                           |  DoH Engine (Stage 3)   |
                                            |  Cloudflare 1.1.1.1     |
-                                           |  Google 8.8.8.8         |
+                                           |  (401/403/429 shielded  |
+                                           |   in Stage 2 Range GET) |
                                            |  NXDOMAIN Verified DEAD |
                                            +-------------------------+
 ```
@@ -130,15 +131,15 @@ Detects and quarantines exact duplicate bookmarks while strictly preserving `?qu
 
 | Feature | Community Edition (Free) | Single Wash Pass ($4.90) | BHM-PRO Lifetime Buyout ($14.90) |
 | :--- | :---: | :---: | :---: |
-| **Dead Link Prober (HTTP Stage 1)** | ✅ Up to 100 Links | ✅ Up to 500 Links | 🚀 **Unlimited Forever** |
+| **Dead Link Prober (Scan & Quarantine)** | ✅ Full Scan + 10 Quarantine (+50 Report Bonus) | ✅ Full Scan + 500 Quarantine (30d) | 🚀 **Unlimited Forever** |
 | **DNS-over-HTTPS (DoH) Deep NXDOMAIN** | ✅ Full Access | ✅ Full Access | 🚀 **Unlimited Forever** |
 | **RFC 1918 Intranet SSRF Shield** | ✅ Included | ✅ Included | 🚀 **Included** |
 | **DNR Origin & Referer Stripping** | ✅ Included | ✅ Included | 🚀 **Included** |
 | **Netscape HTML Full Tree Export Backup** | ✅ Included | ✅ Included | 🚀 **Included** |
-| **Sibling-Anchor Move Journal Undo** | ✅ Last 5 Actions | ✅ 30 Days History | 🚀 **Unlimited Perpetual History** |
-| **16 Tech Titans Auto-Clustering** | ⚠️ Preview Only | ✅ 30 Days Access | 🚀 **Full Uncapped Engine** |
+| **Sibling-Anchor Move Journal Undo** | ✅ Included | ✅ 30 Days Access | 🚀 **Unlimited Perpetual History** |
+| **16 Cloud & Dev Ecosystems Auto-Clustering** | ⚠️ Preview Only | ⚠️ Preview Only | 🚀 **Full Uncapped Engine** |
 | **UGC Docs Protective Isolation** | ✅ Included | ✅ Included | 🚀 **Included** |
-| **Protected Folders & Custom Rules (v2.2.0)** | ✅ Included | ✅ 30 Days Access | 🚀 **Full Uncapped Engine** |
+| **Protected Folders & Custom Rules (v2.2.0)** | ⚠️ Protected Folders Preview | ⚠️ Protected Folders (Quarantine) | 🚀 **Full Uncapped Engine (Custom Rules + Reorg)** |
 | **Exact URL-Preserving Deduplication (v2.2.0)** | ✅ Scan + 10 Quarantine | ✅ Up to 500 Links | 🚀 **Unlimited Forever** |
 | **Native Chrome SidePanel Integration** | ✅ Included | ✅ Included | 🚀 **Included** |
 | **Cloud Telemetry & Privacy Tracking** | ❌ **Zero (100% Local)** | ❌ **Zero (100% Local)** | ❌ **Zero (100% Local)** |

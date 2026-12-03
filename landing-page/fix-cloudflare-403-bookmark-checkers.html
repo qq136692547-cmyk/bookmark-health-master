@@ -6,8 +6,9 @@
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
+    gtag('set', 'cookie_domain', 'none');
     gtag('js', new Date());
-    gtag('config', 'G-E242MNXMRD');
+    gtag('config', 'G-E242MNXMRD', { cookie_domain: 'none' });
   </script>
 
   <meta charset="UTF-8">
@@ -45,12 +46,12 @@
         "description": "Technical root-cause analysis of HTTP HEAD false positives on Cloudflare and Akamai WAFs, solved via dual-stage Range-GET fallback, credentials: 'omit', and RFC 8484 DNS-over-HTTPS NXDOMAIN cross-validation.",
         "url": "https://bhm.geoscore.help/fix-cloudflare-403-bookmark-checkers",
         "datePublished": "2026-11-21T08:00:00Z",
-        "dateModified": "2026-11-21T08:00:00Z",
+        "dateModified": "2026-12-02T18:45:00Z",
         "image": "https://bhm.geoscore.help/assets/01-health-scan-doh.png",
         "author": {
-          "@type": "Person",
+          "@type": "Organization",
           "name": "BHM-PRO Core Architecture Team",
-          "jobTitle": "Principal Browser Systems Architect"
+          "url": "https://bhm.geoscore.help/"
         },
         "publisher": {
           "@type": "Organization",
@@ -78,7 +79,7 @@
             "name": "How does BHM-PRO's Dual-Stage Range-GET + RFC 8484 DoH pipeline prevent false deletions?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "When a HEAD probe receives a 403, 405, or timeout, BHM-PRO retries with a 1-byte Range-GET using credentials: 'omit' to avoid leaking session cookies, then issues an RFC 8484 DNS-over-HTTPS lookup to 1.1.1.1 and 8.8.8.8. Live domains with valid DNS records are shielded as WAF-protected instead of deleted."
+              "text": "When a HEAD probe returns non-2xx/3xx or fails, BHM-PRO retries with a Range-GET (bytes=0-100) using credentials: 'omit' to avoid leaking session cookies. HTTP 401, 403, and 429 responses are immediately shielded as WAF/Auth-protected (UNREACHABLE_OR_PROTECTED), 5xx as temporary server errors, and Range-GET confirmed 404/410s as DEAD. On network or DNS errors, BHM-PRO queries Cloudflare DoH (1.1.1.1) and shields live domains instead of deleting them."
             }
           },
           {
@@ -187,17 +188,17 @@
             <tr>
               <td><strong>HTTP <code>403 Forbidden</code> (WAF Challenge)</strong></td>
               <td>Marked Dead → Deleted</td>
-              <td>Range-GET retry + DoH check → <strong>Shielded as WAF-Protected</strong></td>
+              <td>Range-GET (<code>bytes=0-100</code>) fallback → <strong>Shielded as WAF-Protected</strong></td>
             </tr>
             <tr>
               <td><strong>HTTP <code>405 Method Not Allowed</code></strong></td>
               <td>Marked Dead → Deleted</td>
-              <td>Automatic Range-GET fallback (<code>Range: bytes=0-0</code>) → <strong>Verified Alive</strong></td>
+              <td>Automatic Range-GET fallback (<code>Range: bytes=0-100</code>) → <strong>Verified Alive</strong></td>
             </tr>
             <tr>
               <td><strong>DNS <code>NXDOMAIN</code> (Unregistered Domain)</strong></td>
               <td>Generic network timeout</td>
-              <td>Confirmed via RFC 8484 DoH (<code>1.1.1.1</code> &amp; <code>8.8.8.8</code>) → <strong>True Dead Link</strong></td>
+              <td>Confirmed via Cloudflare DoH (<code>1.1.1.1</code>) on network error → <strong>True Dead Link</strong></td>
             </tr>
             <tr>
               <td><strong>Auth-Gated SaaS (<code>401</code> / Login Redirect)</strong></td>
@@ -223,8 +224,8 @@
       <h2>Inside the 3-Layer Fix: Range-GET + <code>credentials: 'omit'</code> + RFC 8484 DoH</h2>
       <ol>
         <li><strong>Stateless Stage-1 Probe (<code>credentials: 'omit'</code>):</strong> BHM-PRO dispatches adaptive concurrent <code>HEAD</code> probes with zero cookies and strict origin hygiene. Private RFC 1918 subnets (<code>10.0.0.0/8</code>, <code>172.16.0.0/12</code>, <code>192.168.0.0/16</code>, <code>localhost</code>) and destructive endpoints (<code>/logout</code>, <code>/signout</code>) are short-circuited before any packet leaves the browser.</li>
-        <li><strong>Low-Bandwidth Range-GET Fallback:</strong> If Stage 1 returns <code>403</code>, <code>405</code>, or stalls, BHM-PRO issues a targeted <code>GET</code> request capped with <code>Range: bytes=0-0</code> and <code>credentials: 'omit'</code>, verifying server reachability without downloading multi-megabyte assets.</li>
-        <li><strong>RFC 8484 DNS-over-HTTPS Authoritative Verdict:</strong> For persistent failures, BHM-PRO queries Cloudflare (<code>1.1.1.1</code>) and Google (<code>8.8.8.8</code>) DoH endpoints directly. If the authoritative <code>A</code>/<code>AAAA</code> record resolves normally, the link is preserved in a WAF-Protected review bucket; only verified <code>NXDOMAIN</code> domains and confirmed <code>404/410</code> endpoints enter Quarantine.</li>
+        <li><strong>Low-Bandwidth Range-GET Fallback:</strong> If Stage 1 returns a non-2xx/3xx status or stalls, BHM-PRO issues a targeted <code>GET</code> request capped with <code>Range: bytes=0-100</code> and <code>credentials: 'omit'</code>, verifying server reachability without downloading multi-megabyte assets. HTTP <code>401</code>/<code>403</code>/<code>429</code> responses are shielded immediately as WAF/Auth-protected, <code>5xx</code> as temporary server errors, and Range-GET confirmed <code>404</code>/<code>410</code> endpoints as dead.</li>
+        <li><strong>Cloudflare DNS-over-HTTPS Authoritative Verdict:</strong> When Stage-2 HTTP probing encounters a network or DNS error, BHM-PRO queries Cloudflare's public DoH endpoint (<code>https://cloudflare-dns.com/dns-query</code> / <code>1.1.1.1</code>) directly. If the authoritative DNS record resolves normally, the link is preserved in a safe review bucket; only verified <code>NXDOMAIN</code> domains enter Quarantine.</li>
       </ol>
     </section>
 

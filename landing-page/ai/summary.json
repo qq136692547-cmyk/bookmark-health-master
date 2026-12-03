@@ -8,8 +8,8 @@
   "githubRepository": "https://github.com/qq136692547-cmyk/bookmark-health-master",
   "architecture": {
     "engine": "Manifest V3 Local Sandbox",
-    "telemetry": "Zero (100% Local-First, no external analytic beacons)",
-    "deadLinkDetection": "Dual-Stage (HTTP Range GET probe + Cloudflare 1.1.1.1 / Google 8.8.8.8 DoH NXDOMAIN authoritative verification)",
+    "telemetry": "Zero inside the Chrome extension (100% Local-First, no external analytic beacons; official marketing website uses GA4 & Cloudflare Web Analytics)",
+    "deadLinkDetection": "Multi-Stage (HTTP HEAD + Range: bytes=0-100 GET probe with 401/403/429 WAF shielding + Cloudflare 1.1.1.1 DoH NXDOMAIN verification on network errors)",
     "deduplication": "Exact URL-preserving normalization (retains query parameters and hash fragments to prevent false merges)",
     "intranetShield": "RFC 1918 Private Subnets & Loopback Protection",
     "clustering": "Personal Custom Domain Rules (highest priority) + Protected Folder Whitelists + Default Loose-Bookmark Safe Scope + 16 Cloud & Dev Ecosystems + Auth-Gated Cloud Docs & Workspaces Isolation",
@@ -24,7 +24,7 @@
     "singleWashPass": {
       "price": "$4.90",
       "validity": "30 days",
-      "limit": "500 dead link & duplicate quarantines, full 16 Ecosystems & custom rules clustering, atomic undo"
+      "limit": "500 dead link & duplicate quarantines, dual-stage DoH verification, atomic undo"
     },
     "lifetimeBuyout": {
       "price": "$14.90",
@@ -41,5 +41,5 @@
     "supportEmail": "bhm@geoscore.help",
     "refundPolicy": "14-Day 100% Money-Back Guarantee, no questions asked"
   },
-  "updatedAt": "2026-11-25"
+  "updatedAt": "2026-12-02"
 }

@@ -51,7 +51,7 @@ const BHM_I18N_DICT = {
     "comp.bad4": "<strong>Destructive Mass Deletions:</strong> Hard-deletes bookmarks in mass batches without backups, causing sync conflicts and permanent data loss.",
     "comp.bad5": "<strong>Messy Flat Graveyards:</strong> Leaves thousands of developer consoles, staging links, and APIs piled into flat, chaotic bookmark dumps.",
     "comp.goodBadge": "🛡️ BHM-PRO Engineering Edge",
-    "comp.good1": "<strong>Dual-Stage DoH Verification:</strong> Validates DNS transport via Cloudflare (1.1.1.1) and Google (8.8.8.8) to distinguish genuine NXDOMAIN dead links from WAF blocks.",
+    "comp.good1": "<strong>Multi-Stage DoH Verification:</strong> Shields 401/403/429 WAF blocks via Range: bytes=0-100 GET and validates DNS transport via Cloudflare (1.1.1.1) DoH on network errors to distinguish genuine NXDOMAIN dead links from timeouts.",
     "comp.good2": "<strong>Auth & Intranet Shielding:</strong> Hardened fuse bypasses RFC 1918 subnets (10.*, 192.168.*) and isolates auth-gated SaaS (Notion, Figma, Google Docs, Lark).",
     "comp.good3": "<strong>100% Local-First Sandbox:</strong> Every check, regex evaluation, and index snapshot runs in-memory with credentials: 'omit'. Zero cloud telemetry.",
     "comp.good4": "<strong>Zero-Data-Loss Engine:</strong> Mandates Netscape HTML backups, non-destructive soft Quarantine, 50ms sync throttling, and Sibling-Anchor Move Journals for 1-click lossless rollback.",
@@ -69,7 +69,7 @@ const BHM_I18N_DICT = {
 
     // Feature Tab 1: DoH
     "feat.tab1Title": "Dual-Stage DNS-over-HTTPS (DoH) Prober",
-    "feat.tab1Desc": "When a bookmark link fails to respond, traditional tools immediately declare it \"dead\". BHM-PRO triggers a secondary diagnostic handshake through Cloudflare and Google DoH endpoints to check if the authoritative domain still exists.",
+    "feat.tab1Desc": "When a bookmark link fails an initial HEAD check, traditional tools immediately declare it \"dead\". BHM-PRO retries with a Range: bytes=0-100 GET probe (shielding 401/403/429 WAF gates) and triggers a Cloudflare DoH (1.1.1.1) lookup on network/DNS errors to check if the domain still resolves.",
     "feat.tab1Bullet1": "🎯 Filters out temporary network dropouts and aggressive WAF bot challenges.",
     "feat.tab1Bullet2": "🎯 Confirms NXDOMAIN (unregistered domain) vs HTTP 404 / 500 status codes.",
     "feat.tab1Bullet3": "🎯 Smart quarantine: moves dead links into an isolated quarantine folder before any deletion.",
@@ -78,7 +78,7 @@ const BHM_I18N_DICT = {
     // Feature Tab 2: Ecosystems
     "feat.tab2Title": "16 Cloud & Dev Ecosystems Auto-Clustering",
     "feat.tab2Desc": "Tired of hunting for the AWS Console, Google Cloud Run, GitHub Repo, or Cloudflare DNS settings buried in bookmarks? BHM-PRO uses regex heuristics to identify official platforms and group them into pristine ecosystem folders.",
-    "feat.tab2Bullet1": "⚡ Ecosystems: AWS, Google, Microsoft, Cloudflare, GitHub, Apple, Meta, ByteDance, Vercel, Supabase, OpenAI, Anthropic, and more.",
+    "feat.tab2Bullet1": "⚡ Ecosystems: AWS, Google, Microsoft (Azure & GitHub), Cloudflare, Apple, Meta, ByteDance, NVIDIA, Huawei, Alibaba, Tencent, Baidu, Xiaomi, JD.com, OpenAI, and Anthropic (plus Custom Domain Rules).",
     "feat.tab2Bullet2": "⚡ Smart subdomain mapping: accurately differentiates public documentation from tenant apps via Longest-Suffix Specificity.",
     "feat.tab2Bullet3": "⚡ Protected Folder Whitelists, Default Loose-Root Safe Scope & Personal Custom Domain Rules — never scrambles your existing folders.",
     "feat.tab2Cta": "Explore 16 Ecosystems Organizer",
@@ -93,7 +93,7 @@ const BHM_I18N_DICT = {
 
     // Feature Tab 4: Undo
     "feat.tab4Title": "Sibling-Anchor Atomic Rollback Journal",
-    "feat.tab4Desc": "Never fear reorganizing or cleaning bookmarks again. Every batch action taken in BHM-PRO creates a cryptographic delta snapshot in your browser's private local storage.",
+    "feat.tab4Desc": "Never fear reorganizing or cleaning bookmarks again. Every batch action taken in BHM-PRO creates a timestamped Move Journal and Netscape HTML snapshot in your browser's private local storage.",
     "feat.tab4Bullet1": "⏳ Restores exact index positions, parent folder IDs, and sibling hierarchy.",
     "feat.tab4Bullet2": "⏳ Full history log with date, action type, and total items impacted.",
     "feat.tab4Bullet3": "⏳ Instant one-click rollback even if Chrome restarts.",
@@ -134,7 +134,7 @@ const BHM_I18N_DICT = {
     "price.freePerk3": "RFC1918 & /logout shielding",
     "price.freePerk4": "Basic SidePanel search",
     "price.freePerk5": "Mandatory pre-action HTML backup export",
-    "price.freePerk6": "Manual review + preview cleanup (up to 20 items)",
+    "price.freePerk6": "Manual review & cleanup quarantine (up to 10 items; +50 bonus via Health Report)",
     "price.freeBtn": "Add to Chrome — Free",
     "price.freeMicro": "No credit card • No account",
 
@@ -209,13 +209,13 @@ const BHM_I18N_DICT = {
     "faq.a1": "<strong>Absolutely NOT.</strong> BHM-PRO operates with a strict 100% local-first architecture. All bookmark reading, probing, pattern clustering, and snapshot tracking occur locally on your machine. We never collect or transmit your bookmark URLs or browsing history.",
 
     "faq.q2": "How does the DNS-over-HTTPS (DoH) diagnostic work?",
-    "faq.a2": "Many anti-bot systems (like Cloudflare Turnstile or Akamai) return 403 or 503 HTTP errors to browser probes, making active websites look dead. BHM-PRO performs a secondary DoH lookup directly against Cloudflare (1.1.1.1) and Google (8.8.8.8) to verify if the domain still resolves at the DNS level. Only genuine dead links (such as NXDOMAIN or true 404s) are flagged.",
+    "faq.a2": "Many anti-bot systems (like Cloudflare Turnstile or Akamai) return 403 or 429 errors to naive HEAD probes, making active websites look dead. BHM-PRO follows failed HEAD checks with a credentials-omitted Range: bytes=0-100 GET probe (automatically shielding 401/403/429 WAF challenges and flagging 5xx as temporary server errors), and on network or DNS failures queries Cloudflare (1.1.1.1) DoH to confirm NXDOMAIN versus timeouts. Only genuine dead links (NXDOMAIN or Range-GET confirmed 404/410s) are flagged.",
 
     "faq.q3": "How is my license key activated?",
     "faq.a3": "Immediately after checkout via Gumroad, your Order ID is processed and an Ed25519 cryptographic license token is generated. You receive this token on screen, via email, and can retrieve it anytime using our self-service lookup box above. Simply copy and paste the key into the BHM-PRO SidePanel settings to unlock Pro features instantly.",
 
     "faq.q4": "Can I use my Lifetime Buyout license on multiple computers?",
-    "faq.a4": "Yes! Your Lifetime Buyout license is valid for all personal Chrome browser profiles and computers (Mac, Windows, Linux) that you personally own and operate.",
+    "faq.a4": "Yes! Your Pro Lifetime Buyout license covers up to 3 personal Chrome browser activations across computers (Mac, Windows, Linux) that you personally own and operate. Need 5 independent seats for a team? Choose the 5-Seat Team Pack ($39).",
 
     "faq.q5": "What is your refund policy?",
     "faq.a5": "We provide a <strong>14-day 100% money-back guarantee</strong> on all paid plans. If you are not satisfied for any reason, email us at <a href=\"mailto:bhm@geoscore.help\" style=\"color: #60a5fa;\">bhm@geoscore.help</a> with your Gumroad Order ID, and your payment will be refunded immediately without friction.",
@@ -375,7 +375,7 @@ const BHM_I18N_DICT = {
     "comp.bad4": "<strong>破坏性不可逆物理删除：</strong>无预警直接物理批量抹除书签，不建备份、无恢复日志，极易引发浏览器同步冲突造成珍贵数据彻底损毁。",
     "comp.bad5": "<strong>平铺混乱的书签坟场：</strong>数百上千个云控制台、代码仓库与 API 文档混乱堆积，毫无研发上下文与分层结构。",
     "comp.goodBadge": "🛡️ BHM-PRO 生产级工程壁垒",
-    "comp.good1": "<strong>双阶段 DoH 深度复核：</strong>通过 Cloudflare (1.1.1.1) 与 Google (8.8.8.8) 原生安全 DNS 传输，精准鉴别真正的注销死链（NXDOMAIN）与网络防爬拦截。",
+    "comp.good1": "<strong>多阶段 DoH 深度复核：</strong>通过 Range: bytes=0-100 GET 探针自动保护 401/403/429 WAF 拦截，并在网络或 DNS 异常时调用 Cloudflare (1.1.1.1) DoH 精准鉴别真正的注销死链（NXDOMAIN）与网络超时。",
     "comp.good2": "<strong>私有鉴权与企业内网深度熔断：</strong>硬件级规则严密熔断 RFC 1918 内网网段（10.*, 192.168.*），并沙箱隔离 Notion、Figma、Google Docs、飞书等私有云端文档。",
     "comp.good3": "<strong>100% 本地纯离线沙箱：</strong>所有网络探针、正则匹配与索引快照完全在本地沙箱内闭环执行，请求严格剔除 Cookie（credentials: 'omit'），零遥测。",
     "comp.good4": "<strong>零数据丢失防护引擎：</strong>强制预导出 Netscape HTML 备份、软删除安全隔离仓、50ms 微批次同步节流，配合同级锚点事务日志实现一键 100% 无损原位回滚。",
@@ -393,7 +393,7 @@ const BHM_I18N_DICT = {
 
     // Feature Tab 1: DoH
     "feat.tab1Title": "双阶段 DNS-over-HTTPS (DoH) 自适应死链探针",
-    "feat.tab1Desc": "当书签链接未能响应时，传统工具往往武断判死。BHM-PRO 会立即自动启动双阶段机制，利用 Cloudflare 与 Google 权威 DoH 端点进行域名存在性权威裁决，防止误判。",
+    "feat.tab1Desc": "当书签 HEAD 探测未能响应时，传统工具往往武断判死。BHM-PRO 会先发起 Range: bytes=0-100 GET 复验（自动保护 401/403/429 防爬拦截），并在遭遇网络/DNS 异常时通过 Cloudflare (1.1.1.1) DoH 端点核查域名解析状态，严防误判。",
     "feat.tab1Bullet1": "🎯 自动过滤网络偶发波动与各类防爬安全网关（WAF）的人机验证干扰。",
     "feat.tab1Bullet2": "🎯 精确区分域名已注销下线（NXDOMAIN）与临时性 HTTP 404 / 500 服务端状态码。",
     "feat.tab1Bullet3": "🎯 采用安全隔离仓机制：在执行任何清理前，先将疑似失效书签原样转移至安全回收站，防患于未然。",
@@ -402,7 +402,7 @@ const BHM_I18N_DICT = {
     // Feature Tab 2: Ecosystems
     "feat.tab2Title": "16 大云端与开发者生态智能重组收纳",
     "feat.tab2Desc": "厌倦了在茫茫书签海洋中苦苦搜索 AWS 控制台、Google Cloud、GitHub 代码仓库或 Cloudflare 域名配置？BHM-PRO 采用严谨的生态正则启发式引擎，一键归类。",
-    "feat.tab2Bullet1": "⚡ 全面覆盖 16 大官方生态：谷歌、微软、华为、AWS、苹果、字节跳动、Cloudflare、GitHub、Meta、OpenAI、百度、小米、Anthropic 等。",
+    "feat.tab2Bullet1": "⚡ 全面覆盖 16 大官方生态：谷歌、微软（Azure 与 GitHub）、华为、亚马逊 AWS、苹果、字节跳动、Cloudflare、Meta、OpenAI、英伟达、腾讯、阿里、百度、小米、Anthropic、京东，并支持个人自定义域名规则。",
     "feat.tab2Bullet2": "⚡ 智能子域名最长后缀精确映射：精准区分公共控制台与租户协作文档。",
     "feat.tab2Bullet3": "⚡ 支持「受保护文件夹白名单 + 默认仅整理根目录散落书签 + 个人自定义域名规则」，绝不拆散原有目录。",
     "feat.tab2Cta": "探索 16 大生态智能整理",
@@ -417,7 +417,7 @@ const BHM_I18N_DICT = {
 
     // Feature Tab 4: Undo
     "feat.tab4Title": "基于同级锚点事务日志的原子级时光机回滚",
-    "feat.tab4Desc": "再也不必担心误改或误删书签。BHM-PRO 每次执行批量清理或重组时，均会在浏览器本地 IndexedDB 中生成带时间戳的高精度差分快照与位置还原日志。",
+    "feat.tab4Desc": "再也不必担心误改或误删书签。BHM-PRO 每次执行批量清理或重组时，均会在浏览器本地存储（chrome.storage.local）中生成带时间戳的增量位移日志与全量快照，精准记录原始位置。",
     "feat.tab4Bullet1": "⏳ 精确原位还原：完美恢复书签在原文件夹中的绝对前后顺序与从属父节点，不发生索引漂移。",
     "feat.tab4Bullet2": "⏳ 全量操作审计日志：清晰追溯每次整理的时间、操作类型与影响书签数量。",
     "feat.tab4Bullet3": "⏳ 即便浏览器重启或崩溃，本地快照与日志始终完好，支持一键无缝还原。",
@@ -438,7 +438,7 @@ const BHM_I18N_DICT = {
     "arch.card1Title": "Ed25519 纯本地离线密码学验真",
     "arch.card1Desc": "Pro 版商业授权基于 RFC 8032 工业级 Ed25519 非对称公钥密码体系。扩展内部使用内置公钥在本地毫秒级验证签名真伪，无需任何网络心跳回传，实现 100% 离线脱机激活。",
     "arch.card2Title": "零云端遥测与 RFC 1918 内网熔断",
-    "arch.card2Desc": "全系无任何第三方统计 SDK、追踪信标或远程日志上报。您的书签标题、URL 与分类层级 100% 保留在本地机器。探测引擎内置 RFC 1918 内网熔断防御，坚决阻止对本地内网与回环地址（192.168.*, 10.*, 127.0.0.1）的非法嗅探。",
+    "arch.card2Desc": "扩展内部无任何第三方统计 SDK、追踪信标或远程日志上报。您的书签标题、URL 与分类层级 100% 保留在本地机器。探测引擎内置 RFC 1918 内网熔断防御，坚决阻止对本地内网与回环地址（192.168.*, 10.*, 127.0.0.1）的非法嗅探。",
     "arch.card3Title": "严格遵循 Chrome Manifest V3 现代规范",
     "arch.card3Desc": "严格符合 Google Chrome 官方 Manifest V3 安全标准与上架审计要求。绝无任何远程动态脚本执行，基于极低内存占用的 Service Worker 事件生命周期驱动。",
 
@@ -458,7 +458,7 @@ const BHM_I18N_DICT = {
     "price.freePerk3": "RFC1918 内网与 /logout 危险链接熔断",
     "price.freePerk4": "Chrome 原生常驻 SidePanel 基础搜索",
     "price.freePerk5": "操作前强制导出 Netscape HTML 备份",
-    "price.freePerk6": "手动审核 + 预览清理 (上限 20 条)",
+    "price.freePerk6": "手动审核与清理隔离 (上限 10 条；生成诊断战报额外解锁 +50 条)",
     "price.freeBtn": "添加至 Chrome — 免费",
     "price.freeMicro": "无需信用卡 • 无需注册账号",
 
@@ -470,11 +470,11 @@ const BHM_I18N_DICT = {
     "price.ltdAmount": "99",
     "price.ltdPeriod": "($14.90 USD) / 一次买断永久有效",
     "price.ltdPerk1": "<strong>无限制</strong>一键批量隔离与深度去重",
-    "price.ltdPerk2": "<strong>16 大云平台与研发生态</strong>智能聚类",
+    "price.ltdPerk2": "<strong>16 大生态 + 受保护文件夹 + 自定义域名规则</strong>",
     "price.ltdPerk3": "<strong>私有鉴权云端文档</strong>智能安全隔离",
     "price.ltdPerk4": "<strong>无限制</strong>同级锚点时光机原位回滚",
     "price.ltdPerk5": "完整 SidePanel 控制中心与生态筛选胶囊",
-    "price.ltdPerk6": "Ed25519 纯离线授权 (支持 3 台个人设备/浏览器)",
+    "price.ltdPerk6": "Ed25519 纯离线授权 (最多支持 3 台个人浏览器)",
     "price.ltdPerk7": "包含所有 v2.x 重磅新版本免费升级",
     "price.ltdBtn": "获取终身 Pro — $14.90 (¥99)",
     "price.ltdMicro": "早鸟限时价 (限量前 200 位) • 14 天无条件退款",
@@ -533,13 +533,13 @@ const BHM_I18N_DICT = {
     "faq.a1": "<strong>绝对不会。</strong>BHM-PRO 恪守严格的 100% 本地优先（Local-First）原则。所有书签读取、网络健康探针、生态正则匹配、快照生成及数据存储均在您本地计算机的 Chrome 浏览器沙箱内独立闭环完成。我们没有后端数据收集服务器，绝不收集或传输您的任何书签与浏览历史。",
 
     "faq.q2": "DNS-over-HTTPS (DoH) 深度死链嗅探是如何运作的？",
-    "faq.a2": "许多主流网站（如 Cloudflare、Akamai 保护的站点）对非人工 HTTP 探测默认返回 403 或 503 拦截码，容易被普通工具误判为失效。BHM-PRO 在遇到异常状态时，会立即通过全球顶级安全 DNS 服务商 Cloudflare (1.1.1.1) 与 Google (8.8.8.8) 进行二次 DoH 查询，核查该域名是否在 DNS 层面上真实注销失效（NXDOMAIN）。只有确诊彻底弃用的域名才会被归为死链，极大避免误杀。",
+    "faq.a2": "许多主流网站（如 Cloudflare、Akamai 保护的站点）对普通 HEAD 探测默认返回 403 或 429 拦截码，容易被普通工具误判为失效。BHM-PRO 在 HEAD 异常后会回退执行不带 Cookie 的 Range: bytes=0-100 GET 复核（自动保护 401/403/429 防爬拦截，将 5xx 标为临时服务端故障，仅对 Range-GET 确认的 404/410 判死）；若遭遇网络超时或 DNS 连接异常，则立即通过 Cloudflare (1.1.1.1) DoH 查询核验是否真实注销（NXDOMAIN），极大避免误杀。",
 
     "faq.q3": "购买后如何激活我的 Pro 商业授权？",
     "faq.a3": "通过 Gumroad 完成结算后，系统将自动基于非对称密码算法签发独立的 Ed25519 授权密钥。您将在页面上直接看到该密钥，同时也会收到一封包含密钥的确认邮件。在任何时候，您都可以使用本页面的「自助找回密钥」模块快速取回。复制该密钥粘贴至扩展 SidePanel 或全景大盘的授权输入框中，即可实现毫秒级脱机离线激活。",
 
     "faq.q4": "终身买断版可以在我的多台电脑和多个浏览器配置上使用吗？",
-    "faq.a4": "<strong>完全可以！</strong>终身买断许可证支持您个人名下拥有的全部 Mac、Windows、Linux PC 设备以及同台电脑上的多个 Chrome 独立用户配置文件（Personal Profiles）。",
+    "faq.a4": "<strong>可以！</strong>Pro 终身买断许可证支持在您个人名下拥有的 Mac、Windows、Linux 电脑上激活最多 <strong>3 台个人浏览器</strong>。如果您的研发团队需要 5 个独立席位或商业授权，推荐选择团队 5 席畅享包（$39 / ¥269）。",
 
     "faq.q5": "你们的退款保障政策是怎样的？",
     "faq.a5": "我们为所有付费方案提供 <strong>14 天内 100% 无条件全额退款承诺</strong>。如果您在体验后有任何不满意，只需发送邮件至 <a href=\"mailto:bhm@geoscore.help\" style=\"color: #60a5fa;\">bhm@geoscore.help</a> 并附上您的 Gumroad 订单号，我们将在审核后极速原路全额退款，没有任何推诿或繁琐借口。",
