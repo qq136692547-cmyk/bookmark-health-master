@@ -13,8 +13,8 @@
 
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Backup & Restore Chrome Bookmarks Safely (Atomic Undo Time-Machine)</title>
-  <meta name="description" content="Never fear losing bookmarks again. Automatic Netscape HTML backups, sibling-anchor index tracking, and 1-click lossless rollback before every cleanup.">
+  <title>Backup &amp; Restore Chrome Bookmarks Safely (Atomic Undo Time-Machine)</title>
+  <meta name="description" content="Back up and restore Chrome bookmarks safely with Netscape HTML exports, sibling-anchor MoveJournal tracking, and 1-click lossless atomic rollback.">
   <meta name="keywords" content="backup chrome bookmarks before cleaning, undo deleted bookmark folder chrome, recover accidentally deleted bookmarks, time machine bookmark backup">
   <link rel="canonical" href="https://bhm.geoscore.help/export-backup-chrome-bookmarks">
 
@@ -25,15 +25,16 @@
   <!-- OpenGraph & Social Cards -->
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://bhm.geoscore.help/export-backup-chrome-bookmarks">
-  <meta property="og:title" content="Backup & Restore Chrome Bookmarks Safely (Atomic Time-Machine)">
-  <meta property="og:description" content="Lossless one-click atomic undo. Restores bookmarks to their exact parent folder and index position without duplicates.">
+  <meta property="og:title" content="Backup &amp; Restore Chrome Bookmarks Safely (Atomic Time-Machine)">
+  <meta property="og:description" content="Back up and restore Chrome bookmarks safely with Netscape HTML exports, sibling-anchor MoveJournal tracking, and 1-click lossless atomic rollback.">
   <meta property="og:image" content="https://bhm.geoscore.help/assets/twitter-card.png">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Backup & Restore Chrome Bookmarks Safely (Atomic Time-Machine)">
-  <meta name="twitter:description" content="Lossless one-click atomic undo. Restores bookmarks to their exact parent folder and index position without duplicates.">
+  <meta name="twitter:title" content="Backup &amp; Restore Chrome Bookmarks Safely (Atomic Time-Machine)">
+  <meta name="twitter:description" content="Back up and restore Chrome bookmarks safely with Netscape HTML exports, sibling-anchor MoveJournal tracking, and 1-click lossless atomic rollback.">
   <meta name="twitter:image" content="https://bhm.geoscore.help/assets/twitter-card.png">
 
   <link rel="icon" type="image/png" href="assets/icon-128.png">
+  <meta name="theme-color" content="#0B0D10">
   <link rel="stylesheet" href="styles.css">
 
   <script type="application/ld+json">
@@ -43,7 +44,7 @@
       {
         "@type": "Article",
         "headline": "Backup & Restore Chrome Bookmarks Safely (Atomic Undo Time-Machine)",
-        "description": "Never fear losing bookmarks again. Automatic Netscape HTML backups, sibling-anchor index tracking, and 1-click lossless rollback before every cleanup.",
+        "description": "Back up and restore Chrome bookmarks safely with Netscape HTML exports, sibling-anchor MoveJournal tracking, and 1-click lossless atomic rollback.",
         "url": "https://bhm.geoscore.help/export-backup-chrome-bookmarks",
         "datePublished": "2026-11-10T08:00:00Z",
         "dateModified": "2026-12-02T18:45:00Z",
@@ -91,89 +92,208 @@
   </script>
 </head>
 <body>
-  <div class="ambient-glow"></div>
+  <div class="scroll-progress" aria-hidden="true"></div>
 
-  <!-- Header -->
+  <!-- Navigation Bar -->
   <header class="navbar">
     <div class="container nav-container">
       <a href="/" class="brand">
-        <img src="assets/icon-128.png" alt="BHM-PRO Logo" width="36" height="36">
+        <img src="assets/icon-128.png" alt="BHM-PRO Logo" width="28" height="28">
         <span>BHM-PRO</span>
-        <span class="brand-badge">TIME-MACHINE</span>
+        <span class="brand-badge">v2.2.0 · MV3</span>
       </a>
-      <ul class="nav-links">
-        <li><a href="/#features">Features</a></li>
-        <li><a href="/#pricing">Pricing</a></li>
-        <li><a href="/blog">Blog</a></li>
-        <li><a href="/clean-dead-chrome-bookmarks">404 Cleaner</a></li>
-        <li><a href="/organize-developer-bookmarks">Dev Organizer</a></li>
-        <li><a href="/export-backup-chrome-bookmarks" class="active">Time-Machine</a></li>
-        <li><a href="https://chromewebstore.google.com/detail/nomieaphhhhhikklfhmhhjcdgicaikgn" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Add to Chrome (Free)</a></li>
-      </ul>
+
+      <nav aria-label="Primary">
+        <ul class="nav-links" id="navLinks">
+          <li><a href="/#features" data-i18n="nav.features">Features</a></li>
+          <li><a href="/#pricing" data-i18n="nav.pricing">Pricing</a></li>
+          <li><a href="/blog" data-i18n="nav.blog">Blog</a></li>
+          <li><a href="/clean-dead-chrome-bookmarks" data-i18n="guide.nav404">404 Cleaner</a></li>
+          <li><a href="/organize-developer-bookmarks" data-i18n="guide.navDev">Dev Organizer</a></li>
+          <li><a href="/export-backup-chrome-bookmarks" class="active" aria-current="page" data-i18n="guide.navBackup">Backup &amp; Undo</a></li>
+          <li class="mobile-lang-item">
+            <div class="lang-switch-wrapper" role="group" aria-label="Language Selector">
+              <span class="lang-icon" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+              </span>
+              <button type="button" class="lang-chip" data-lang="zh" title="切换为简体中文">中文</button>
+              <span class="lang-divider">/</span>
+              <button type="button" class="lang-chip active" data-lang="en" title="Switch to English">EN</button>
+            </div>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <div class="lang-switch-wrapper" id="desktop-lang-switcher" role="group" aria-label="Language Selector">
+          <span class="lang-icon" aria-hidden="true">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          </span>
+          <button type="button" class="lang-chip" data-lang="zh" title="切换为简体中文">中文</button>
+          <span class="lang-divider">/</span>
+          <button type="button" class="lang-chip active" data-lang="en" title="Switch to English">EN</button>
+        </div>
+
+        <a href="https://github.com/qq136692547-cmyk/bookmark-health-master" target="_blank" rel="noopener noreferrer" class="btn btn-github btn-sm" title="View Source on GitHub">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
+          </svg>
+          <span>GitHub</span>
+        </a>
+
+        <a href="https://chromewebstore.google.com/detail/nomieaphhhhhikklfhmhhjcdgicaikgn" target="_blank" rel="noopener noreferrer" class="btn btn-cws btn-sm nav-cws-cta">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/><line x1="21.17" y1="8" x2="12" y2="8"/><line x1="3.95" y1="6.06" x2="8.54" y2="14"/><line x1="10.88" y1="21.94" x2="15.46" y2="14"/></svg>
+          <span data-i18n="nav.addChrome">Add to Chrome (Free)</span>
+        </a>
+
+        <button type="button" class="mobile-menu-btn" aria-label="Toggle Navigation" aria-expanded="false" aria-controls="navLinks">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/>
+          </svg>
+        </button>
+      </div>
     </div>
   </header>
 
-  <!-- Content Section -->
-  <main class="container" style="max-width: 860px; margin: 48px auto 80px; padding: 0 20px; text-align: left;">
-    <nav class="breadcrumb-nav" aria-label="Breadcrumb" style="margin-bottom: 24px; font-size: 0.85rem; color: #64748b; display: flex; align-items: center; gap: 8px;">
-      <a href="/" style="color: #38bdf8; text-decoration: none;">Home</a>
-      <span aria-hidden="true">/</span>
-      <a href="/blog" style="color: #38bdf8; text-decoration: none;">Blog & Guides</a>
-      <span aria-hidden="true">/</span>
-      <span style="color: #94a3b8;">Backup & Recovery Guide</span>
+  <!-- Main Article -->
+  <main class="container guide-article">
+    <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+      <a href="/" data-i18n="nav.home">Home</a>
+      <span class="breadcrumb-separator" aria-hidden="true">/</span>
+      <a href="/blog" data-i18n="footer.blog">Blog &amp; Guides</a>
+      <span class="breadcrumb-separator" aria-hidden="true">/</span>
+      <span class="guide-current">Backup &amp; Recovery Guide</span>
     </nav>
 
-    <h1 style="font-size: 2.2rem; font-weight: 800; color: #ffffff; line-height: 1.3; margin-bottom: 16px;">
-      How to Safely Backup & Restore Chrome Bookmarks (Zero Accidental Loss)
-    </h1>
-    <p style="font-size: 1.05rem; color: #94a3b8; line-height: 1.6; margin-bottom: 32px;">
+    <h1 class="guide-title">How to Safely Backup &amp; Restore Chrome Bookmarks (Zero Accidental Loss)</h1>
+    <p class="guide-lead">
       The #1 reason people hesitate to clean their browser bookmarks is the fear of accidental deletion. What if a crucial client link or family document is lost forever? BHM-PRO eliminates this anxiety with atomic time-machine snapshots.
     </p>
 
-    <div style="background: rgba(15, 23, 42, 0.8); border: 1px solid rgba(51, 65, 85, 0.8); border-radius: 14px; padding: 24px; margin-bottom: 32px;">
-      <h2 style="font-size: 1.3rem; color: #f8fafc; margin-bottom: 12px;">Sibling-Anchor Index Tracking Architecture</h2>
-      <p style="color: #cbd5e1; font-size: 0.95rem; line-height: 1.7; margin-bottom: 14px;">
+    <div class="guide-lang-banner" data-i18n="guide.langBanner">
+      Technical documentation below is presented in English; navigation, controls, and licensing actions follow your selected language.
+    </div>
+
+    <section class="guide-card spotlight-panel">
+      <h2>Sibling-Anchor Index Tracking Architecture</h2>
+      <p>
         Traditional cleaners simply delete URLs. If you make a mistake, there is no undo button in Chrome's native bookmark manager.
       </p>
-      <p style="color: #cbd5e1; font-size: 0.95rem; line-height: 1.7; margin-bottom: 14px;">
+      <p>
         <strong>BHM-PRO's Move Journal Engine:</strong> Before every single batch quarantine or reorganization action, BHM-PRO records an append-only Move Journal in local storage (<code>chrome.storage.local</code>) capturing:
       </p>
-      <ul style="color: #cbd5e1; font-size: 0.95rem; line-height: 1.8; padding-left: 20px;">
+      <ul>
         <li>Exact original parent folder ID and title hierarchy.</li>
         <li>Original numeric index within that folder.</li>
         <li>Restoration order sorted ascending by original index to prevent index-shift corruption.</li>
         <li>Full Netscape HTML offline export ready for universal browser import.</li>
       </ul>
-    </div>
+    </section>
 
-    <div style="background: rgba(15, 23, 42, 0.8); border: 1px solid rgba(51, 65, 85, 0.8); border-radius: 14px; padding: 24px; margin-bottom: 32px;">
-      <h2 style="font-size: 1.3rem; color: #f8fafc; margin-bottom: 12px;">1-Click Lossless In-Place Rollback</h2>
-      <p style="color: #cbd5e1; font-size: 0.95rem; line-height: 1.7;">
+    <section class="guide-card spotlight-panel reveal-section">
+      <h2>1-Click Lossless In-Place Rollback</h2>
+      <p>
         Made a mistake or changed your mind? Simply navigate to Tab 3 (Time Machine Snapshots) and click <strong>Rollback</strong>. With a single click, every moved bookmark is transported back to its exact original slot in ascending index order without generating duplicate folders.
       </p>
-    </div>
+    </section>
 
-    <div style="text-align: center; margin-top: 40px; padding: 32px; background: linear-gradient(135deg, rgba(37, 99, 235, 0.15), rgba(245, 158, 11, 0.1)); border: 1px solid rgba(59, 130, 246, 0.3); border-radius: 16px;">
-      <h3 style="color: #ffffff; font-size: 1.4rem; margin-bottom: 12px;">Clean Your Bookmarks with Complete Peace of Mind</h3>
-      <p style="color: #94a3b8; font-size: 0.92rem; margin-bottom: 20px;">Netscape HTML Backups · Sibling-Anchor Accuracy · 100% Local</p>
-      <div style="display: flex; justify-content: center; gap: 14px; flex-wrap: wrap;">
-        <a href="https://chromewebstore.google.com/detail/nomieaphhhhhikklfhmhhjcdgicaikgn" target="_blank" rel="noopener noreferrer" class="btn btn-cws btn-md">Add to Chrome (Free)</a>
-        <a href="https://dengli.gumroad.com/l/bhm-pro-lifetime?wanted=true" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-md">Get Early-Bird Lifetime ($14.90)</a>
+    <section class="guide-cta-box spotlight-panel reveal-section">
+      <h3 data-i18n="guide.ctaTitle">Ready to Audit &amp; Organize Your Bookmarks Locally?</h3>
+      <p data-i18n="guide.ctaDesc">100% Free Health Audit · Zero Telemetry · Local MV3 Sandbox · 14-Day Money-Back Guarantee</p>
+      <div class="guide-cta-actions">
+        <a href="https://chromewebstore.google.com/detail/nomieaphhhhhikklfhmhhjcdgicaikgn" target="_blank" rel="noopener noreferrer" class="btn btn-cws btn-md" data-i18n="guide.ctaInstall">Add to Chrome (Free)</a>
+        <a href="https://dengli.gumroad.com/l/bhm-pro-lifetime?wanted=true" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-md" data-i18n="guide.ctaLifetime">Get Lifetime Pro — $14.90</a>
+        <a href="/blog" class="btn btn-secondary btn-md" data-i18n="guide.backBlog">← Back to Engineering Guides</a>
       </div>
-    </div>
+    </section>
   </main>
 
+  <!-- Compliant Footer -->
   <footer class="footer">
-    <div class="container footer-bottom" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; color: #64748b; font-size: 0.85rem; padding: 24px 0;">
-      <p style="margin: 0;">© 2026 Bookmark Health Master (BHM-PRO) by L.D. Studio. All rights reserved. Atomic Time-Machine Protection.</p>
-      <div style="display: flex; gap: 20px; flex-wrap: wrap;">
-        <a href="/" style="color: var(--text-muted); text-decoration: none;">Home</a>
-        <a href="/blog" style="color: var(--text-muted); text-decoration: none;">Blog & Guides</a>
-        <a href="/terms" style="color: var(--text-muted); text-decoration: none;">Terms</a>
-        <a href="/privacy" style="color: var(--text-muted); text-decoration: none;">Privacy</a>
-        <a href="/refund" style="color: var(--text-muted); text-decoration: none;">Refunds</a>
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <div class="brand">
+            <img src="assets/icon-128.png" alt="BHM-PRO Logo" width="28" height="28">
+            <span>Bookmark Health Master</span>
+          </div>
+          <p data-i18n="footer.brandDesc">The privacy-first Chrome extension that resurrects broken bookmarks, clusters tech ecosystems, and guarantees zero data leakage.</p>
+        </div>
+
+        <div class="footer-col">
+          <h5 data-i18n="footer.colProduct">Product</h5>
+          <ul>
+            <li><a href="https://chromewebstore.google.com/detail/nomieaphhhhhikklfhmhhjcdgicaikgn" target="_blank" rel="noopener noreferrer" data-i18n="footer.cws">Chrome Web Store</a></li>
+            <li><a href="/#features" data-i18n="footer.features">Features</a></li>
+            <li><a href="/#pricing" data-i18n="footer.pricing">Pricing Plans</a></li>
+            <li><a href="/#license-lookup" data-i18n="footer.retrieve">Retrieve License</a></li>
+            <li><a href="/#about" data-i18n="footer.about">About BHM-PRO</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h5 data-i18n="footer.colResources">Resources</h5>
+          <ul>
+            <li><a href="/blog" data-i18n="footer.blog">Blog &amp; Guides</a></li>
+            <li><a href="/clean-dead-chrome-bookmarks" data-i18n="footer.guide404">404 Dead Link Guide</a></li>
+            <li><a href="/organize-developer-bookmarks" data-i18n="footer.guideDev">Dev Bookmarks Guide</a></li>
+            <li><a href="/local-first-bookmark-manager" data-i18n="footer.guideLocal">Local-First Architecture</a></li>
+            <li><a href="/export-backup-chrome-bookmarks" data-i18n="footer.guideBackup">Backup &amp; Recovery Guide</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h5 data-i18n="footer.colLegal">Legal &amp; Policy</h5>
+          <ul>
+            <li><a href="/terms" data-i18n="footer.terms">Terms of Service</a></li>
+            <li><a href="/privacy" data-i18n="footer.privacy">Privacy Policy</a></li>
+            <li><a href="/refund" data-i18n="footer.refund">Refund Policy</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h5 data-i18n="footer.colOpenSource">Open Source</h5>
+          <ul>
+            <li><a href="https://github.com/qq136692547-cmyk/bookmark-health-master" target="_blank" rel="noopener noreferrer" data-i18n="footer.github">GitHub Repo</a></li>
+            <li><a href="https://github.com/qq136692547-cmyk/bookmark-health-master/blob/main/LICENSE" target="_blank" rel="noopener noreferrer" data-i18n="footer.mit">MIT License</a></li>
+            <li><a href="https://github.com/qq136692547-cmyk/bookmark-health-master/issues" target="_blank" rel="noopener noreferrer" data-i18n="footer.issues">Issue Tracker</a></li>
+            <li><a href="https://github.com/qq136692547-cmyk/bookmark-health-master/releases" target="_blank" rel="noopener noreferrer" data-i18n="footer.releases">Releases (v2.2.0)</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h5 data-i18n="footer.colSupport">Merchant &amp; Support</h5>
+          <ul>
+            <li><a href="mailto:bhm@geoscore.help">bhm@geoscore.help</a></li>
+            <li><span class="footer-col-note" data-i18n="footer.operator">Operator: L.D. Studio (Pudong, Shanghai)</span></li>
+            <li><span class="footer-col-note" data-i18n="footer.fulfillment">Fulfillment: 100% Instant Digital Delivery</span></li>
+            <li class="footer-col-badge-item">
+              <div class="gumroad-compliance-badge paddle-compliance-badge">
+                <svg width="14" height="14" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M10 2a8 8 0 100 16 8 8 0 000-16zm3.707 6.707a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
+                <span data-i18n="footer.merchant">Merchant: Gumroad.com</span>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div class="footer-bottom-row">
+          <p data-i18n="footer.copyright">© 2026 Bookmark Health Master (BHM-PRO) by L.D. Studio. All rights reserved. Merchant of Record: Gumroad, Inc.</p>
+          <div class="footer-legal-links">
+            <a href="/" data-i18n="nav.home">Home</a>
+            <a href="/blog" data-i18n="footer.blogGuides">Blog &amp; Guides</a>
+            <a href="/terms" data-i18n="footer.terms">Terms of Service</a>
+            <a href="/privacy" data-i18n="footer.privacy">Privacy Policy</a>
+            <a href="/refund" data-i18n="footer.refund">Refund Policy</a>
+          </div>
+        </div>
+        <p data-i18n="footer.disclaimer">Chrome is a registered trademark of Google LLC. BHM-PRO is an independent extension built for Google Chrome.</p>
       </div>
     </div>
   </footer>
+
+  <script src="i18n.js" defer></script>
+  <script src="app.js" defer></script>
 </body>
 </html>

@@ -14,7 +14,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Terms of Service - Bookmark Health Master (BHM-PRO)</title>
-  <meta name="description" content="Terms of Service for Bookmark Health Master (BHM-PRO) Chrome Extension and Official Website.">
+  <meta name="description" content="BHM-PRO Terms of Service: MIT open-core and commercial Ed25519 licensing for Single Wash, Lifetime Pro (3 browsers), and 5-Seat Team Pack via Gumroad.">
   <link rel="canonical" href="https://bhm.geoscore.help/terms">
   <link rel="alternate" hreflang="en" href="https://bhm.geoscore.help/terms?lang=en">
   <link rel="alternate" hreflang="zh" href="https://bhm.geoscore.help/terms?lang=zh">
@@ -24,57 +24,62 @@
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://bhm.geoscore.help/terms">
   <meta property="og:title" content="Terms of Service - Bookmark Health Master (BHM-PRO)">
-  <meta property="og:description" content="Terms of Service for Bookmark Health Master (BHM-PRO) Chrome Extension and Official Website.">
+  <meta property="og:description" content="BHM-PRO Terms of Service: MIT open-core and commercial Ed25519 licensing for Single Wash, Lifetime Pro (3 browsers), and 5-Seat Team Pack via Gumroad.">
   <meta property="og:image" content="https://bhm.geoscore.help/assets/twitter-card.png">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Terms of Service - Bookmark Health Master (BHM-PRO)">
-  <meta name="twitter:description" content="Terms of Service for Bookmark Health Master (BHM-PRO) Chrome Extension and Official Website.">
+  <meta name="twitter:description" content="BHM-PRO Terms of Service: MIT open-core and commercial Ed25519 licensing for Single Wash, Lifetime Pro (3 browsers), and 5-Seat Team Pack via Gumroad.">
   <meta name="twitter:image" content="https://bhm.geoscore.help/assets/twitter-card.png">
 
   <link rel="icon" type="image/png" href="assets/icon-128.png">
+  <meta name="theme-color" content="#0B0D10">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <div class="ambient-glow"></div>
+  <div class="scroll-progress" aria-hidden="true"></div>
 
   <!-- Navigation Bar -->
   <header class="navbar">
-    <div class="container nav-container">
+    <nav class="container nav-container" aria-label="Primary">
       <a href="/" class="brand">
-        <img src="assets/icon-128.png" alt="BHM-PRO Logo" width="36" height="36">
+        <img src="assets/icon-128.png" alt="BHM-PRO Logo" width="28" height="28">
         <span>BHM-PRO</span>
-        <span class="brand-badge">OFFICIAL</span>
+        <span class="brand-badge">v2.2.0 · MV3</span>
       </a>
 
-      <ul class="nav-links">
+      <ul class="nav-links" id="primaryNavLinks">
         <li><a href="/#features" data-i18n="nav.features">Features</a></li>
+        <li><a href="/#architecture" data-i18n="nav.architecture">Architecture</a></li>
         <li><a href="/#pricing" data-i18n="nav.pricing">Pricing</a></li>
         <li><a href="/#faq" data-i18n="nav.faq">FAQ</a></li>
         <li><a href="/blog" data-i18n="nav.blog">Blog</a></li>
-        <li><a href="/terms" class="active" data-i18n="nav.terms">Terms</a></li>
+        <li><a href="/terms" class="active" aria-current="page" data-i18n="nav.terms">Terms</a></li>
         <li><a href="/privacy" data-i18n="nav.privacy">Privacy</a></li>
         <li><a href="/refund" data-i18n="nav.refunds">Refunds</a></li>
         <li class="mobile-lang-item">
           <div class="lang-switch-wrapper" role="group" aria-label="Language Selector">
-            <span class="lang-icon" aria-hidden="true">🌐</span>
+            <span class="lang-icon" aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+            </span>
             <button type="button" class="lang-chip" data-lang="zh" title="切换为简体中文">中文</button>
-            <span class="lang-divider">/</span>
+            <span class="lang-divider" aria-hidden="true">/</span>
             <button type="button" class="lang-chip active" data-lang="en" title="Switch to English">EN</button>
           </div>
         </li>
       </ul>
 
       <div class="nav-actions">
-        <!-- Desktop Language Switcher -->
         <div class="lang-switch-wrapper" id="desktop-lang-switcher" role="group" aria-label="Language Selector">
-          <span class="lang-icon" aria-hidden="true">🌐</span>
+          <span class="lang-icon" aria-hidden="true">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          </span>
           <button type="button" class="lang-chip" data-lang="zh" title="切换为简体中文">中文</button>
-          <span class="lang-divider">/</span>
+          <span class="lang-divider" aria-hidden="true">/</span>
           <button type="button" class="lang-chip active" data-lang="en" title="Switch to English">EN</button>
         </div>
 
         <a href="https://github.com/qq136692547-cmyk/bookmark-health-master" target="_blank" rel="noopener noreferrer" class="btn btn-github" title="View Source on GitHub">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
             <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
           </svg>
           <span>GitHub</span>
@@ -84,12 +89,12 @@
         </a>
       </div>
 
-      <button class="mobile-menu-btn" aria-label="Toggle Navigation">
-        <svg width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"/>
+      <button type="button" class="mobile-menu-btn" aria-label="Toggle Navigation" aria-expanded="false" aria-controls="primaryNavLinks">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/>
         </svg>
       </button>
-    </div>
+    </nav>
   </header>
 
   <!-- Content -->
@@ -109,12 +114,10 @@
 
       <!-- Legal Header & View Mode Switcher -->
       <div class="legal-header">
-        <div class="lang-en">
-          <h1>Terms of Service</h1>
-        </div>
-        <div class="lang-zh">
-          <h1>软件服务条款与商业许可协议</h1>
-        </div>
+        <h1>
+          <span class="lang-en">Terms of Service</span>
+          <span class="lang-zh">软件服务条款与商业许可协议</span>
+        </h1>
 
         <div class="legal-meta-row">
           <div class="legal-last-updated">
@@ -124,9 +127,9 @@
 
           <!-- In-document View Switcher -->
           <div class="legal-view-switcher" role="group" aria-label="Article View Selector">
-            <button type="button" class="legal-view-btn" data-view-mode="zh">🇨🇳 简体中文</button>
-            <button type="button" class="legal-view-btn active" data-view-mode="en">🇺🇸 English</button>
-            <button type="button" class="legal-view-btn" data-view-mode="bilingual">⚖️ 中英双语对照</button>
+            <button type="button" class="legal-view-btn" data-view-mode="zh" aria-pressed="false">简体中文</button>
+            <button type="button" class="legal-view-btn active" data-view-mode="en" aria-pressed="true">English</button>
+            <button type="button" class="legal-view-btn" data-view-mode="bilingual" aria-pressed="false">中英对照</button>
           </div>
         </div>
       </div>
@@ -164,7 +167,7 @@
         <div class="legal-pair">
           <div class="lang-en">
             <span class="lang-badge lang-badge-en">EN</span>
-            <h2>2. Dual License Architecture & License Grant</h2>
+            <h2>2. Dual License Architecture &amp; License Grant</h2>
             <p>BHM-PRO is a browser extension published on the Google Chrome Web Store (Extension ID: <code>nomieaphhhhhikklfhmhhjcdgicaikgn</code>). It provides dead bookmark diagnostics, DNS-over-HTTPS (DoH) fallback verification, automated bookmark clustering, and atomic snapshot rollbacks.</p>
             <ul>
               <li><strong>Free Community Tier (MIT Open Source Core):</strong> Granted on a free, revocable, non-exclusive basis for personal use directly from the Chrome Web Store, including full local health diagnostics, Cloudflare DoH verification, and cleanup quarantine up to 10 items (+50 bonus via Health Report). The open-source core is licensed under the standard MIT License as published in our official GitHub repository.</li>
@@ -190,7 +193,7 @@
         <div class="legal-pair">
           <div class="lang-en">
             <span class="lang-badge lang-badge-en">EN</span>
-            <h2>2.1. Digital Product Delivery & Instant Fulfillment Policy</h2>
+            <h2>2.1. Digital Product Delivery &amp; Instant Fulfillment Policy</h2>
             <p>BHM-PRO is distributed purely as digital software. Upon successful payment authorization processed by Gumroad, your Ed25519 digital license key is generated immediately (typically within 5 to 60 seconds) and delivered through three concurrent channels:</p>
             <ul>
               <li><strong>Immediate On-Screen Display:</strong> Displayed in an active modal confirmation window immediately upon completing checkout.</li>
@@ -218,7 +221,7 @@
         <div class="legal-pair">
           <div class="lang-en">
             <span class="lang-badge lang-badge-en">EN</span>
-            <h2>3. Local-First Processing & Privacy Commitment</h2>
+            <h2>3. Local-First Processing &amp; Privacy Commitment</h2>
             <p>BHM-PRO operates with a strict <strong>100% Local-First Architecture</strong>. All bookmark reading, link probing, categorizing, and snapshot indexing are executed directly within your local browser environment. We do not operate remote user bookmark databases, nor do we sell, inspect, or retain your browsing history or bookmarks.</p>
           </div>
           <div class="lang-zh">
@@ -251,12 +254,12 @@
           <div class="lang-en">
             <span class="lang-badge lang-badge-en">EN</span>
             <h2>5. Refund Policy (14-Day Money-Back Guarantee)</h2>
-            <p>We provide a <strong>14-day 100% money-back guarantee</strong> for all paid BHM-PRO license purchases. If BHM-PRO does not meet your expectations or you experience technical issues, contact us at <strong>bhm@geoscore.help</strong> or through Gumroad's receipt portal within 14 days of purchase for a prompt full refund. See our full <a href="/refund" style="color: #60a5fa;">Refund Policy</a> for complete details.</p>
+            <p>We provide a <strong>14-day 100% money-back guarantee</strong> for all paid BHM-PRO license purchases. If BHM-PRO does not meet your expectations or you experience technical issues, contact us at <strong>bhm@geoscore.help</strong> or through Gumroad's receipt portal within 14 days of purchase for a prompt full refund. See our full <a href="/refund">Refund Policy</a> for complete details.</p>
           </div>
           <div class="lang-zh">
             <span class="lang-badge lang-badge-zh">中文</span>
             <h2>5. 退款保障政策（14 天全额无理由退款）</h2>
-            <p>我们为所有付费购买的 BHM-PRO 许可证提供 <strong>14 天 100% 全额无理由退款保障</strong>。若 BHM-PRO 未能达到您的预期或您在使用中遇到兼容性问题，只需在购买后 14 个自然日内联系 <strong>bhm@geoscore.help</strong> 或通过 Gumroad 收据门户申请，即可获得全额退款。完整条款请参阅我们的<a href="/refund" style="color: #60a5fa;">退款政策</a>页面。</p>
+            <p>我们为所有付费购买的 BHM-PRO 许可证提供 <strong>14 天 100% 全额无理由退款保障</strong>。若 BHM-PRO 未能达到您的预期或您在使用中遇到兼容性问题，只需在购买后 14 个自然日内联系 <strong>bhm@geoscore.help</strong> 或通过 Gumroad 收据门户申请，即可获得全额退款。完整条款请参阅我们的<a href="/refund">退款政策</a>页面。</p>
           </div>
         </div>
       </section>
@@ -266,7 +269,7 @@
         <div class="legal-pair">
           <div class="lang-en">
             <span class="lang-badge lang-badge-en">EN</span>
-            <h2>6. Intellectual Property & Acceptable Use</h2>
+            <h2>6. Intellectual Property &amp; Acceptable Use</h2>
             <p>All source code, designs, logos, and trademarks associated with BHM-PRO are protected under intellectual property laws. You agree not to decompile, reverse engineer (except as permitted by law), resell, redistribute, or circumvent the cryptographic verification mechanisms of the software.</p>
           </div>
           <div class="lang-zh">
@@ -282,7 +285,7 @@
         <div class="legal-pair">
           <div class="lang-en">
             <span class="lang-badge lang-badge-en">EN</span>
-            <h2>7. Disclaimer of Warranties & Limitation of Liability</h2>
+            <h2>7. Disclaimer of Warranties &amp; Limitation of Liability</h2>
             <p>BHM-PRO is provided "as is" and "as available". While the Extension includes atomic undo snapshots to safeguard bookmark structure, you acknowledge that bookmark management involves modifying browser storage. In no event shall the authors or copyright holders be liable for any indirect, incidental, or consequential damages arising from the use of the Extension.</p>
           </div>
           <div class="lang-zh">
@@ -314,15 +317,15 @@
         <div class="legal-pair">
           <div class="lang-en">
             <span class="lang-badge lang-badge-en">EN</span>
-            <h2>9. Contact Information & Legal Entity</h2>
+            <h2>9. Contact Information &amp; Legal Entity</h2>
             <p>For questions or support regarding these Terms of Service, billing, or licensing, please contact us:</p>
             <ul>
               <li><strong>Legal Business Entity:</strong> L.D. Studio (BHM-PRO Global Software Operations)</li>
-              <li><strong>Physical Mailing & Operational Address:</strong> Room 802, Building 3, Software Technology Park, Pudong New District, Shanghai 200120, China</li>
-              <li><strong>Customer Support & Technical Inquiries:</strong> <a href="mailto:bhm@geoscore.help" style="color: #60a5fa;">bhm@geoscore.help</a> (SLA: Response within 24 business hours)</li>
+              <li><strong>Physical Mailing &amp; Operational Address:</strong> Room 802, Building 3, Software Technology Park, Pudong New District, Shanghai 200120, China</li>
+              <li><strong>Customer Support &amp; Technical Inquiries:</strong> <a href="mailto:bhm@geoscore.help">bhm@geoscore.help</a> (SLA: Response within 24 business hours)</li>
               <li><strong>Merchant of Record (Gumroad):</strong> Gumroad, Inc., 548 Market St, Suite 500, San Francisco, CA 94104, United States</li>
-              <li><strong>Official Chrome Web Store Listing:</strong> <a href="https://chromewebstore.google.com/detail/nomieaphhhhhikklfhmhhjcdgicaikgn" target="_blank" rel="noopener noreferrer" style="color: #60a5fa;">nomieaphhhhhikklfhmhhjcdgicaikgn</a></li>
-              <li><strong>Official Website:</strong> <a href="/" style="color: #60a5fa;">https://bhm.geoscore.help/</a></li>
+              <li><strong>Official Chrome Web Store Listing:</strong> <a href="https://chromewebstore.google.com/detail/nomieaphhhhhikklfhmhhjcdgicaikgn" target="_blank" rel="noopener noreferrer">nomieaphhhhhikklfhmhhjcdgicaikgn</a></li>
+              <li><strong>Official Website:</strong> <a href="/">https://bhm.geoscore.help/</a></li>
             </ul>
           </div>
           <div class="lang-zh">
@@ -332,10 +335,10 @@
             <ul>
               <li><strong>运营主体机构：</strong>L.D. Studio（BHM-PRO 全球软件运营团队）</li>
               <li><strong>运营与办公地址：</strong>中国上海市浦东新区软件科技园3号楼802室（邮编：200120）</li>
-              <li><strong>客户与技术支持：</strong><a href="mailto:bhm@geoscore.help" style="color: #60a5fa;">bhm@geoscore.help</a>（SLA 响应承诺：24 个工作小时内）</li>
+              <li><strong>客户与技术支持：</strong><a href="mailto:bhm@geoscore.help">bhm@geoscore.help</a>（SLA 响应承诺：24 个工作小时内）</li>
               <li><strong>法定商户 (Gumroad)：</strong>Gumroad, Inc., 548 Market St, Suite 500, San Francisco, CA 94104, United States</li>
-              <li><strong>Chrome 商店官方扩展页面：</strong><a href="https://chromewebstore.google.com/detail/nomieaphhhhhikklfhmhhjcdgicaikgn" target="_blank" rel="noopener noreferrer" style="color: #60a5fa;">nomieaphhhhhikklfhmhhjcdgicaikgn</a></li>
-              <li><strong>官方主站：</strong><a href="/" style="color: #60a5fa;">https://bhm.geoscore.help/</a></li>
+              <li><strong>Chrome 商店官方扩展页面：</strong><a href="https://chromewebstore.google.com/detail/nomieaphhhhhikklfhmhhjcdgicaikgn" target="_blank" rel="noopener noreferrer">nomieaphhhhhikklfhmhhjcdgicaikgn</a></li>
+              <li><strong>官方主站：</strong><a href="/">https://bhm.geoscore.help/</a></li>
             </ul>
           </div>
         </div>
@@ -343,72 +346,84 @@
     </div>
   </main>
 
-  <!-- Footer -->
+  <!-- Global Footer -->
   <footer class="footer">
-    <div class="container footer-bottom">
-      <p>© 2026 Bookmark Health Master (BHM-PRO). All rights reserved.</p>
-      <div style="display: flex; gap: 20px; flex-wrap: wrap;">
-        <a href="/blog" style="color: var(--text-muted); text-decoration: none;" data-i18n="footer.blog">Blog & Guides</a>
-        <a href="/terms" style="color: var(--text-muted); text-decoration: none;" data-i18n="footer.terms">Terms of Service</a>
-        <a href="/privacy" style="color: var(--text-muted); text-decoration: none;" data-i18n="footer.privacy">Privacy Policy</a>
-        <a href="/refund" style="color: var(--text-muted); text-decoration: none;" data-i18n="footer.refund">Refund Policy</a>
-        <a href="https://github.com/qq136692547-cmyk/bookmark-health-master" target="_blank" rel="noopener noreferrer" style="color: var(--text-muted); text-decoration: none;">GitHub</a>
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <div class="brand">
+            <img src="assets/icon-128.png" alt="BHM-PRO Logo" width="28" height="28">
+            <span>Bookmark Health Master</span>
+          </div>
+          <p data-i18n="footer.brandDesc">The privacy-first Chrome extension that resurrects broken bookmarks, clusters tech ecosystems, and guarantees zero data leakage.</p>
+        </div>
+
+        <div class="footer-col">
+          <h5 data-i18n="footer.colProduct">Product</h5>
+          <ul>
+            <li><a href="https://chromewebstore.google.com/detail/nomieaphhhhhikklfhmhhjcdgicaikgn" target="_blank" rel="noopener noreferrer" data-i18n="footer.cws">Chrome Web Store</a></li>
+            <li><a href="/#features" data-i18n="footer.features">Features</a></li>
+            <li><a href="/#pricing" data-i18n="footer.pricing">Pricing Plans</a></li>
+            <li><a href="/#license-lookup" data-i18n="footer.retrieve">Retrieve License</a></li>
+            <li><a href="/#about" data-i18n="footer.about">About BHM-PRO</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h5 data-i18n="footer.colResources">Resources</h5>
+          <ul>
+            <li><a href="/blog" data-i18n="footer.blog">Blog &amp; Guides</a></li>
+            <li><a href="/clean-dead-chrome-bookmarks" data-i18n="footer.guide404">404 Dead Link Guide</a></li>
+            <li><a href="/organize-developer-bookmarks" data-i18n="footer.guideDev">Dev Bookmarks Guide</a></li>
+            <li><a href="/local-first-bookmark-manager" data-i18n="footer.guideLocal">Local-First Architecture</a></li>
+            <li><a href="/export-backup-chrome-bookmarks" data-i18n="footer.guideBackup">Backup &amp; Recovery Guide</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h5 data-i18n="footer.colLegal">Legal &amp; Policy</h5>
+          <ul>
+            <li><a href="/terms" data-i18n="footer.terms">Terms of Service</a></li>
+            <li><a href="/privacy" data-i18n="footer.privacy">Privacy Policy</a></li>
+            <li><a href="/refund" data-i18n="footer.refund">Refund Policy</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h5 data-i18n="footer.colOpenSource">Open Source</h5>
+          <ul>
+            <li><a href="https://github.com/qq136692547-cmyk/bookmark-health-master" target="_blank" rel="noopener noreferrer" data-i18n="footer.github">GitHub Repo</a></li>
+            <li><a href="https://github.com/qq136692547-cmyk/bookmark-health-master/blob/main/LICENSE" target="_blank" rel="noopener noreferrer" data-i18n="footer.mit">MIT License</a></li>
+            <li><a href="https://github.com/qq136692547-cmyk/bookmark-health-master/issues" target="_blank" rel="noopener noreferrer" data-i18n="footer.issues">Issue Tracker</a></li>
+            <li><a href="https://github.com/qq136692547-cmyk/bookmark-health-master/releases" target="_blank" rel="noopener noreferrer" data-i18n="footer.releases">Releases (v2.2.0)</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h5 data-i18n="footer.colSupport">Merchant &amp; Support</h5>
+          <ul>
+            <li><a href="mailto:bhm@geoscore.help">bhm@geoscore.help</a></li>
+            <li><span class="footer-col-note" data-i18n="footer.operator">Operator: L.D. Studio (Pudong, Shanghai)</span></li>
+            <li><span class="footer-col-note" data-i18n="footer.fulfillment">Fulfillment: 100% Instant Digital Delivery</span></li>
+            <li class="footer-col-badge-item">
+              <div class="gumroad-compliance-badge paddle-compliance-badge">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                <span data-i18n="footer.merchant">Merchant: Gumroad.com</span>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p data-i18n="footer.copyright">© 2026 Bookmark Health Master (BHM-PRO) by L.D. Studio. All rights reserved. Merchant of Record: Gumroad, Inc.</p>
+        <p data-i18n="footer.disclaimer">Chrome is a registered trademark of Google LLC. BHM-PRO is an independent extension built for Google Chrome.</p>
       </div>
     </div>
   </footer>
 
-  <!-- i18n & Legal Interaction Scripts -->
-  <script src="i18n.js"></script>
-  <script>
-    (function(){
-      function updateLegalView(mode) {
-        var content = document.querySelector('.legal-content');
-        if (!content) return;
-        content.setAttribute('data-legal-mode', mode);
-
-        document.querySelectorAll('.legal-view-btn').forEach(function(btn){
-          var btnMode = btn.getAttribute('data-view-mode');
-          if (btnMode === mode) {
-            btn.classList.add('active');
-            btn.setAttribute('aria-pressed', 'true');
-          } else {
-            btn.classList.remove('active');
-            btn.setAttribute('aria-pressed', 'false');
-          }
-        });
-      }
-
-      window.addEventListener('bhm-lang-changed', function(e){
-        var content = document.querySelector('.legal-content');
-        var curMode = content ? content.getAttribute('data-legal-mode') : null;
-        if (curMode !== 'bilingual') {
-          updateLegalView(e.detail.lang);
-        }
-      });
-
-      document.addEventListener('DOMContentLoaded', function(){
-        document.querySelectorAll('.legal-view-btn').forEach(function(btn){
-          btn.addEventListener('click', function(){
-            var mode = btn.getAttribute('data-view-mode');
-            updateLegalView(mode);
-            if ((mode === 'zh' || mode === 'en') && window.BHM_LANDING_I18N && typeof window.BHM_LANDING_I18N.setLang === 'function') {
-              window.BHM_LANDING_I18N.setLang(mode);
-            }
-          });
-        });
-
-        var menuBtn = document.querySelector('.mobile-menu-btn');
-        var navLinks = document.querySelector('.nav-links');
-        if (menuBtn && navLinks) {
-          menuBtn.addEventListener('click', function(){
-            navLinks.classList.toggle('active');
-          });
-        }
-
-        var initialLang = (window.BHM_CURRENT_LANG || (localStorage && localStorage.getItem('bhm_lang')) || (navigator.language || '').toLowerCase().startsWith('zh') ? 'zh' : 'en');
-        updateLegalView(initialLang);
-      });
-    })();
-  </script>
+  <!-- Application Logic & Internationalization -->
+  <script src="i18n.js" defer></script>
+  <script src="app.js" defer></script>
 </body>
 </html>

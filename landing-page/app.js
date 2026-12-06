@@ -1,5 +1,5 @@
 /**
- * BHM-PRO Official Landing Page Logic & Paddle.js v2 Integration
+ * BHM-PRO Official Landing Page Logic, Micro-Motion & Checkout Integration
  */
 
 // Active Payment Gateway Configuration
@@ -15,7 +15,7 @@ const GUMROAD_URLS = {
 // Paddle Production Client Token & Price IDs
 const PADDLE_CLIENT_TOKEN = 'live_5b5b8dd066fd28efac60f909dcc';
 const PRICE_IDS = {
-  SINGLE_WASH: 'pri_01m708ecngjxf937bz9zcs9m6f', // $4.90 USD (Special Offer)
+  SINGLE_WASH: 'pri_01m708ecngjxf937bz9zcs9m6f', // $4.90 USD
   LIFETIME: 'pri_01m708eevn06vvarffpabpyprd'     // $14.90 USD (Early Bird)
 };
 
@@ -34,7 +34,7 @@ function escapeHtml(str) {
 // Global copy helper for license key (LND-06)
 window.copyLicenseKeyToClipboard = function(btn, key) {
   const isZh = window.BHM_CURRENT_LANG === 'zh';
-  if (!navigator.clipboard) {
+  if (!navigator.clipboard || !navigator.clipboard.writeText) {
     const input = document.createElement('textarea');
     input.value = key;
     document.body.appendChild(input);
@@ -42,62 +42,77 @@ window.copyLicenseKeyToClipboard = function(btn, key) {
     document.execCommand('copy');
     document.body.removeChild(input);
   } else {
-    navigator.clipboard.writeText(key);
+    navigator.clipboard.writeText(key).catch(() => {});
   }
-  const origText = btn.innerHTML;
-  btn.innerHTML = isZh ? '✅ 已复制！' : '✅ Copied!';
-  btn.style.background = '#059669';
+  const origText = btn.textContent;
+  btn.textContent = isZh ? '已复制' : 'Copied';
+  btn.classList.add('is-copied');
   setTimeout(() => {
-    btn.innerHTML = origText;
-    btn.style.background = '#2563eb';
+    btn.textContent = origText;
+    btn.classList.remove('is-copied');
   }, 2500);
 };
 
-// Initialize Paddle Billing
+// Initialize Paddle Billing lazily only when PRIMARY_PAYMENT === 'paddle'
 let paddleInitialized = false;
+let paddleScriptLoading = false;
 let activeCheckoutPriceId = null;
 let checkoutOpenTimer = null;
 
 function initPaddle() {
-  if (typeof Paddle !== 'undefined') {
-    try {
-      Paddle.Environment.set('production');
-      Paddle.Initialize({
-        token: PADDLE_CLIENT_TOKEN,
-        eventCallback: function(event) {
-          console.log('[Paddle Event]', event.name, event.data);
-
-          if (event.name === 'checkout.loaded') {
-            if (checkoutOpenTimer) clearTimeout(checkoutOpenTimer);
-          }
-
-          if (event.name === 'checkout.completed') {
-            if (checkoutOpenTimer) clearTimeout(checkoutOpenTimer);
-            const customerEmail = event.data?.customer?.email || '';
-            const orderId = event.data?.id || '';
-            showSuccessNotification(orderId, customerEmail);
-          }
-
-          // LND-03: Catch error & warning events from Paddle and trigger fallback modal
-          if (event.name === 'checkout.error' || event.name === 'checkout.failed' || event.name === 'checkout.warning') {
-            if (checkoutOpenTimer) clearTimeout(checkoutOpenTimer);
-            const errorMsg = event.data?.message || event.data?.detail || 'Paddle payment gateway encountered a temporary validation issue.';
-            console.error('[Paddle Error Event]', event.name, event.data);
-            showCheckoutFallback(activeCheckoutPriceId, errorMsg);
-          }
-        }
-      });
-      paddleInitialized = true;
-      console.log('Paddle.js v2 initialized successfully with production token.');
-    } catch (err) {
-      console.error('Failed to initialize Paddle.js:', err);
+  if (typeof Paddle === 'undefined') {
+    if (typeof document !== 'undefined' && !paddleScriptLoading && !document.querySelector('script[data-bhm-paddle-lazy="true"]')) {
+      paddleScriptLoading = true;
+      const script = document.createElement('script');
+      script.src = 'https://cdn.paddle.com/paddle/v2/paddle.js';
+      script.async = true;
+      script.setAttribute('data-bhm-paddle-lazy', 'true');
+      script.onload = () => {
+        paddleScriptLoading = false;
+        initPaddle();
+      };
+      script.onerror = () => {
+        paddleScriptLoading = false;
+        console.warn('Failed to lazy-load Paddle.js.');
+      };
+      document.head.appendChild(script);
     }
-  } else {
-    console.warn('Paddle.js script not loaded yet.');
+    return;
+  }
+
+  if (paddleInitialized) return;
+
+  try {
+    Paddle.Environment.set('production');
+    Paddle.Initialize({
+      token: PADDLE_CLIENT_TOKEN,
+      eventCallback: function(event) {
+        if (event.name === 'checkout.loaded') {
+          if (checkoutOpenTimer) clearTimeout(checkoutOpenTimer);
+        }
+
+        if (event.name === 'checkout.completed') {
+          if (checkoutOpenTimer) clearTimeout(checkoutOpenTimer);
+          const customerEmail = event.data?.customer?.email || '';
+          const orderId = event.data?.id || '';
+          showSuccessNotification(orderId, customerEmail);
+        }
+
+        if (event.name === 'checkout.error' || event.name === 'checkout.failed' || event.name === 'checkout.warning') {
+          if (checkoutOpenTimer) clearTimeout(checkoutOpenTimer);
+          const errorMsg = event.data?.message || event.data?.detail || 'Paddle payment gateway encountered a temporary validation issue.';
+          console.error('[Paddle Error Event]', event.name, event.data);
+          showCheckoutFallback(activeCheckoutPriceId, errorMsg);
+        }
+      }
+    });
+    paddleInitialized = true;
+  } catch (err) {
+    console.error('Failed to initialize Paddle.js:', err);
   }
 }
 
-// Show friendly checkout fallback modal when Paddle.js is unavailable or blocked
+// Show friendly checkout fallback modal when checkout overlay is unavailable or blocked
 function showCheckoutFallback(priceId, reason) {
   const isZh = window.BHM_CURRENT_LANG === 'zh';
   const existing = document.querySelector('.checkout-fallback-modal');
@@ -106,56 +121,58 @@ function showCheckoutFallback(priceId, reason) {
   const safeReason = escapeHtml(reason || (isZh ? '支付结算组件未能正常初始化浮层模式。' : 'The payment checkout library could not initialize overlay mode.'));
   const safeTitle = escapeHtml(isZh ? '支付网关安全提醒' : 'Payment Gateway Notice');
   const safeStepsTitle = escapeHtml(isZh ? '推荐排查与解决步骤：' : 'Recommended Next Steps:');
-  const safeStep1Html = isZh
+  const safeStep1 = escapeHtml(isZh
     ? '如果您开启了广告拦截插件 (如 uBlock Origin, Brave Shields, AdGuard)，请对本站暂时放行后刷新页面。'
-    : 'If you use an ad-blocker (uBlock Origin, Brave Shields, AdGuard), please pause it for this page and refresh.';
+    : 'If you use an ad-blocker (uBlock Origin, Brave Shields, AdGuard), please pause it for this page and refresh.');
   const safeStep2 = escapeHtml(isZh
     ? '请确保浏览器未禁用第三方 Cookie 或跨域结算安全框架。'
     : 'Ensure cookies and cross-origin frames are allowed for payment checkout.');
   const safeStep3Html = isZh
-    ? '或者直接发送邮件至 <a href="mailto:bhm@geoscore.help?subject=BHM-PRO%20购买协助" style="color: #60a5fa; text-decoration: underline;">bhm@geoscore.help</a> 获取人工优先结算协助。'
-    : 'Or directly email us at <a href="mailto:bhm@geoscore.help?subject=BHM-PRO%20Purchase%20Assistance" style="color: #60a5fa; text-decoration: underline;">bhm@geoscore.help</a> for immediate priority checkout assistance.';
+    ? '或者直接发送邮件至 <a href="mailto:bhm@geoscore.help?subject=BHM-PRO%20Purchase%20Assistance" class="bhm-modal-link">bhm@geoscore.help</a> 获取人工优先结算协助。'
+    : 'Or directly email us at <a href="mailto:bhm@geoscore.help?subject=BHM-PRO%20Purchase%20Assistance" class="bhm-modal-link">bhm@geoscore.help</a> for immediate priority checkout assistance.';
   const safeCloseBtn = escapeHtml(isZh ? '关闭' : 'Close');
   const safeRefreshBtn = escapeHtml(isZh ? '刷新页面' : 'Refresh Page');
 
   const modal = document.createElement('div');
   modal.className = 'checkout-fallback-modal';
-  modal.style.position = 'fixed';
-  modal.style.inset = '0';
-  modal.style.background = 'rgba(0,0,0,0.85)';
-  modal.style.backdropFilter = 'blur(10px)';
-  modal.style.zIndex = '99999';
-  modal.style.display = 'flex';
-  modal.style.alignItems = 'center';
-  modal.style.justifyContent = 'center';
-  modal.style.padding = '20px';
+  modal.setAttribute('role', 'dialog');
+  modal.setAttribute('aria-modal', 'true');
 
   modal.innerHTML = `
-    <div style="background: #1e293b; border: 1px solid #3b82f6; border-radius: 16px; padding: 32px; max-width: 520px; width: 100%; text-align: left; color: #fff; box-shadow: 0 25px 60px rgba(0,0,0,0.7);">
-      <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px;">
-        <div style="display: flex; align-items: center; gap: 10px;">
-          <span style="font-size: 28px;">🛡️</span>
-          <h3 style="font-size: 20px; font-weight: 700; color: #60a5fa; margin: 0;">${safeTitle}</h3>
+    <div class="bhm-modal-card">
+      <div class="bhm-modal-head">
+        <div class="bhm-modal-title-group">
+          <span class="bhm-modal-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </span>
+          <h3 class="bhm-modal-title">${safeTitle}</h3>
         </div>
-        <button onclick="this.closest('.checkout-fallback-modal').remove()" style="background: none; border: none; color: #94a3b8; font-size: 24px; cursor: pointer; padding: 4px;">&times;</button>
+        <button type="button" class="bhm-modal-close" aria-label="${safeCloseBtn}">&times;</button>
       </div>
-      <p style="color: #cbd5e1; font-size: 14px; margin-bottom: 16px; line-height: 1.6;">
-        ${safeReason}
-      </p>
-      <div style="background: #0f172a; border: 1px solid #334155; border-radius: 10px; padding: 16px; margin-bottom: 20px;">
-        <h4 style="font-size: 13px; text-transform: uppercase; letter-spacing: 0.05em; color: #38bdf8; margin-bottom: 8px;">${safeStepsTitle}</h4>
-        <ul style="padding-left: 20px; margin: 0; color: #94a3b8; font-size: 13px; line-height: 1.7;">
-          <li>${safeStep1Html}</li>
+      <p class="bhm-modal-desc">${safeReason}</p>
+      <div class="bhm-modal-steps">
+        <h4 class="bhm-modal-steps-title">${safeStepsTitle}</h4>
+        <ul class="bhm-modal-steps-list">
+          <li>${safeStep1}</li>
           <li>${safeStep2}</li>
           <li>${safeStep3Html}</li>
         </ul>
       </div>
-      <div style="display: flex; gap: 12px; justify-content: flex-end;">
-        <button onclick="this.closest('.checkout-fallback-modal').remove()" style="background: #334155; color: #fff; border: none; padding: 10px 20px; border-radius: 8px; font-weight: 600; cursor: pointer;">${safeCloseBtn}</button>
-        <button onclick="location.reload()" style="background: #2563eb; color: #fff; border: none; padding: 10px 20px; border-radius: 8px; font-weight: 600; cursor: pointer;">${safeRefreshBtn}</button>
+      <div class="bhm-modal-actions">
+        <button type="button" class="bhm-modal-btn-secondary" data-bhm-modal-close="true">${safeCloseBtn}</button>
+        <button type="button" class="bhm-modal-btn-primary" data-bhm-modal-refresh="true">${safeRefreshBtn}</button>
       </div>
     </div>
   `;
+
+  modal.querySelectorAll('.bhm-modal-close, [data-bhm-modal-close="true"]').forEach(btn => {
+    btn.addEventListener('click', () => modal.remove());
+  });
+  const refreshBtn = modal.querySelector('[data-bhm-modal-refresh="true"]');
+  if (refreshBtn) {
+    refreshBtn.addEventListener('click', () => window.location.reload());
+  }
+
   document.body.appendChild(modal);
 }
 
@@ -168,22 +185,19 @@ window.openCheckout = function(priceKeyOrId, event) {
     gumroadUrl = GUMROAD_URLS.TEAM;
   }
 
-  // 1. If PRIMARY_PAYMENT is gumroad, route directly to Gumroad
   if (PRIMARY_PAYMENT === 'gumroad') {
     if (typeof GumroadOverlay !== 'undefined' && GumroadOverlay.open) {
       if (event && event.preventDefault) event.preventDefault();
       GumroadOverlay.open({ url: gumroadUrl });
       return;
     }
-    // If event is present on an <a> tag, native link opens Gumroad
     if (event) {
       return;
     }
-    window.open(gumroadUrl, '_blank');
+    window.open(gumroadUrl, '_blank', 'noopener,noreferrer');
     return;
   }
 
-  // 2. Otherwise route to Paddle
   openPaddleCheckout(priceKeyOrId);
 };
 
@@ -192,7 +206,7 @@ window.openPaddleCheckout = function(priceKeyOrId) {
   activeCheckoutPriceId = priceId;
   const tier = (priceKeyOrId === 'SINGLE_WASH' || priceId === PRICE_IDS.SINGLE_WASH) ? 'SINGLE_WASH' : 'LTD';
 
-  if (!paddleInitialized && typeof Paddle !== 'undefined') {
+  if (!paddleInitialized) {
     initPaddle();
   }
 
@@ -246,11 +260,14 @@ function showSuccessNotification(orderId, email) {
   const safeOrderId = escapeHtml(orderId);
   const safeEmail = escapeHtml(email);
 
-  const safeTitle = escapeHtml(isZh ? '🎉 支付成功！' : '🎉 Payment Successful!');
+  const safeTitle = escapeHtml(isZh ? '支付成功' : 'Payment Successful');
   const safeDescHtml = isZh
-    ? `感谢您升级至 BHM-PRO！您的 Ed25519 数字授权密钥已经铸造完成，并已同步发送至 <strong>${safeEmail || '您的邮箱'}</strong>。`
-    : `Thank you for upgrading to BHM-PRO! Your Ed25519 digital license key has been minted and will be sent to <strong>${safeEmail || 'your email'}</strong>.`;
+    ? '感谢您升级至 BHM-PRO！您的 Ed25519 数字授权密钥已经铸造完成，并已同步发送至 <strong>' + (safeEmail || '您的邮箱') + '</strong>。'
+    : 'Thank you for upgrading to BHM-PRO! Your Ed25519 digital license key has been minted and will be sent to <strong>' + (safeEmail || 'your email') + '</strong>.';
   const safeOrderLabel = escapeHtml(isZh ? '订单编号: ' : 'Order ID: ');
+  const safeOrderBlockHtml = safeOrderId
+    ? '<div class="bhm-modal-order-box">' + safeOrderLabel + safeOrderId + '</div>'
+    : '';
   const safeLookupHint = escapeHtml(isZh
     ? '您也可以在下方自助找回模块中直接提取密钥。'
     : 'You can also retrieve your license immediately below using your Order ID and Email.');
@@ -258,26 +275,29 @@ function showSuccessNotification(orderId, email) {
 
   const modal = document.createElement('div');
   modal.className = 'payment-success-modal-overlay';
-  modal.style.position = 'fixed';
-  modal.style.inset = '0';
-  modal.style.background = 'rgba(0,0,0,0.85)';
-  modal.style.backdropFilter = 'blur(10px)';
-  modal.style.zIndex = '99999';
-  modal.style.display = 'flex';
-  modal.style.alignItems = 'center';
-  modal.style.justifyContent = 'center';
-  modal.style.padding = '20px';
+  modal.setAttribute('role', 'dialog');
+  modal.setAttribute('aria-modal', 'true');
 
   modal.innerHTML = `
-    <div style="background: #1e293b; border: 1px solid #10b981; border-radius: 16px; padding: 32px; max-width: 500px; text-align: center; color: #fff; box-shadow: 0 25px 60px rgba(0,0,0,0.7);">
-      <div style="font-size: 40px; margin-bottom: 12px;">🎉</div>
-      <h3 style="font-size: 22px; font-weight: 800; margin-bottom: 8px; color: #34d399;">${safeTitle}</h3>
-      <p style="color: #94a3b8; font-size: 14px; margin-bottom: 16px;">${safeDescHtml}</p>
-      ${safeOrderId ? `<div style="background: #0f172a; border: 1px solid #334155; padding: 12px; border-radius: 8px; font-family: monospace; font-size: 13px; margin-bottom: 20px; word-break: break-all;">${safeOrderLabel}${safeOrderId}</div>` : ''}
-      <p style="color: #cbd5e1; font-size: 13px; margin-bottom: 20px;">${safeLookupHint}</p>
-      <button onclick="this.closest('.payment-success-modal-overlay').remove()" style="background: #2563eb; color: #fff; border: none; padding: 10px 24px; border-radius: 8px; font-weight: 700; cursor: pointer;">${safeBtnText}</button>
+    <div class="bhm-modal-card bhm-modal-card--success">
+      <div class="bhm-modal-icon" aria-hidden="true">
+        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+      </div>
+      <h3 class="bhm-modal-title">${safeTitle}</h3>
+      <p class="bhm-modal-desc">${safeDescHtml}</p>
+      ${safeOrderBlockHtml}
+      <p class="bhm-modal-desc">${safeLookupHint}</p>
+      <div class="bhm-modal-actions">
+        <button type="button" class="bhm-modal-btn-primary" data-bhm-modal-close="true">${safeBtnText}</button>
+      </div>
     </div>
   `;
+
+  const closeBtn = modal.querySelector('[data-bhm-modal-close="true"]');
+  if (closeBtn) {
+    closeBtn.addEventListener('click', () => modal.remove());
+  }
+
   document.body.appendChild(modal);
 }
 
@@ -298,23 +318,21 @@ async function handleLicenseLookup(e) {
   const email = emailInput.value.trim().toLowerCase();
 
   if (!rawOrderId || !email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-    resultBox.className = 'lookup-result error';
+    resultBox.className = 'lookup-result is-visible error';
     resultBox.textContent = isZh
       ? '请输入有效的 Gumroad 订单号/交易编号与购买时填写的邮箱地址。'
       : 'Please enter a valid Gumroad Order ID and purchase Email.';
-    resultBox.style.display = 'block';
     return;
   }
 
-  resultBox.className = 'lookup-result';
+  resultBox.className = 'lookup-result is-visible';
   resultBox.textContent = lookupRetryCount > 0
     ? (isZh
-        ? `正在向边缘授权节点查询授权记录 (第 ${lookupRetryCount + 1}/${MAX_LOOKUP_RETRIES + 1} 次尝试)...`
-        : `Querying licensing server (Attempt ${lookupRetryCount + 1}/${MAX_LOOKUP_RETRIES + 1})...`)
+        ? '正在向边缘授权节点查询授权记录 (第 ' + (lookupRetryCount + 1) + '/' + (MAX_LOOKUP_RETRIES + 1) + ' 次尝试)...'
+        : 'Querying licensing server (Attempt ' + (lookupRetryCount + 1) + '/' + (MAX_LOOKUP_RETRIES + 1) + ')...')
     : (isZh
         ? '正在向边缘授权节点查询授权记录...'
         : 'Querying licensing server...');
-  resultBox.style.display = 'block';
 
   try {
     const workerUrl = `https://bhm-pro-license-worker.geo-score.workers.dev/license?order_id=${encodeURIComponent(rawOrderId)}&email=${encodeURIComponent(email)}`;
@@ -329,156 +347,255 @@ async function handleLicenseLookup(e) {
     if (res.ok && data.success && (data.licenseKey || (Array.isArray(data.licenseKeys) && data.licenseKeys.length > 0))) {
       lookupRetryCount = 0;
       const safeTier = escapeHtml(data.tier || 'PRO');
-      resultBox.className = 'lookup-result success';
+      resultBox.className = 'lookup-result is-visible success';
 
       if (Array.isArray(data.licenseKeys) && data.licenseKeys.length > 1) {
         const safeTeamTitle = escapeHtml(isZh
-          ? `✅ 团队包授权密钥查询成功（共 ${data.licenseKeys.length} 枚独立席位）：`
-          : `✅ Team Pack Licenses Retrieved (${data.licenseKeys.length} Independent Seats):`);
-        const safeCopySeatText = escapeHtml(isZh ? '📋 复制' : '📋 Copy');
+          ? '团队包授权密钥查询成功（共 ' + data.licenseKeys.length + ' 枚独立席位）：'
+          : 'Team Pack Licenses Retrieved (' + data.licenseKeys.length + ' Independent Seats):');
+        const safeCopySeatText = escapeHtml(isZh ? '复制' : 'Copy');
         const safeCopyAllText = escapeHtml(isZh
-          ? `📋 一键复制全部 ${data.licenseKeys.length} 枚密钥`
-          : `📋 Copy All ${data.licenseKeys.length} Keys`);
+          ? '一键复制全部 ' + data.licenseKeys.length + ' 枚密钥'
+          : 'Copy All ' + data.licenseKeys.length + ' Keys');
         const safeTierHintHtml = isZh
-          ? `授权版本: <strong>${safeTier}</strong> • 每位团队成员使用独立席位密钥粘贴至 BHM-PRO 即可激活。`
-          : `Tier: <strong>${safeTier}</strong> • Assign one independent seat key per team member to activate BHM-PRO.`;
+          ? '授权版本: <strong>' + safeTier + '</strong> • 每位团队成员使用独立席位密钥粘贴至 BHM-PRO 即可激活。'
+          : 'Tier: <strong>' + safeTier + '</strong> • Assign one independent seat key per team member to activate BHM-PRO.';
 
         const safeKeysHtml = data.licenseKeys.map((rawKey, idx) => {
           const safeSeatKey = escapeHtml(rawKey);
-          const safeSeatLabel = escapeHtml(isZh ? `席位 #${idx + 1}` : `Seat #${idx + 1}`);
-          return `
-            <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; background: rgba(0,0,0,0.5); padding: 8px 10px; border-radius: 6px; margin: 6px 0; border: 1px solid rgba(16,185,129,0.3);">
-              <div style="min-width: 0; flex: 1;">
-                <span style="display: inline-block; font-size: 11px; font-weight: 700; color: #38bdf8; margin-bottom: 2px;">${safeSeatLabel}</span>
-                <div style="word-break: break-all; font-family: monospace; font-size: 12px; color: #6ee7b7;">${safeSeatKey}</div>
-              </div>
-              <button type="button" data-key="${safeSeatKey}" onclick="copyLicenseKeyToClipboard(this, this.getAttribute('data-key'))" style="flex-shrink: 0; background: #2563eb; color: #fff; border: none; padding: 6px 12px; border-radius: 6px; font-weight: 600; cursor: pointer; font-size: 12px;">${safeCopySeatText}</button>
-            </div>
-          `;
+          const safeSeatLabel = escapeHtml(isZh ? '席位 #' + (idx + 1) : 'Seat #' + (idx + 1));
+          return (
+            '<div class="bhm-seat-row">' +
+              '<div class="bhm-seat-info">' +
+                '<span class="bhm-seat-label">' + safeSeatLabel + '</span>' +
+                '<div class="bhm-seat-key">' + safeSeatKey + '</div>' +
+              '</div>' +
+              '<button type="button" class="bhm-btn-copy" data-key="' + safeSeatKey + '">' + safeCopySeatText + '</button>' +
+            '</div>'
+          );
         }).join('');
 
         const safeAllKeys = escapeHtml(data.licenseKeys.join('\n'));
         resultBox.innerHTML = `
-          <strong>${safeTeamTitle}</strong><br>
-          <div style="margin: 8px 0;">${safeKeysHtml}</div>
-          <div style="display: flex; gap: 10px; align-items: center; margin-top: 10px; flex-wrap: wrap;">
-            <button type="button" data-key="${safeAllKeys}" onclick="copyLicenseKeyToClipboard(this, this.getAttribute('data-key'))" style="background: #2563eb; color: #fff; border: none; padding: 6px 14px; border-radius: 6px; font-weight: 600; cursor: pointer; font-size: 12px;">${safeCopyAllText}</button>
-            <small style="color: #94a3b8;">${safeTierHintHtml}</small>
+          <strong>${safeTeamTitle}</strong>
+          <div class="bhm-seat-list">${safeKeysHtml}</div>
+          <div class="bhm-copy-all-row">
+            <button type="button" class="bhm-btn-copy" data-key="${safeAllKeys}">${safeCopyAllText}</button>
+            <small class="bhm-muted-note">${safeTierHintHtml}</small>
           </div>
         `;
       } else {
         const primaryKey = data.licenseKey || data.licenseKeys[0];
         const safeKey = escapeHtml(primaryKey);
-        const safeSuccessTitle = escapeHtml(isZh ? '✅ 授权密钥查询成功：' : '✅ License Retrieved Successfully:');
-        const safeCopyBtnText = escapeHtml(isZh ? '📋 复制授权码' : '📋 Copy License Key');
+        const safeSuccessTitle = escapeHtml(isZh ? '授权密钥查询成功：' : 'License Retrieved Successfully:');
+        const safeCopyBtnText = escapeHtml(isZh ? '复制授权码' : 'Copy License Key');
         const safeTierHintHtml = isZh
-          ? `授权版本: <strong>${safeTier}</strong> • 复制后粘贴至 BHM-PRO 侧边栏或大盘即可直接激活。`
-          : `Tier: <strong>${safeTier}</strong> • Paste into BHM-PRO SidePanel or Dashboard to activate.`;
+          ? '授权版本: <strong>' + safeTier + '</strong> • 复制后粘贴至 BHM-PRO 侧边栏或大盘即可直接激活。'
+          : 'Tier: <strong>' + safeTier + '</strong> • Paste into BHM-PRO SidePanel or Dashboard to activate.';
 
         resultBox.innerHTML = `
-          <strong>${safeSuccessTitle}</strong><br>
-          <div style="background: rgba(0,0,0,0.5); padding: 10px; border-radius: 6px; margin: 8px 0; word-break: break-all; font-family: monospace; font-size: 12px; color: #6ee7b7; border: 1px solid rgba(16,185,129,0.3);">
-            ${safeKey}
-          </div>
-          <div style="display: flex; gap: 10px; align-items: center; margin-top: 8px; flex-wrap: wrap;">
-            <button type="button" data-key="${safeKey}" onclick="copyLicenseKeyToClipboard(this, this.getAttribute('data-key'))" style="background: #2563eb; color: #fff; border: none; padding: 6px 14px; border-radius: 6px; font-weight: 600; cursor: pointer; font-size: 12px;">${safeCopyBtnText}</button>
-            <small style="color: #94a3b8;">${safeTierHintHtml}</small>
+          <strong>${safeSuccessTitle}</strong>
+          <div class="bhm-single-key-box">${safeKey}</div>
+          <div class="bhm-copy-all-row">
+            <button type="button" class="bhm-btn-copy" data-key="${safeKey}">${safeCopyBtnText}</button>
+            <small class="bhm-muted-note">${safeTierHintHtml}</small>
           </div>
         `;
       }
+
+      resultBox.querySelectorAll('.bhm-btn-copy').forEach(btn => {
+        btn.addEventListener('click', () => {
+          window.copyLicenseKeyToClipboard(btn, btn.getAttribute('data-key') || '');
+        });
+      });
     } else if (res.status === 404 && lookupRetryCount < MAX_LOOKUP_RETRIES) {
       lookupRetryCount++;
-      resultBox.className = 'lookup-result';
-      const retryMsg = isZh
-        ? `<span>⏳ 订单正在由 Gumroad Webhook 处理中，将在 5 秒后自动重试... (${lookupRetryCount}/${MAX_LOOKUP_RETRIES})</span>`
-        : `<span>⏳ Order processing by Gumroad Webhook. Auto-retrying in 5 seconds... (${lookupRetryCount}/${MAX_LOOKUP_RETRIES})</span>`;
-      resultBox.innerHTML = retryMsg;
+      resultBox.className = 'lookup-result is-visible';
+      const safeRetryPrefix = escapeHtml(isZh
+        ? '订单正在由 Gumroad Webhook 处理中，将在 5 秒后自动重试...'
+        : 'Order processing by Gumroad Webhook. Auto-retrying in 5 seconds...');
+      resultBox.innerHTML = `<span>${safeRetryPrefix} (${lookupRetryCount}/${MAX_LOOKUP_RETRIES})</span>`;
       setTimeout(() => handleLicenseLookup({}), 5000);
     } else {
       lookupRetryCount = 0;
-      resultBox.className = 'lookup-result error';
+      resultBox.className = 'lookup-result is-visible error';
       resultBox.textContent = data.error || (isZh
         ? '未查询到该订单号与邮箱对应的有效授权。如果您刚刚完成支付，请稍候 1-2 分钟等待 Gumroad Webhook 处理完毕，或联系开发者邮箱 bhm@geoscore.help。'
         : 'No active license found for this Order ID and Email. If you just completed checkout, please wait 1-2 minutes for Gumroad webhook verification, or contact support at bhm@geoscore.help.');
     }
   } catch (err) {
     lookupRetryCount = 0;
-    resultBox.className = 'lookup-result error';
-    resultBox.innerHTML = isZh
-      ? `无法连接至授权网关。只要您的订单扣款成功，授权记录已永久安全存档。请发送邮件至 <strong>bhm@geoscore.help</strong> 附上您的付款凭据。`
-      : `Unable to reach verification gateway. If your order was processed, your license key is safely recorded. Please contact <strong>bhm@geoscore.help</strong> with your order receipt.`;
+    resultBox.className = 'lookup-result is-visible error';
+    const safeGatewayErrHtml = isZh
+      ? '无法连接至授权网关。只要您的订单扣款成功，授权记录已永久安全存档。请发送邮件至 <strong>bhm@geoscore.help</strong> 附上您的付款凭据。'
+      : 'Unable to reach verification gateway. If your order was processed, your license key is safely recorded. Please contact <strong>bhm@geoscore.help</strong> with your order receipt.';
+    resultBox.innerHTML = `${safeGatewayErrHtml}`;
   }
+}
+
+// ==========================================================================
+// 2D GPU Sliding Tab Indicator Controller
+// ==========================================================================
+function initTabIndicatorGroup(containerSelector, buttonSelector) {
+  const container = document.querySelector(containerSelector);
+  if (!container) return null;
+
+  let indicator = container.querySelector('.tab-indicator');
+  if (!indicator) {
+    indicator = document.createElement('div');
+    indicator.className = 'tab-indicator';
+    indicator.setAttribute('aria-hidden', 'true');
+    container.prepend(indicator);
+  }
+
+  function sync() {
+    const activeBtn = container.querySelector(buttonSelector + '.active');
+    if (!indicator || !activeBtn) return;
+    const x = activeBtn.offsetLeft;
+    const y = activeBtn.offsetTop + activeBtn.offsetHeight - 2;
+    const w = activeBtn.offsetWidth;
+    indicator.style.transform = `translate(${x}px, ${y}px) scaleX(${Math.max(1, w)})`;
+  }
+
+  requestAnimationFrame(sync);
+  window.addEventListener('resize', sync);
+  window.addEventListener('bhm-lang-changed', () => requestAnimationFrame(sync));
+
+  return { sync };
 }
 
 // Interactive Feature Tabs
 function setupTabs() {
   const tabBtns = document.querySelectorAll('.tab-btn');
   const tabPanels = document.querySelectorAll('.tab-panel');
+  if (!tabBtns.length || !tabPanels.length) return;
+
+  const indicatorCtrl = initTabIndicatorGroup('.features-tabs-nav', '.tab-btn');
 
   tabBtns.forEach(btn => {
     btn.addEventListener('click', () => {
       const targetId = btn.getAttribute('data-tab');
 
-      tabBtns.forEach(b => b.classList.remove('active'));
+      tabBtns.forEach(b => {
+        b.classList.remove('active');
+        b.setAttribute('aria-selected', 'false');
+      });
       tabPanels.forEach(p => p.classList.remove('active'));
 
       btn.classList.add('active');
+      btn.setAttribute('aria-selected', 'true');
       const targetPanel = document.getElementById(targetId);
       if (targetPanel) {
         targetPanel.classList.add('active');
       }
+      if (indicatorCtrl) indicatorCtrl.sync();
     });
   });
 }
 
-// FAQ Accordion
+// FAQ Accordion (CSS grid-template-rows: 0fr -> 1fr)
 function setupFAQ() {
   const faqItems = document.querySelectorAll('.faq-item');
 
   faqItems.forEach(item => {
-    const question = item.querySelector('.faq-question');
-    const answer = item.querySelector('.faq-answer');
-
-    if (!question || !answer) return;
+    const question = item.querySelector('.faq-question, .faq-btn');
+    if (!question) return;
 
     question.addEventListener('click', () => {
       const isOpen = item.classList.contains('open');
 
-      // Close all other items
-      faqItems.forEach(i => {
-        i.classList.remove('open');
-        const a = i.querySelector('.faq-answer');
-        if (a) a.style.maxHeight = null;
+      faqItems.forEach(other => {
+        other.classList.remove('open');
+        const q = other.querySelector('.faq-question, .faq-btn');
+        if (q) q.setAttribute('aria-expanded', 'false');
       });
 
-      // Toggle current
       if (!isOpen) {
         item.classList.add('open');
-        answer.style.maxHeight = answer.scrollHeight + 'px';
+        question.setAttribute('aria-expanded', 'true');
       }
     });
   });
 }
 
-// Mobile Menu Toggle
+// Mobile Menu Toggle (Locked to .nav-links.active across all 12 HTML pages)
 function setupMobileMenu() {
   const menuBtn = document.querySelector('.mobile-menu-btn');
   const navLinks = document.querySelector('.nav-links');
 
   if (menuBtn && navLinks) {
     menuBtn.addEventListener('click', () => {
-      navLinks.classList.toggle('active');
+      const isActive = navLinks.classList.toggle('active');
+      menuBtn.setAttribute('aria-expanded', String(isActive));
     });
 
     navLinks.querySelectorAll('a').forEach(link => {
       link.addEventListener('click', () => {
         navLinks.classList.remove('active');
+        menuBtn.setAttribute('aria-expanded', 'false');
       });
     });
   }
 }
 
-// Check URL parameters for return after checkout redirect (Gumroad & fallback gateways)
+// Legal Page View Mode Switcher (privacy.html, terms.html, refund.html)
+function setupLegalMode() {
+  const content = document.querySelector('.legal-content');
+  const viewBtns = document.querySelectorAll('.legal-view-btn');
+  if (!content && !viewBtns.length) return;
+
+  function updateLegalView(mode) {
+    if (!content) return;
+    const validMode = (mode === 'zh' || mode === 'en' || mode === 'bilingual') ? mode : 'en';
+    content.setAttribute('data-legal-mode', validMode);
+
+    viewBtns.forEach(btn => {
+      const btnMode = btn.getAttribute('data-mode') || btn.getAttribute('data-view-mode');
+      const isActive = btnMode === validMode;
+      btn.classList.toggle('active', isActive);
+      btn.setAttribute('aria-pressed', String(isActive));
+    });
+  }
+
+  viewBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const mode = btn.getAttribute('data-mode') || btn.getAttribute('data-view-mode');
+      updateLegalView(mode);
+      if ((mode === 'zh' || mode === 'en') && window.BHM_LANDING_I18N && typeof window.BHM_LANDING_I18N.setLang === 'function') {
+        window.BHM_LANDING_I18N.setLang(mode);
+      }
+    });
+  });
+
+  window.addEventListener('bhm-lang-changed', (e) => {
+    const curMode = content ? content.getAttribute('data-legal-mode') : null;
+    if (curMode !== 'bilingual' && e && e.detail && e.detail.lang) {
+      updateLegalView(e.detail.lang);
+    }
+  });
+
+  const initialMode = (window.BHM_CURRENT_LANG === 'zh' || window.BHM_CURRENT_LANG === 'en')
+    ? window.BHM_CURRENT_LANG
+    : (content ? content.getAttribute('data-legal-mode') || 'en' : 'en');
+  updateLegalView(initialMode);
+}
+
+// Spotlight Pointer Tracking (strictly fine pointers / desktop hover only)
+function setupSpotlight() {
+  if (!window.matchMedia || !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+  const panels = document.querySelectorAll('.spotlight-panel');
+  if (!panels.length) return;
+
+  panels.forEach(panel => {
+    panel.addEventListener('pointermove', (e) => {
+      const rect = panel.getBoundingClientRect();
+      panel.style.setProperty('--mx', (e.clientX - rect.left) + 'px');
+      panel.style.setProperty('--my', (e.clientY - rect.top) + 'px');
+    });
+  });
+}
+
+// Check URL parameters for return after checkout redirect
 function checkCheckoutSuccess() {
   const urlParams = new URLSearchParams(window.location.search);
   if (urlParams.get('checkout') === 'success' || urlParams.has('order_number') || urlParams.has('sale_id') || urlParams.has('_paddle_checkout') || urlParams.has('transaction_id')) {
@@ -511,7 +628,7 @@ function checkCheckoutSuccess() {
 }
 
 // ==========================================================================
-// Hero Interactive Simulation Sandbox & GA4 Conversion Tracking (P0-3)
+// Hero Interactive Simulation Sandbox & Playbook Tabs
 // ==========================================================================
 function trackGA4Event(eventName, params = {}) {
   if (typeof window !== 'undefined' && typeof window.gtag === 'function') {
@@ -521,13 +638,59 @@ function trackGA4Event(eventName, params = {}) {
   }
 }
 
+let simPlaybookIndicatorCtrl = null;
+
+function prefersReducedMotion() {
+  return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+}
+
+function animateCount(el, from, to, durationMs) {
+  if (!el) return;
+  if (prefersReducedMotion() || durationMs <= 0) {
+    el.textContent = to.toLocaleString('en-US');
+    return;
+  }
+  const start = performance.now();
+  el.classList.remove('is-ticking');
+  void el.offsetWidth;
+  el.classList.add('is-ticking');
+
+  function frame(now) {
+    const t = Math.min(1, (now - start) / durationMs);
+    const eased = 1 - Math.pow(1 - t, 3);
+    const current = Math.round(from + (to - from) * eased);
+    el.textContent = current.toLocaleString('en-US');
+    if (t < 1) {
+      requestAnimationFrame(frame);
+    } else {
+      el.textContent = to.toLocaleString('en-US');
+    }
+  }
+  requestAnimationFrame(frame);
+}
+
+function triggerClassPop(el, className) {
+  if (!el) return;
+  el.classList.remove(className);
+  void el.offsetWidth;
+  el.classList.add(className);
+}
+
 function setupHeroSimulation() {
   const runBtn = document.getElementById('runHeroDemoBtn');
   const ctaBox = document.getElementById('simCtaBox');
+  const statsBar = document.querySelector('.simulation-stats');
+  const simScannedVal = document.getElementById('simScannedVal');
   const simDeadVal = document.getElementById('simDeadVal');
   const simEcoVal = document.getElementById('simEcoVal');
   const simShieldVal = document.getElementById('simShieldVal');
 
+  const simRows = [
+    document.getElementById('simRow2'),
+    document.getElementById('simRow3'),
+    document.getElementById('simRow4'),
+    document.getElementById('simRow5')
+  ];
   const simTag2 = document.getElementById('simTag2');
   const simTag3 = document.getElementById('simTag3');
   const simTag4 = document.getElementById('simTag4');
@@ -535,55 +698,149 @@ function setupHeroSimulation() {
 
   if (!runBtn) return;
 
-  runBtn.addEventListener('click', () => {
-    trackGA4Event('run_hero_demo', { event_category: 'engagement' });
+  let simTimers = [];
+  let simRunning = false;
+
+  function clearSimTimers() {
+    simTimers.forEach(id => clearTimeout(id));
+    simTimers = [];
+  }
+
+  function setScanProgress(ratio) {
+    if (statsBar) {
+      statsBar.style.setProperty('--scan-progress', String(ratio));
+    }
+  }
+
+  function resetRows(isZh) {
+    [simTag2, simTag3, simTag4, simTag5].forEach(tag => {
+      if (!tag) return;
+      tag.className = 'sim-tag sim-tag-pending';
+      tag.textContent = isZh ? '等待探测' : 'Waiting';
+    });
+    simRows.forEach(row => {
+      if (!row) return;
+      row.classList.remove('is-scanning', 'is-resolved');
+    });
+  }
+
+  function runSimulation(options) {
+    const isAuto = !!(options && options.isAuto);
+    if (simRunning) return;
+    simRunning = true;
+    clearSimTimers();
+
+    if (!isAuto) {
+      trackGA4Event('run_hero_demo', { event_category: 'engagement' });
+    }
 
     runBtn.disabled = true;
     const isZh = window.BHM_CURRENT_LANG === 'zh';
-    runBtn.textContent = isZh ? '⚡ 正在本地沙箱极速重构...' : '⚡ Simulating Local Sandbox Engine...';
+    const labelEl = runBtn.querySelector('[data-i18n]') || runBtn.querySelector('span') || runBtn;
+    labelEl.textContent = isZh ? '正在本地沙箱极速重构...' : 'Simulating Local Sandbox Engine...';
 
     if (ctaBox) ctaBox.classList.add('hidden');
+    resetRows(isZh);
+    if (simScannedVal) simScannedVal.textContent = '0';
+    if (simDeadVal) simDeadVal.textContent = '0';
+    if (simEcoVal) simEcoVal.textContent = '0';
+    if (simShieldVal) simShieldVal.textContent = '0';
+    setScanProgress(0.08);
 
-    // Step 1: Detect 404 dead link
-    setTimeout(() => {
-      if (simDeadVal) simDeadVal.textContent = '48';
+    const row2 = document.getElementById('simRow2');
+    const row3 = document.getElementById('simRow3');
+    const row4 = document.getElementById('simRow4');
+    const row5 = document.getElementById('simRow5');
+
+    animateCount(simScannedVal, 0, 1248, 1800);
+    if (row2) row2.classList.add('is-scanning');
+
+    simTimers.push(setTimeout(() => {
+      setScanProgress(0.30);
+      if (row2) { row2.classList.remove('is-scanning'); row2.classList.add('is-resolved'); }
+      if (row3) row3.classList.add('is-scanning');
+      animateCount(simDeadVal, 0, 48, 420);
       if (simTag2) {
         simTag2.className = 'sim-tag sim-tag-dead';
         simTag2.textContent = isZh ? '404 死链 (DoH 确诊)' : '404 Dead (DoH Confirmed)';
+        triggerClassPop(simTag2, 'is-popping');
       }
-    }, 600);
+    }, 350));
 
-    // Step 2: Cluster GitHub ecosystem
-    setTimeout(() => {
-      if (simDeadVal) simDeadVal.textContent = '142';
-      if (simEcoVal) simEcoVal.textContent = '210';
+    simTimers.push(setTimeout(() => {
+      setScanProgress(0.58);
+      if (row3) { row3.classList.remove('is-scanning'); row3.classList.add('is-resolved'); }
+      if (row4) row4.classList.add('is-scanning');
+      animateCount(simDeadVal, 48, 142, 420);
+      animateCount(simEcoVal, 0, 210, 450);
       if (simTag3) {
         simTag3.className = 'sim-tag sim-tag-eco';
         simTag3.textContent = isZh ? '已归拢: GitHub 生态' : 'Clustered: GitHub';
+        triggerClassPop(simTag3, 'is-popping');
       }
-    }, 1400);
+    }, 950));
 
-    // Step 3: Shield collaborative Figma docs
-    setTimeout(() => {
-      if (simShieldVal) simShieldVal.textContent = '28';
+    simTimers.push(setTimeout(() => {
+      setScanProgress(0.82);
+      if (row4) { row4.classList.remove('is-scanning'); row4.classList.add('is-resolved'); }
+      if (row5) row5.classList.add('is-scanning');
+      animateCount(simShieldVal, 0, 28, 380);
       if (simTag4) {
         simTag4.className = 'sim-tag sim-tag-shield';
         simTag4.textContent = isZh ? '已保护: Figma 协作库' : 'Shielded: Figma';
+        triggerClassPop(simTag4, 'is-popping');
       }
-    }, 2000);
+    }, 1550));
 
-    // Step 4: Cluster AWS Cloud & finish simulation
-    setTimeout(() => {
-      if (simEcoVal) simEcoVal.textContent = '486';
+    simTimers.push(setTimeout(() => {
+      setScanProgress(1);
+      if (row5) { row5.classList.remove('is-scanning'); row5.classList.add('is-resolved'); }
+      animateCount(simEcoVal, 210, 486, 450);
       if (simTag5) {
         simTag5.className = 'sim-tag sim-tag-eco';
         simTag5.textContent = isZh ? '已归拢: AWS 云生态' : 'Clustered: AWS Cloud';
+        triggerClassPop(simTag5, 'is-popping');
       }
 
       runBtn.disabled = false;
-      runBtn.textContent = isZh ? '🔄 再次体验重构' : '🔄 Re-run Simulation';
-      if (ctaBox) ctaBox.classList.remove('hidden');
-    }, 2800);
+      simRunning = false;
+      labelEl.textContent = isZh ? '再次体验重构' : 'Re-run Simulation';
+      if (ctaBox) {
+        ctaBox.classList.remove('hidden');
+        if (simPlaybookIndicatorCtrl) {
+          requestAnimationFrame(() => simPlaybookIndicatorCtrl.sync());
+        }
+      }
+    }, 2150));
+  }
+
+  runBtn.addEventListener('click', () => runSimulation({ isAuto: false }));
+
+  if (!prefersReducedMotion()) {
+    setTimeout(() => runSimulation({ isAuto: true }), 400);
+  }
+}
+
+function setupScrollStagger() {
+  if (prefersReducedMotion() || typeof IntersectionObserver === 'undefined') return;
+  const containers = document.querySelectorAll('.pricing-grid, .arch-grid, .comparison-grid, .blog-grid');
+  if (!containers.length) return;
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      const cards = entry.target.querySelectorAll('.pricing-card, .arch-card, .comparison-card, .blog-card');
+      cards.forEach(card => card.classList.add('stagger-in'));
+      observer.unobserve(entry.target);
+    });
+  }, { threshold: 0.12 });
+
+  containers.forEach(grid => {
+    const cards = grid.querySelectorAll('.pricing-card, .arch-card, .comparison-card, .blog-card');
+    cards.forEach((card, idx) => {
+      card.classList.add('stagger-ready', `stagger-delay-${Math.min(idx, 3)}`);
+    });
+    observer.observe(grid);
   });
 }
 
@@ -591,6 +848,8 @@ function setupSimPlaybookTabs() {
   const tabBtns = document.querySelectorAll('.sim-playbook-tab');
   const panels = document.querySelectorAll('.sim-playbook-panel');
   if (!tabBtns.length || !panels.length) return;
+
+  simPlaybookIndicatorCtrl = initTabIndicatorGroup('#simPlaybookTabs', '.sim-playbook-tab');
 
   tabBtns.forEach(btn => {
     btn.addEventListener('click', () => {
@@ -607,6 +866,7 @@ function setupSimPlaybookTabs() {
       if (targetPanel) {
         targetPanel.classList.add('active');
       }
+      if (simPlaybookIndicatorCtrl) simPlaybookIndicatorCtrl.sync();
       trackGA4Event('click_sim_playbook_tab', { event_category: 'engagement', tab: targetId });
     });
   });
@@ -622,7 +882,7 @@ function renderFallbackBadgeSvg(svgEl, score, dead) {
   const leftW = 112;
   const rightW = Math.max(96, valueText.length * 7 + 16);
   const totalW = leftW + rightW;
-  const color = score >= 90 ? '#10b981' : (score >= 70 ? '#3b82f6' : (score >= 50 ? '#f59e0b' : '#ef4444'));
+  const color = score >= 90 ? '#10B981' : (score >= 70 ? '#38BDF8' : (score >= 50 ? '#F59E0B' : '#EF4444'));
 
   svgEl.setAttribute('width', String(totalW));
   svgEl.setAttribute('height', '24');
@@ -632,7 +892,7 @@ function renderFallbackBadgeSvg(svgEl, score, dead) {
   leftRect.setAttribute('width', String(leftW));
   leftRect.setAttribute('height', '24');
   leftRect.setAttribute('rx', '4');
-  leftRect.setAttribute('fill', '#1e293b');
+  leftRect.setAttribute('fill', '#161B22');
   svgEl.appendChild(leftRect);
 
   const rightRect = document.createElementNS(ns, 'rect');
@@ -646,8 +906,8 @@ function renderFallbackBadgeSvg(svgEl, score, dead) {
   const leftTxt = document.createElementNS(ns, 'text');
   leftTxt.setAttribute('x', String(leftW / 2));
   leftTxt.setAttribute('y', '16');
-  leftTxt.setAttribute('fill', '#f8fafc');
-  leftTxt.setAttribute('font-family', 'Verdana,DejaVu Sans,sans-serif');
+  leftTxt.setAttribute('fill', '#F3F5F8');
+  leftTxt.setAttribute('font-family', 'JetBrains Mono,ui-monospace,monospace');
   leftTxt.setAttribute('font-size', '11');
   leftTxt.setAttribute('font-weight', '600');
   leftTxt.setAttribute('text-anchor', 'middle');
@@ -657,8 +917,8 @@ function renderFallbackBadgeSvg(svgEl, score, dead) {
   const rightTxt = document.createElementNS(ns, 'text');
   rightTxt.setAttribute('x', String(leftW + rightW / 2));
   rightTxt.setAttribute('y', '16');
-  rightTxt.setAttribute('fill', '#ffffff');
-  rightTxt.setAttribute('font-family', 'Verdana,DejaVu Sans,sans-serif');
+  rightTxt.setAttribute('fill', '#04130D');
+  rightTxt.setAttribute('font-family', 'JetBrains Mono,ui-monospace,monospace');
   rightTxt.setAttribute('font-size', '11');
   rightTxt.setAttribute('font-weight', '700');
   rightTxt.setAttribute('text-anchor', 'middle');
@@ -686,7 +946,7 @@ function setupBadgeGenerator() {
     return Math.max(min, Math.min(max, n));
   }
 
-  function updateBadge(scoreRaw, deadRaw) {
+  function updateBadge(scoreRaw, deadRaw, animateStage) {
     const score = clampInt(scoreRaw, 0, 100, 98);
     const dead = clampInt(deadRaw, 0, 50, 0);
 
@@ -705,6 +965,10 @@ function setupBadgeGenerator() {
     }
     previewImg.src = badgeUrl;
 
+    if (animateStage) {
+      triggerClassPop(document.getElementById('badgePreviewStage'), 'is-updated');
+    }
+
     mdInput.value = `[![Bookmark Health](${badgeUrl})](${homeUrl})`;
     htmlInput.value = `<a href="${homeUrl}"><img src="${badgeUrl}" alt="Bookmark Health"></a>`;
   }
@@ -722,10 +986,10 @@ function setupBadgeGenerator() {
     if (fallbackSvg) fallbackSvg.classList.add('hidden');
   });
 
-  scoreRange.addEventListener('input', () => updateBadge(scoreRange.value, deadInput.value));
-  scoreInput.addEventListener('input', () => updateBadge(scoreInput.value, deadInput.value));
-  deadRange.addEventListener('input', () => updateBadge(scoreInput.value, deadRange.value));
-  deadInput.addEventListener('input', () => updateBadge(scoreInput.value, deadInput.value));
+  scoreRange.addEventListener('input', () => updateBadge(scoreRange.value, deadInput.value, true));
+  scoreInput.addEventListener('input', () => updateBadge(scoreInput.value, deadInput.value, true));
+  deadRange.addEventListener('input', () => updateBadge(scoreInput.value, deadRange.value, true));
+  deadInput.addEventListener('input', () => updateBadge(scoreInput.value, deadInput.value, true));
 
   function copySnippet(btn, inputEl, eventName) {
     if (!btn || !inputEl) return;
@@ -738,9 +1002,11 @@ function setupBadgeGenerator() {
     }
     const isZh = window.BHM_CURRENT_LANG === 'zh';
     const prevText = btn.textContent;
-    btn.textContent = isZh ? '✅ 已复制！' : '✅ Copied!';
+    btn.textContent = isZh ? '已复制' : 'Copied';
+    btn.classList.add('is-copied');
     setTimeout(() => {
       btn.textContent = prevText;
+      btn.classList.remove('is-copied');
     }, 2000);
     trackGA4Event(eventName, { event_category: 'engagement' });
   }
@@ -756,28 +1022,24 @@ function setupBadgeGenerator() {
 }
 
 function setupGA4Tracking() {
-  // 监听所有 Chrome Web Store 点击
   document.querySelectorAll('a[href*="chromewebstore.google.com"]').forEach(link => {
     link.addEventListener('click', () => {
       trackGA4Event('click_cws_install', { event_category: 'conversion', link_url: link.href });
     });
   });
 
-  // 监听所有 Gumroad Lifetime 购买点击
   document.querySelectorAll('a[href*="bhm-pro-lifetime"]').forEach(link => {
     link.addEventListener('click', () => {
       trackGA4Event('click_gumroad_lifetime', { event_category: 'conversion', value: 14.90, currency: 'USD' });
     });
   });
 
-  // 监听所有 Gumroad 5-Seat Team 购买点击
   document.querySelectorAll('a[href*="bhm-pro-team"]').forEach(link => {
     link.addEventListener('click', () => {
       trackGA4Event('click_gumroad_team', { event_category: 'conversion', value: 39.00, currency: 'USD' });
     });
   });
 
-  // 监听所有 Gumroad 30-Day 购买点击
   document.querySelectorAll('a[href*="bhm-pro-30day"]').forEach(link => {
     link.addEventListener('click', () => {
       trackGA4Event('click_gumroad_30d', { event_category: 'conversion', value: 4.90, currency: 'USD' });
@@ -793,6 +1055,9 @@ document.addEventListener('DOMContentLoaded', () => {
   setupTabs();
   setupFAQ();
   setupMobileMenu();
+  setupLegalMode();
+  setupSpotlight();
+  setupScrollStagger();
   setupHeroSimulation();
   setupSimPlaybookTabs();
   setupBadgeGenerator();

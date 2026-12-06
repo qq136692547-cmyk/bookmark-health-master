@@ -15,10 +15,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="google-site-verification" content="xjM6DJ-HTfWJNDhOxvGXML22N4C_3wanYB9Ib5DvNlQ" />
   <title data-i18n="meta.title">Bookmark Health Master (BHM-PRO) — Zero 404s. Zero Telemetry. 100% Local.</title>
-  
+
   <!-- SEO & Social Graph Meta Tags -->
-  <meta name="description" content="The privacy-first Chrome extension that detects broken 404 bookmarks with DNS-over-HTTPS diagnostics, auto-clusters 16 Cloud & Dev Ecosystems, and provides atomic undo snapshots.">
-  <meta name="keywords" content="bookmark manager, chrome extension, broken link checker, dead link finder, 404 checker, bookmark cleaner, DoH diagnostics, 16 Cloud & Dev Ecosystems, privacy first, local first">
+  <meta name="description" content="Clean 1,000+ Chrome bookmarks locally with zero telemetry. Dual-stage DoH anti-403 diagnostics, 16 cloud ecosystems clustering, and atomic rollback.">
+  <meta name="keywords" content="bookmark manager, chrome extension, broken link checker, dead link finder, 404 checker, bookmark cleaner, DoH diagnostics, 16 Cloud &amp; Dev Ecosystems, privacy first, local first">
   <meta name="author" content="BHM-PRO Team">
   <meta name="dateModified" content="2026-12-02T18:45:00Z">
   <meta name="last-modified" content="2026-12-02T18:45:00Z">
@@ -35,11 +35,11 @@
   <link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml">
   <link rel="help" type="text/plain" title="LLMs Context" href="/llms.txt">
 
-  <!-- OpenGraph / Facebook / LinkedIn / Reddit -->
+  <!-- OpenGraph / Facebook / LinkedIn -->
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://bhm.geoscore.help/">
-  <meta property="og:title" content="Bookmark Health Master (BHM-PRO) — Clean & Organize Bookmarks">
-  <meta property="og:description" content="Dual-stage dead link prober with DNS-over-HTTPS fallback, 16 Cloud & Dev Ecosystems auto-clustering, Auth-Gated Cloud Docs & Workspaces isolation, and sibling-anchor atomic rollback. 100% Local-First.">
+  <meta property="og:title" content="Bookmark Health Master (BHM-PRO) — Clean &amp; Organize Bookmarks">
+  <meta property="og:description" content="Clean 1,000+ Chrome bookmarks locally with zero telemetry. Dual-stage DoH anti-403 diagnostics, 16 cloud ecosystems clustering, and atomic rollback.">
   <meta property="og:image" content="https://bhm.geoscore.help/assets/twitter-card.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="675">
@@ -47,13 +47,13 @@
   <!-- Twitter / X Cards -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Bookmark Health Master (BHM-PRO)">
-  <meta name="twitter:description" content="Audit broken bookmarks with DNS-over-HTTPS diagnostics, auto-organize 16 Cloud & Dev Ecosystems, and safeguard Auth-Gated Cloud Docs & Workspaces. 100% local, zero cloud telemetry.">
+  <meta name="twitter:description" content="Clean 1,000+ Chrome bookmarks locally with zero telemetry. Dual-stage DoH anti-403 diagnostics, 16 cloud ecosystems clustering, and atomic rollback.">
   <meta name="twitter:image" content="https://bhm.geoscore.help/assets/twitter-card.png">
 
   <!-- Favicon -->
   <link rel="icon" type="image/png" sizes="128x128" href="assets/icon-128.png">
   <link rel="apple-touch-icon" href="assets/icon.png">
-  <meta name="theme-color" content="#0a0e17">
+  <meta name="theme-color" content="#0B0D10">
 
   <!-- Stylesheet -->
   <link rel="stylesheet" href="styles.css">
@@ -260,23 +260,22 @@
   }
   </script>
 
-  <!-- Payment Gateways: Paddle.js v2 CDN & Gumroad Overlay CDN -->
-  <script src="https://cdn.paddle.com/paddle/v2/paddle.js"></script>
-  <script src="https://gumroad.com/js/gumroad.js"></script>
+  <!-- Payment Gateway: Gumroad Overlay (deferred; Paddle lazy-loaded only if active) -->
+  <script src="https://gumroad.com/js/gumroad.js" defer></script>
 </head>
 <body>
-  <div class="ambient-glow"></div>
+  <div class="scroll-progress" aria-hidden="true"></div>
 
   <!-- Navigation Bar -->
   <header class="navbar">
-    <div class="container nav-container">
-      <a href="#" class="brand">
-        <img src="assets/icon-128.png" alt="BHM-PRO Logo" width="36" height="36">
+    <nav class="container nav-container" aria-label="Primary">
+      <a href="/" class="brand">
+        <img src="assets/icon-128.png" alt="BHM-PRO Logo" width="28" height="28">
         <span>BHM-PRO</span>
-        <span class="brand-badge">MV3</span>
+        <span class="brand-badge">v2.2.0 · MV3</span>
       </a>
 
-      <ul class="nav-links">
+      <ul class="nav-links" id="primaryNavLinks">
         <li><a href="#features" data-i18n="nav.features">Features</a></li>
         <li><a href="#architecture" data-i18n="nav.architecture">Architecture</a></li>
         <li><a href="#pricing" data-i18n="nav.pricing">Pricing</a></li>
@@ -287,764 +286,809 @@
         <li><a href="/privacy" data-i18n="nav.privacy">Privacy</a></li>
         <li class="mobile-lang-item">
           <div class="lang-switch-wrapper" role="group" aria-label="Language Selector">
-            <span class="lang-icon" aria-hidden="true">🌐</span>
+            <span class="lang-icon" aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+            </span>
             <button type="button" class="lang-chip" data-lang="zh" title="切换为简体中文">中文</button>
-            <span class="lang-divider">/</span>
+            <span class="lang-divider" aria-hidden="true">/</span>
             <button type="button" class="lang-chip active" data-lang="en" title="Switch to English">EN</button>
           </div>
         </li>
       </ul>
 
       <div class="nav-actions">
-        <!-- Desktop Language Switcher -->
         <div class="lang-switch-wrapper" id="desktop-lang-switcher" role="group" aria-label="Language Selector">
-          <span class="lang-icon" aria-hidden="true">🌐</span>
+          <span class="lang-icon" aria-hidden="true">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          </span>
           <button type="button" class="lang-chip" data-lang="zh" title="切换为简体中文">中文</button>
-          <span class="lang-divider">/</span>
+          <span class="lang-divider" aria-hidden="true">/</span>
           <button type="button" class="lang-chip active" data-lang="en" title="Switch to English">EN</button>
         </div>
 
         <a href="https://github.com/qq136692547-cmyk/bookmark-health-master" target="_blank" rel="noopener noreferrer" class="btn btn-github" title="View Source on GitHub">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
             <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
           </svg>
           <span>GitHub</span>
         </a>
         <a href="https://chromewebstore.google.com/detail/nomieaphhhhhikklfhmhhjcdgicaikgn" target="_blank" rel="noopener noreferrer" class="btn btn-cws">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
             <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/>
           </svg>
           <span data-i18n="nav.addChrome">Add to Chrome (Free)</span>
         </a>
       </div>
 
-      <button class="mobile-menu-btn" aria-label="Toggle Navigation">
-        <svg width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"/>
+      <button type="button" class="mobile-menu-btn" aria-label="Toggle Navigation" aria-expanded="false" aria-controls="primaryNavLinks">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/>
         </svg>
       </button>
-    </div>
+    </nav>
   </header>
 
-  <!-- Hero Section -->
-  <section class="hero">
-    <div class="container">
-      <a href="https://chromewebstore.google.com/detail/nomieaphhhhhikklfhmhhjcdgicaikgn" target="_blank" rel="noopener noreferrer" class="hero-pill">
-        <span class="pulse-dot"></span>
-        <span data-i18n="hero.pill">Live on Chrome Web Store • Manifest V3 • 100% Local Execution</span>
-      </a>
+  <main>
+    <!-- Hero Section (Above-the-Fold 5/7 Telemetry Split; no reveal-section for instant LCP) -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <a href="https://chromewebstore.google.com/detail/nomieaphhhhhikklfhmhhjcdgicaikgn" target="_blank" rel="noopener noreferrer" class="hero-pill">
+              <span class="status-led" aria-hidden="true"></span>
+              <span data-i18n="hero.pill">Live on Chrome Web Store • Manifest V3 • 100% Local Execution</span>
+            </a>
 
-      <h1 class="hero-title" data-i18n-html="hero.title">Clean &amp; Organize 1,000+ Bookmarks in Seconds. Zero False 404s. Zero Cloud Uploads.</h1>
+            <h1 class="hero-title" data-i18n-html="hero.title">Clean &amp; Organize 1,000+ Bookmarks in Seconds. Zero False 404s. Zero Cloud Uploads.</h1>
 
-      <p class="hero-subtitle" data-i18n-html="hero.subtitle">
-        The privacy-first Chrome SidePanel extension engineered for developers and power users. Cross-checks dead links via <strong>DNS-over-HTTPS</strong> to stop WAF false alarms, auto-clusters <strong>16 dev &amp; cloud ecosystems</strong>, and guards every change with <strong>atomic 1-click rollback</strong>.
-      </p>
+            <p class="hero-subtitle" data-i18n-html="hero.subtitle">
+              The privacy-first Chrome SidePanel extension engineered for developers and power users. Cross-checks dead links via <strong>DNS-over-HTTPS</strong> to stop WAF false alarms, auto-clusters <strong>16 dev &amp; cloud ecosystems</strong>, and guards every change with <strong>atomic 1-click rollback</strong>.
+            </p>
 
-      <div class="hero-cta-group">
-        <a href="https://chromewebstore.google.com/detail/nomieaphhhhhikklfhmhhjcdgicaikgn" target="_blank" rel="noopener noreferrer" class="btn btn-cws btn-lg">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/>
-          </svg>
-          <span data-i18n="hero.ctaAdd">Add to Chrome — Free Health Audit</span>
-        </a>
-        <a href="#pricing" class="btn btn-secondary btn-lg" data-i18n="hero.ctaPricing">
-          Get Lifetime Pro — $14.90
-        </a>
-      </div>
-
-      <div class="hero-microcopy" data-i18n="hero.microcopy">
-        No account required • Runs 100% locally in your browser • 14-day money-back guarantee
-      </div>
-
-      <div class="hero-proof">
-        <span class="proof-item">
-          <svg width="16" height="16" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
-          <span data-i18n="hero.proofTelemetry">Zero Cloud Telemetry</span>
-        </span>
-        <span class="proof-item">
-          <svg width="16" height="16" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
-          <span data-i18n="hero.proofCookies">No Cookies Sent (credentials: 'omit')</span>
-        </span>
-        <span class="proof-item">
-          <svg width="16" height="16" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
-          <span data-i18n="hero.proofIntranet">RFC1918 Intranet Shielded</span>
-        </span>
-        <span class="proof-item">
-          <svg width="16" height="16" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
-          <span data-i18n="hero.proofRollback">Atomic Index Rollback</span>
-        </span>
-        <span class="proof-item">
-          <svg width="16" height="16" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
-          <span data-i18n="hero.proofLicense">Offline Ed25519 License</span>
-        </span>
-      </div>
-
-      <!-- Interactive Hero Demo (3秒模拟清理 1,200 条极客书签) -->
-      <div class="hero-simulation-wrapper" id="heroSimulationBox">
-        <div class="simulation-header">
-          <div class="simulation-badge">
-            <span class="live-dot"></span>
-            <span data-i18n="demo.badge">Interactive Sandbox · No Install Required</span>
-          </div>
-          <button id="runHeroDemoBtn" class="btn btn-demo-run" data-i18n="demo.runBtn">
-            ▶ Run Live Simulation (1,200 Bookmarks in 3s)
-          </button>
-        </div>
-
-        <div class="simulation-card">
-          <!-- 模拟状态栏 -->
-          <div class="simulation-stats">
-            <div class="sim-stat">
-              <span class="sim-label" data-i18n="demo.statScanned">Scanned Bookmarks:</span>
-              <span class="sim-val" id="simScannedVal">1,248</span>
-            </div>
-            <div class="sim-stat">
-              <span class="sim-label" data-i18n="demo.statDead">Dead 404s Detected:</span>
-              <span class="sim-val sim-val-dead" id="simDeadVal">0</span>
-            </div>
-            <div class="sim-stat">
-              <span class="sim-label" data-i18n="demo.statEco">16 Ecosystems Clustered:</span>
-              <span class="sim-val sim-val-eco" id="simEcoVal">0</span>
-            </div>
-            <div class="sim-stat">
-              <span class="sim-label" data-i18n="demo.statShielded">Shielded Docs:</span>
-              <span class="sim-val sim-val-shield" id="simShieldVal">0</span>
-            </div>
-          </div>
-
-          <!-- 模拟活动视窗 -->
-          <div class="simulation-viewport" id="simViewport">
-            <div class="sim-row" id="simRow1">
-              <span class="sim-icon">📁</span>
-              <span class="sim-title">Reading list / Dev resources (Unsorted)</span>
-              <span class="sim-tag sim-tag-idle">Original Clutter</span>
-            </div>
-            <div class="sim-row" id="simRow2">
-              <span class="sim-icon">🔗</span>
-              <span class="sim-title">https://api.oldproject-dead-domain.io/v1 (404 Dead)</span>
-              <span class="sim-tag sim-tag-pending" id="simTag2">Waiting</span>
-            </div>
-            <div class="sim-row" id="simRow3">
-              <span class="sim-icon">🐙</span>
-              <span class="sim-title">https://github.com/torvalds/linux (GitHub Ecosystem)</span>
-              <span class="sim-tag sim-tag-pending" id="simTag3">Waiting</span>
-            </div>
-            <div class="sim-row" id="simRow4">
-              <span class="sim-icon">🎨</span>
-              <span class="sim-title">https://www.figma.com/design/x7y8z9 (Design Specs)</span>
-              <span class="sim-tag sim-tag-pending" id="simTag4">Waiting</span>
-            </div>
-            <div class="sim-row" id="simRow5">
-              <span class="sim-icon">☁️</span>
-              <span class="sim-title">https://aws.amazon.com/console/ec2 (AWS Cloud)</span>
-              <span class="sim-tag sim-tag-pending" id="simTag5">Waiting</span>
-            </div>
-          </div>
-
-          <!-- 模拟完成转化横幅 (GeoScore B1: 3-Tab Action Playbook) -->
-          <div class="simulation-cta hidden" id="simCtaBox">
-            <div class="sim-cta-header">
-              <div class="sim-cta-text" data-i18n-html="demo.ctaSuccess">
-                🎉 <strong>3.2s Audit Done:</strong> 142 real dead links isolated, 486 dev links clustered, 28 private docs shielded — with 1-click undo ready.
-              </div>
-              <div class="sim-scarcity-callout" data-i18n="demo.scarcity">
-                Early-bird pricing ($14.90 → $29 after 200 licenses)
-              </div>
-            </div>
-
-            <div class="sim-playbook-tabs" id="simPlaybookTabs" role="tablist" aria-label="Simulation Action Playbook">
-              <button type="button" class="sim-playbook-tab active" data-sim-tab="sim-tab-dead" role="tab" aria-selected="true" data-i18n="demo.tabDead">Dead Links (142)</button>
-              <button type="button" class="sim-playbook-tab" data-sim-tab="sim-tab-eco" role="tab" aria-selected="false" data-i18n="demo.tabEco">16 Cloud Ecosystems (486)</button>
-              <button type="button" class="sim-playbook-tab" data-sim-tab="sim-tab-docs" role="tab" aria-selected="false" data-i18n="demo.tabDocs">Auth-Gated Docs (28)</button>
-            </div>
-
-            <div class="sim-playbook-panels">
-              <div class="sim-playbook-panel active" id="sim-tab-dead" role="tabpanel">
-                <ul class="sim-playbook-list">
-                  <li><code>api.oldproject-dead-domain.io/v1</code><span class="sim-tag sim-tag-dead">NXDOMAIN (DoH 1.1.1.1)</span></li>
-                  <li><code>docs.legacy-sdk.dev/v2/auth</code><span class="sim-tag sim-tag-dead">HTTP 404 (Range-GET)</span></li>
-                  <li><code>blog.sunset-startup.co/post-19</code><span class="sim-tag sim-tag-dead">HTTP 410 Gone</span></li>
-                </ul>
-                <p class="sim-playbook-summary" data-i18n="demo.panelDeadSummary">Action Playbook: Quarantine all 142 verified dead links in 1 click with automatic Netscape HTML backup &amp; Time-Machine undo.</p>
-              </div>
-
-              <div class="sim-playbook-panel" id="sim-tab-eco" role="tabpanel">
-                <ul class="sim-playbook-list">
-                  <li><code>github.com/* · raw.githubusercontent.com</code><span class="sim-tag sim-tag-eco">GitHub Ecosystem (164)</span></li>
-                  <li><code>console.aws.amazon.com/* · docs.aws.*</code><span class="sim-tag sim-tag-eco">AWS Cloud (118)</span></li>
-                  <li><code>dash.cloudflare.com/* · console.cloud.google.com</code><span class="sim-tag sim-tag-eco">Cloudflare &amp; GCP (204)</span></li>
-                </ul>
-                <p class="sim-playbook-summary" data-i18n="demo.panelEcoSummary">Action Playbook: Auto-cluster 486 engineering URLs into 16 Cloud &amp; Dev Ecosystems folders in 0.8s without cloud uploads.</p>
-              </div>
-
-              <div class="sim-playbook-panel" id="sim-tab-docs" role="tabpanel">
-                <ul class="sim-playbook-list">
-                  <li><code>figma.com/design/x7y8z9-core-ui</code><span class="sim-tag sim-tag-shield">Figma · Shielded</span></li>
-                  <li><code>notion.so/eng-team/q4-runbook</code><span class="sim-tag sim-tag-shield">Notion · Auth-Gated</span></li>
-                  <li><code>docs.google.com/document/d/1aBc...</code><span class="sim-tag sim-tag-shield">Google Docs · Protected</span></li>
-                </ul>
-                <p class="sim-playbook-summary" data-i18n="demo.panelDocsSummary">Action Playbook: 28 login-gated workspaces isolated from false 401/403 deletions and RFC 1918 intranets skipped safely.</p>
-              </div>
-            </div>
-
-            <div class="sim-cta-actions sim-playbook-actions">
-              <a href="https://chromewebstore.google.com/detail/nomieaphhhhhikklfhmhhjcdgicaikgn" target="_blank" rel="noopener noreferrer" class="btn btn-cws btn-sm" id="simCwsInstallBtn" data-i18n="demo.ctaInstall">
-                Scan My Real Bookmarks (Free)
+            <div class="hero-cta-group">
+              <a href="https://chromewebstore.google.com/detail/nomieaphhhhhikklfhmhhjcdgicaikgn" target="_blank" rel="noopener noreferrer" class="btn btn-cws btn-lg">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/>
+                </svg>
+                <span data-i18n="hero.ctaAdd">Add to Chrome — Free Health Audit</span>
               </a>
-              <a href="https://dengli.gumroad.com/l/bhm-pro-lifetime?wanted=true" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm gumroad-button" id="simBuyLtdBtn" data-gumroad-single-product="true" onclick="openCheckout('LIFETIME', event)" data-i18n="demo.ctaBuyLtd">
-                Unlock Lifetime Pro ($14.90)
-              </a>
-              <a href="https://dengli.gumroad.com/l/bhm-pro-team?wanted=true" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm gumroad-button" id="simBuyTeamBtn" data-gumroad-single-product="true" onclick="openCheckout('TEAM', event)" data-i18n="demo.ctaBuyTeam">
-                5-Seat Team Pack ($39)
-              </a>
+              <a href="#pricing" class="btn btn-secondary btn-lg" data-i18n="hero.ctaPricing">Get Lifetime Pro — $14.90</a>
+            </div>
+
+            <div class="hero-microcopy" data-i18n="hero.microcopy">No account required • Runs 100% locally in your browser • 14-day money-back guarantee</div>
+
+            <div class="hero-proof">
+              <span class="proof-item">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span data-i18n="hero.proofTelemetry">Zero Cloud Telemetry</span>
+              </span>
+              <span class="proof-item">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span data-i18n="hero.proofCookies">No Cookies Sent (credentials: 'omit')</span>
+              </span>
+              <span class="proof-item">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span data-i18n="hero.proofIntranet">RFC1918 Intranet Shielded</span>
+              </span>
+              <span class="proof-item">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span data-i18n="hero.proofRollback">Atomic Index Rollback</span>
+              </span>
+              <span class="proof-item">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span data-i18n="hero.proofLicense">Offline Ed25519 License</span>
+              </span>
             </div>
           </div>
-        </div>
-      </div>
 
-      <!-- Hero Visual Showcase -->
-      <div class="hero-mockup-wrapper">
-        <div class="browser-header">
-          <div class="browser-dots">
-            <span class="browser-dot red"></span>
-            <span class="browser-dot yellow"></span>
-            <span class="browser-dot green"></span>
-          </div>
-          <div class="browser-address">chrome://extensions/?id=nomieaphhhhhikklfhmhhjcdgicaikgn</div>
-          <div style="width: 50px;"></div>
-        </div>
-        <img src="assets/01-health-scan-doh.png" alt="BHM-PRO Health Scan with DNS-over-HTTPS Diagnostics" class="mockup-image" loading="eager">
-      </div>
-    </div>
-  </section>
-
-  <!-- Problem vs Solution Section -->
-  <section class="section" id="comparison">
-    <div class="container">
-      <div class="section-header">
-        <span class="section-tag" data-i18n="comp.tag">WHY NAIVE CLEANERS BREAK YOUR WORKFLOW</span>
-        <h2 class="section-title" data-i18n="comp.title">Most Bookmark Cleaners Delete Valid Links—and Leak Your Private URLs.</h2>
-        <p class="section-desc" data-i18n="comp.desc">Simple HTTP scripts weren't built for modern WAFs, private SaaS workspaces, or corporate intranets. Here is why engineers switch to BHM-PRO.</p>
-      </div>
-
-      <div class="comparison-grid">
-        <div class="comparison-card bad">
-          <span class="card-badge bad" data-i18n="comp.badBadge">❌ Outdated Naive Cleaners</span>
-          <ul class="comparison-list">
-            <li>
-              <span>⚠️</span>
-              <div data-i18n-html="comp.bad1"><strong>WAF False 404s:</strong> Naive HEAD requests get blocked by Cloudflare &amp; Akamai bot challenges, falsely flagging live documentation as dead.</div>
-            </li>
-            <li>
-              <span>⚠️</span>
-              <div data-i18n-html="comp.bad2"><strong>Private Docs &amp; Intranet Probing:</strong> Clumsy scripts hit corporate subnets and auth-walled links, triggering security alarms or reporting false 401/403 failures.</div>
-            </li>
-            <li>
-              <span>⚠️</span>
-              <div data-i18n-html="comp.bad3"><strong>Cloud Telemetry &amp; URL Leaks:</strong> Uploads your entire bookmark library and sensitive tokens to untrusted third-party servers for remote parsing.</div>
-            </li>
-            <li>
-              <span>⚠️</span>
-              <div data-i18n-html="comp.bad4"><strong>Destructive Mass Deletions:</strong> Hard-deletes bookmarks in mass batches without backups, causing sync conflicts and permanent data loss.</div>
-            </li>
-            <li>
-              <span>⚠️</span>
-              <div data-i18n-html="comp.bad5"><strong>Messy Flat Graveyards:</strong> Leaves thousands of developer consoles, staging links, and APIs piled into flat, chaotic bookmark dumps.</div>
-            </li>
-          </ul>
-        </div>
-
-        <div class="comparison-card good">
-          <span class="card-badge good" data-i18n="comp.goodBadge">🛡️ BHM-PRO Engineering Edge</span>
-          <ul class="comparison-list">
-            <li>
-              <span>✅</span>
-              <div data-i18n-html="comp.good1"><strong>Multi-Stage DoH Verification:</strong> Shields 401/403/429 WAF blocks via Range: bytes=0-100 GET and validates DNS transport via Cloudflare (1.1.1.1) DoH on network errors to distinguish genuine NXDOMAIN dead links from timeouts.</div>
-            </li>
-            <li>
-              <span>✅</span>
-              <div data-i18n-html="comp.good2"><strong>Auth &amp; Intranet Shielding:</strong> Hardened fuse bypasses RFC 1918 subnets (10.*, 192.168.*) and isolates auth-gated SaaS (Notion, Figma, Google Docs, Lark).</div>
-            </li>
-            <li>
-              <span>✅</span>
-              <div data-i18n-html="comp.good3"><strong>100% Local-First Sandbox:</strong> Every check, regex evaluation, and index snapshot runs in-memory with credentials: 'omit'. Zero cloud telemetry.</div>
-            </li>
-            <li>
-              <span>✅</span>
-              <div data-i18n-html="comp.good4"><strong>Zero-Data-Loss Engine:</strong> Mandates Netscape HTML backups, non-destructive soft Quarantine, 50ms sync throttling, and Sibling-Anchor Move Journals for 1-click lossless rollback.</div>
-            </li>
-            <li>
-              <span>✅</span>
-              <div data-i18n-html="comp.good5"><strong>16 Ecosystems + Native SidePanel:</strong> Instantly clusters AWS, GCP, Azure, Cloudflare, GitHub, and Apple into structured trees with persistent SidePanel search.</div>
-            </li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Interactive Features Showcase -->
-  <section class="section" id="features">
-    <div class="container">
-      <div class="section-header">
-        <span class="section-tag" data-i18n="feat.tag">Deep Feature Architecture</span>
-        <h2 class="section-title" data-i18n="feat.title">Built for Power Users, Developers & Curators</h2>
-        <p class="section-desc" data-i18n="feat.desc">Explore the five core pillars that make BHM-PRO the most dependable bookmark manager in the Chrome ecosystem.</p>
-      </div>
-
-      <div class="features-tabs-nav">
-        <button class="tab-btn active" data-tab="tab-doh" data-i18n="feat.tab1Btn">1. DoH Dead Link Diagnostics</button>
-        <button class="tab-btn" data-tab="tab-titans" data-i18n="feat.tab2Btn">2. 16 Cloud &amp; Dev Ecosystems</button>
-        <button class="tab-btn" data-tab="tab-ugc" data-i18n="feat.tab3Btn">3. Auth-Gated Cloud Docs &amp; Workspaces</button>
-        <button class="tab-btn" data-tab="tab-undo" data-i18n="feat.tab4Btn">4. Atomic Time-Machine Rollback</button>
-        <button class="tab-btn" data-tab="tab-sidepanel" data-i18n="feat.tab5Btn">5. Native SidePanel Workflow</button>
-      </div>
-
-      <!-- Tab 1: DoH -->
-      <div class="tab-panel active" id="tab-doh">
-        <div class="tab-content">
-          <h3 data-i18n="feat.tab1Title">Dual-Stage DNS-over-HTTPS (DoH) Prober</h3>
-          <p data-i18n="feat.tab1Desc">
-            When a bookmark link fails an initial HEAD check, traditional tools immediately declare it "dead". BHM-PRO retries with a Range: bytes=0-100 GET probe (shielding 401/403/429 WAF gates) and triggers a Cloudflare DoH (1.1.1.1) lookup on network/DNS errors to check if the domain still resolves.
-          </p>
-          <ul class="tab-feature-bullets">
-            <li data-i18n="feat.tab1Bullet1">🎯 Filters out temporary network dropouts and aggressive WAF bot challenges.</li>
-            <li data-i18n="feat.tab1Bullet2">🎯 Confirms NXDOMAIN (unregistered domain) vs HTTP 404 / 500 status codes.</li>
-            <li data-i18n="feat.tab1Bullet3">🎯 Smart quarantine: moves dead links into an isolated quarantine folder before any deletion.</li>
-          </ul>
-          <a href="#pricing" class="btn btn-primary" data-i18n="feat.tab1Cta">Try DoH Diagnostics</a>
-        </div>
-        <div class="tab-media">
-          <img src="assets/01-health-scan-doh.png" alt="DoH Dead Link Diagnostics Preview">
-        </div>
-      </div>
-
-      <!-- Tab 2: Ecosystems -->
-      <div class="tab-panel" id="tab-titans">
-        <div class="tab-content">
-          <h3 data-i18n="feat.tab2Title">16 Cloud &amp; Dev Ecosystems Auto-Clustering</h3>
-          <p data-i18n="feat.tab2Desc">
-            Tired of hunting for the AWS Console, Google Cloud Run, GitHub Repo, or Cloudflare DNS settings buried in bookmarks? BHM-PRO uses regex heuristics to identify official platforms and group them into pristine ecosystem folders.
-          </p>
-          <ul class="tab-feature-bullets">
-            <li data-i18n="feat.tab2Bullet1">⚡ Ecosystems: AWS, Google, Microsoft (Azure &amp; GitHub), Cloudflare, Apple, Meta, ByteDance, NVIDIA, Huawei, Alibaba, Tencent, Baidu, Xiaomi, JD.com, OpenAI, and Anthropic (plus Custom Domain Rules).</li>
-            <li data-i18n="feat.tab2Bullet2">⚡ Smart subdomain mapping: accurately differentiates public documentation from tenant apps via Longest-Suffix Specificity.</li>
-            <li data-i18n="feat.tab2Bullet3">⚡ Protected Folder Whitelists, Default Loose-Root Safe Scope &amp; Personal Custom Domain Rules — never scrambles your existing folders.</li>
-          </ul>
-          <a href="#pricing" class="btn btn-primary" data-i18n="feat.tab2Cta">Explore 16 Ecosystems Organizer</a>
-        </div>
-        <div class="tab-media">
-          <img src="assets/02-16-titans-organizer.png" alt="16 Cloud &amp; Dev Ecosystems Organizer Preview">
-        </div>
-      </div>
-
-      <!-- Tab 3: Auth-Gated Cloud Docs -->
-      <div class="tab-panel" id="tab-ugc">
-        <div class="tab-content">
-          <h3 data-i18n="feat.tab3Title">Auth-Gated Cloud Docs &amp; Workspaces Smart Isolation</h3>
-          <p class="tab-desc" data-i18n="feat.tab3Desc">
-            Modern workflows live in collaborative cloud documents and private workspaces. Clumsy cleaners often treat private Notion pages, Google Docs, Figma workspaces, or Lark/Feishu bases as broken links or lump them into generic company folders.
-          </p>
-          <ul class="tab-feature-bullets">
-            <li data-i18n-html="feat.tab3Bullet1">🛡️ <strong>Zero Accidental Deletions:</strong> Dedicated isolation layer shields Notion, Google Docs, Sheets, Slides, Feishu/Lark, and Figma links from bulk quarantines.</li>
-            <li data-i18n-html="feat.tab3Bullet2">🛡️ <strong>Authentication Awareness:</strong> Recognizes private intranet and login-required collaborative doc URLs, preventing false 401/403 "dead link" misdiagnoses.</li>
-            <li data-i18n-html="feat.tab3Bullet3">🛡️ <strong>Workspace Preserving:</strong> Keeps shared team links pristine and accessible without disturbing custom titles or sharing parameters.</li>
-          </ul>
-          <a href="#pricing" class="btn btn-primary" data-i18n="feat.tab3Cta">Protect Auth-Gated Workspaces</a>
-        </div>
-        <div class="tab-media">
-          <img src="assets/02-16-titans-organizer.png" alt="Auth-Gated Cloud Docs &amp; Workspaces Smart Isolation Preview">
-        </div>
-      </div>
-
-      <!-- Tab 4: Undo -->
-      <div class="tab-panel" id="tab-undo">
-        <div class="tab-content">
-          <h3 data-i18n="feat.tab4Title">Sibling-Anchor Atomic Rollback Journal</h3>
-          <p data-i18n="feat.tab4Desc">
-            Never fear reorganizing or cleaning bookmarks again. Every batch action taken in BHM-PRO creates a timestamped Move Journal and Netscape HTML snapshot in your browser's private local storage.
-          </p>
-          <ul class="tab-feature-bullets">
-            <li data-i18n="feat.tab4Bullet1">⏳ Restores exact index positions, parent folder IDs, and sibling hierarchy.</li>
-            <li data-i18n="feat.tab4Bullet2">⏳ Full history log with date, action type, and total items impacted.</li>
-            <li data-i18n="feat.tab4Bullet3">⏳ Instant one-click rollback even if Chrome restarts.</li>
-          </ul>
-          <a href="#pricing" class="btn btn-primary" data-i18n="feat.tab4Cta">Experience Zero-Risk Undo</a>
-        </div>
-        <div class="tab-media">
-          <img src="assets/03-time-machine-undo.png" alt="Atomic Undo Journal Preview">
-        </div>
-      </div>
-
-      <!-- Tab 5: SidePanel -->
-      <div class="tab-panel" id="tab-sidepanel">
-        <div class="tab-content">
-          <h3 data-i18n="feat.tab5Title">Native Chrome SidePanel Interface</h3>
-          <p data-i18n="feat.tab5Desc">
-            No annoying popups that close when you click elsewhere. BHM-PRO lives seamlessly inside the official Chrome SidePanel, allowing you to audit and organize bookmarks side-by-side with your active browser tabs.
-          </p>
-          <ul class="tab-feature-bullets">
-            <li data-i18n="feat.tab5Bullet1">📌 Zero popup dismissal — inspect bookmarks while browsing live documentation.</li>
-            <li data-i18n="feat.tab5Bullet2">📌 Sleek dark glassmorphic UI matching Chrome's latest design specifications.</li>
-            <li data-i18n="feat.tab5Bullet3">📌 Keyboard shortcuts and fast search filter for instant navigation.</li>
-          </ul>
-          <a href="https://chromewebstore.google.com/detail/nomieaphhhhhikklfhmhhjcdgicaikgn" target="_blank" rel="noopener noreferrer" class="btn btn-cws" data-i18n="feat.tab5Cta">Install Extension Free</a>
-        </div>
-        <div class="tab-media">
-          <img src="assets/04-native-sidepanel.png" alt="Native SidePanel Workflow Preview">
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Technical Architecture & Security Section -->
-  <section class="section" id="architecture" style="background: rgba(0, 0, 0, 0.25);">
-    <div class="container">
-      <div class="section-header">
-        <span class="section-tag" data-i18n="arch.tag">Engineered For Privacy</span>
-        <h2 class="section-title" data-i18n="arch.title">Cryptographic Integrity & Local-First Design</h2>
-        <p class="section-desc" data-i18n="arch.desc">We designed BHM-PRO to provide enterprise-grade reliability without compromising your privacy.</p>
-      </div>
-
-      <div class="arch-grid">
-        <div class="arch-card">
-          <div class="arch-icon">
-            <svg width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
-          </div>
-          <h4 data-i18n="arch.card1Title">Ed25519 Cryptographic Licensing</h4>
-          <p data-i18n="arch.card1Desc">Pro activation uses offline asymmetric digital signatures (RFC 8032). The extension verifies your license key locally using our public key in milliseconds — zero "phone-home" licensing pings.</p>
-        </div>
-
-        <div class="arch-card">
-          <div class="arch-icon">
-            <svg width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
-          </div>
-          <h4 data-i18n="arch.card2Title">Zero Telemetry &amp; RFC 1918 Intranet Fuse</h4>
-          <p data-i18n="arch.card2Desc">BHM-PRO has no telemetry collectors, analytics beacons, or remote logging servers. Your bookmark names, folder structures, and web history never leave your computer. Prober automatically shields RFC 1918 private subnets from SSRF.</p>
-        </div>
-
-        <div class="arch-card">
-          <div class="arch-icon">
-            <svg width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
-          </div>
-          <h4 data-i18n="arch.card3Title">Chrome Manifest V3 Compliant</h4>
-          <p data-i18n="arch.card3Desc">Complies strictly with Google's Manifest V3 security model. No remotely hosted scripts, sandboxed execution, and memory-efficient service workers.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Pricing Section -->
-  <section class="section" id="pricing">
-    <div class="container">
-      <div class="section-header">
-        <span class="section-tag" data-i18n="price.tag">Transparent Pricing</span>
-        <h2 class="section-title" data-i18n="price.title">Pay Once. Own Your Bookmarks Forever.</h2>
-        <p class="section-desc" data-i18n="price.desc">Because BHM-PRO runs 100% locally with zero cloud servers to maintain, we don't charge monthly rent. Run a full diagnostic for free—upgrade only when you're ready for 1-click cleanup and organization.</p>
-      </div>
-
-      <div class="pricing-grid">
-        <!-- Tier 1: Free -->
-        <div class="pricing-card">
-          <h3 class="plan-name" data-i18n="price.freeName">Free</h3>
-          <p class="plan-subtitle" data-i18n="price.freeSubtitle">Diagnostic & Manual</p>
-          <p class="plan-desc" data-i18n="price.freeDesc">Audit bookmark health with zero risk.</p>
-          <div class="plan-price">
-            <span class="currency" data-i18n="price.freeCurrency">$</span>
-            <span class="amount" data-i18n="price.freeAmount">0</span>
-            <span class="period" data-i18n="price.freePeriod">/ forever</span>
-          </div>
-          <ul class="plan-features">
-            <li>
-              <svg width="18" height="18" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
-              <span data-i18n="price.freePerk1">Full scan &amp; audit report</span>
-            </li>
-            <li>
-              <svg width="18" height="18" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
-              <span data-i18n="price.freePerk2">Dual-stage DoH check</span>
-            </li>
-            <li>
-              <svg width="18" height="18" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
-              <span data-i18n="price.freePerk3">RFC1918 &amp; /logout shielding</span>
-            </li>
-            <li>
-              <svg width="18" height="18" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
-              <span data-i18n="price.freePerk4">Basic SidePanel search</span>
-            </li>
-            <li>
-              <svg width="18" height="18" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
-              <span data-i18n="price.freePerk5">Mandatory pre-action HTML backup export</span>
-            </li>
-            <li>
-              <svg width="18" height="18" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
-              <span data-i18n="price.freePerk6">Manual review &amp; cleanup quarantine (up to 10 items; +50 bonus via Health Report)</span>
-            </li>
-          </ul>
-          <a href="https://chromewebstore.google.com/detail/nomieaphhhhhikklfhmhhjcdgicaikgn" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-block" data-i18n="price.freeBtn">
-            Add to Chrome — Free
-          </a>
-          <p class="plan-micro-copy" data-i18n="price.freeMicro">No credit card • No account</p>
-        </div>
-
-        <!-- Tier 2: Pro Lifetime -->
-        <div class="pricing-card featured">
-          <div class="ribbon" data-i18n="price.ltdRibbon">Most Popular · Early Bird</div>
-          <h3 class="plan-name" data-i18n="price.ltdName">Pro Lifetime</h3>
-          <p class="plan-desc" data-i18n="price.ltdDesc">Everything in Free, plus unlimited 1-click automation for power users.</p>
-          <div class="plan-price">
-            <span class="strike-price" data-i18n="price.ltdStrike">$29</span>
-            <span class="currency" data-i18n="price.ltdCurrency">$</span>
-            <span class="amount" data-i18n="price.ltdAmount">14.90</span>
-            <span class="period" data-i18n="price.ltdPeriod">/ one-time pay</span>
-          </div>
-          <ul class="plan-features">
-            <li>
-              <svg width="18" height="18" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
-              <span data-i18n-html="price.ltdPerk1"><strong>Unlimited</strong> 1-click bulk quarantine &amp; exact URL deduplication</span>
-            </li>
-            <li>
-              <svg width="18" height="18" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
-              <span data-i18n-html="price.ltdPerk2"><strong>16 Ecosystems + Protected Folders + Custom Domain Rules</strong></span>
-            </li>
-            <li>
-              <svg width="18" height="18" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
-              <span data-i18n-html="price.ltdPerk3"><strong>Auth-gated Docs</strong> auto-isolation</span>
-            </li>
-            <li>
-              <svg width="18" height="18" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
-              <span data-i18n-html="price.ltdPerk4"><strong>Unlimited</strong> Sibling-Anchor Time Machine rollbacks</span>
-            </li>
-            <li>
-              <svg width="18" height="18" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
-              <span data-i18n="price.ltdPerk5">Full SidePanel Command Center with ecosystem filter pills</span>
-            </li>
-            <li>
-              <svg width="18" height="18" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
-              <span data-i18n="price.ltdPerk6">Offline Ed25519 License (up to 3 personal browsers)</span>
-            </li>
-            <li>
-              <svg width="18" height="18" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
-              <span data-i18n="price.ltdPerk7">All v2.x updates included</span>
-            </li>
-          </ul>
-          <a href="https://dengli.gumroad.com/l/bhm-pro-lifetime" data-gumroad-single-product="true" onclick="openCheckout('LIFETIME', event)" class="btn btn-primary btn-block gumroad-button" data-i18n="price.ltdBtn">
-            Get Lifetime Pro — $14.90
-          </a>
-          <p class="plan-micro-copy" data-i18n="price.ltdMicro">Early-bird price (first 200 users) • 14-day refund</p>
-        </div>
-
-        <!-- Tier 3: Team / Power Pack -->
-        <div class="pricing-card">
-          <div class="ribbon team-ribbon" data-i18n="price.teamRibbon">Best for Work &amp; Reimbursement</div>
-          <h3 class="plan-name" data-i18n="price.teamName">Team / Power Pack</h3>
-          <p class="plan-desc" data-i18n="price.teamDesc">Everything in Pro Lifetime, designed for engineering teams and business expensing.</p>
-          <div class="plan-price">
-            <span class="currency" data-i18n="price.teamCurrency">$</span>
-            <span class="amount" data-i18n="price.teamAmount">39</span>
-            <span class="period" data-i18n="price.teamPeriod">/ 5 license keys</span>
-          </div>
-          <ul class="plan-features">
-            <li>
-              <svg width="18" height="18" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
-              <span data-i18n-html="price.teamPerk1"><strong>5 independent</strong> offline Ed25519 keys</span>
-            </li>
-            <li>
-              <svg width="18" height="18" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
-              <span data-i18n="price.teamPerk2">Commercial & engineering team use</span>
-            </li>
-            <li>
-              <svg width="18" height="18" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
-              <span data-i18n="price.teamPerk3">Instant business/VAT invoice for company expense reports</span>
-            </li>
-            <li>
-              <svg width="18" height="18" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
-              <span data-i18n="price.teamPerk4">Priority email support & custom ecosystem rule requests</span>
-            </li>
-            <li>
-              <svg width="18" height="18" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
-              <span data-i18n="price.teamPerk5">Everything in Pro Lifetime included</span>
-            </li>
-          </ul>
-          <a href="https://dengli.gumroad.com/l/bhm-pro-team" data-gumroad-single-product="true" onclick="openCheckout('TEAM', event)" class="btn btn-secondary btn-block gumroad-button" data-i18n="price.teamBtn">
-            Buy 5-Seat Pack — $39
-          </a>
-          <p class="plan-micro-copy" data-i18n="price.teamMicro">Instant key & invoice delivery • 14-day refund</p>
-        </div>
-      </div>
-
-      <!-- Secondary Pass Link for 30-day Wash (Satisfies test_gumroad_integration.js) -->
-      <div class="pricing-secondary-options">
-        <p>
-          <span data-i18n="price.singlePassText">Looking for a one-time project cleanup?</span>
-          <a href="https://dengli.gumroad.com/l/bhm-pro-30day" data-gumroad-single-product="true" onclick="openCheckout('SINGLE_WASH', event)">
-            <span data-i18n="price.singlePassLink">Get the 30-Day Single Wash pass for $4.90</span>
-          </a>
-          <span style="display:none;" data-i18n="price.washAmount">4.90</span>
-          <span style="display:none;" data-i18n="price.washBtn">Get 30-Day Pass ($4.90)</span>
-        </p>
-      </div>
-
-      <div class="guarantee-bar">
-        <svg width="20" height="20" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M2.166 4.999A11.954 11.954 0 0010 1.944 11.954 11.954 0 0017.834 5c.11.65.166 1.32.166 2.001 0 5.225-3.34 9.67-8 11.317C5.34 16.67 2 12.225 2 7c0-.682.057-1.35.166-2.001zm11.541 3.708a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
-        <span data-i18n-html="price.guarantee"><strong>14-Day 100% Money-Back Guarantee:</strong> If BHM-PRO doesn't save you hours of bookmark frustration, email us for a full refund.</span>
-      </div>
-
-      <!-- Anti-Subscription Micro-FAQ -->
-      <div class="pricing-micro-faq">
-        <h4 class="pricing-micro-faq-title" data-i18n="price.faqTitle">Pricing &amp; Anti-Subscription FAQ</h4>
-        <div class="pricing-micro-faq-grid">
-          <div class="pricing-micro-faq-item">
-            <h5 data-i18n="price.faq1Q">Why a one-time payment instead of a subscription?</h5>
-            <p data-i18n="price.faq1A">Because BHM-PRO runs 100% locally with zero cloud servers to maintain, we don't charge monthly rent. Your bookmarks live on your device, not our servers. Pay once, own it forever.</p>
-          </div>
-          <div class="pricing-micro-faq-item">
-            <h5 data-i18n="price.faq2Q">How does offline licensing work? Does it phone home?</h5>
-            <p data-i18n="price.faq2A">BHM-PRO verifies your Ed25519 digital signature entirely in your browser using our embedded public key in milliseconds. Zero telemetry, zero external server calls, 100% offline.</p>
-          </div>
-          <div class="pricing-micro-faq-item">
-            <h5 data-i18n="price.faq3Q">What if it doesn't save me hours of cleanup?</h5>
-            <p data-i18n="price.faq3A">We offer a hassle-free 14-day 100% money-back guarantee. If you are not satisfied, email bhm@geoscore.help with your Order ID for an immediate, full refund.</p>
-          </div>
-        </div>
-      </div>
-
-      <!-- Self-service license lookup box -->
-      <div class="lookup-section" id="license-lookup">
-        <h3 data-i18n="lookup.title">Already Purchased? Retrieve Your License</h3>
-        <p data-i18n="lookup.desc">Lost your activation key? Enter your Gumroad Order ID and purchase Email below for instant recovery.</p>
-        <form id="license-lookup-form" class="lookup-form">
-          <input type="text" id="lookup-order-id" class="lookup-input" placeholder="Gumroad Order ID (e.g. txn_...)" required data-i18n-placeholder="lookup.orderPlaceholder">
-          <input type="email" id="lookup-email" class="lookup-input" placeholder="Your purchase email" required data-i18n-placeholder="lookup.emailPlaceholder">
-          <button type="submit" class="btn btn-secondary" data-i18n="lookup.btn">Retrieve Key</button>
-        </form>
-        <div id="lookup-result" class="lookup-result"></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Dynamic SVG Bookmark Health Badge Generator (GeoScore Option C) -->
-  <section class="section badge-gen-section" id="health-badge-generator">
-    <div class="container">
-      <div class="badge-gen-card">
-        <div class="badge-gen-header">
-          <span class="section-tag" data-i18n="badgeGen.tag">OPEN-SOURCE &amp; README INTEGRATION</span>
-          <h2 class="badge-gen-title" data-i18n="badgeGen.title">Embed Your Bookmark Health Badge</h2>
-          <p class="badge-gen-desc" data-i18n="badgeGen.desc">Generate a dynamic Shields-style SVG badge reflecting your Chrome bookmark audit score for GitHub READMEs, engineering wikis, or Notion dashboards.</p>
-        </div>
-
-        <div class="badge-gen-grid">
-          <div class="badge-gen-controls">
-            <div class="badge-control-group">
-              <div class="badge-control-label-row">
-                <label for="badgeScoreRange" data-i18n="badgeGen.scoreLabel">Health Score (0–100)</label>
-                <input type="number" id="badgeScoreInput" class="badge-num-input" min="0" max="100" value="98" aria-label="Health Score Number">
+          <!-- Interactive Telemetry Sandbox -->
+          <div class="hero-simulation-wrapper spotlight-panel" id="heroSimulationBox">
+            <div class="simulation-header">
+              <div class="simulation-badge">
+                <span class="live-dot" aria-hidden="true"></span>
+                <span data-i18n="demo.badge">Interactive Sandbox · No Install Required</span>
               </div>
-              <input type="range" id="badgeScoreRange" class="badge-range-input" min="0" max="100" value="98">
+              <button type="button" id="runHeroDemoBtn" class="btn btn-demo-run">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+                <span data-i18n="demo.runBtn">Run Live Simulation (1,248 Bookmarks)</span>
+              </button>
             </div>
 
-            <div class="badge-control-group">
-              <div class="badge-control-label-row">
-                <label for="badgeDeadRange" data-i18n="badgeGen.deadLabel">Dead Links Remaining (0–50)</label>
-                <input type="number" id="badgeDeadInput" class="badge-num-input" min="0" max="50" value="0" aria-label="Dead Links Count">
+            <div class="simulation-card">
+              <div class="simulation-stats">
+                <div class="sim-stat">
+                  <span class="sim-label" data-i18n="demo.statScanned">Scanned Bookmarks:</span>
+                  <span class="sim-val tabular" id="simScannedVal">1,248</span>
+                </div>
+                <div class="sim-stat">
+                  <span class="sim-label" data-i18n="demo.statDead">Dead 404s Detected:</span>
+                  <span class="sim-val sim-val-dead tabular" id="simDeadVal">0</span>
+                </div>
+                <div class="sim-stat">
+                  <span class="sim-label" data-i18n="demo.statEco">16 Ecosystems Clustered:</span>
+                  <span class="sim-val sim-val-eco tabular" id="simEcoVal">0</span>
+                </div>
+                <div class="sim-stat">
+                  <span class="sim-label" data-i18n="demo.statShielded">Shielded Docs:</span>
+                  <span class="sim-val sim-val-shield tabular" id="simShieldVal">0</span>
+                </div>
               </div>
-              <input type="range" id="badgeDeadRange" class="badge-range-input" min="0" max="50" value="0">
-            </div>
 
-            <div class="badge-preview-box">
-              <span class="badge-preview-caption" data-i18n="badgeGen.previewLabel">Live SVG Preview</span>
-              <div class="badge-preview-stage" id="badgePreviewStage">
-                <img id="badgePreviewImg" src="https://bhm-pro-license-worker.geo-score.workers.dev/badge.svg?score=98&amp;dead=0" alt="Bookmark Health SVG Badge" height="24">
-                <svg id="badgeFallbackSvg" class="hidden" xmlns="http://www.w3.org/2000/svg" width="210" height="24" role="img" aria-label="Bookmark Health Badge Preview"></svg>
+              <div class="simulation-viewport" id="simViewport">
+                <div class="sim-row" id="simRow1">
+                  <span class="sim-icon" aria-hidden="true">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+                  </span>
+                  <span class="sim-title">Reading list / Dev resources (Unsorted)</span>
+                  <span class="sim-tag sim-tag-idle">Original Clutter</span>
+                </div>
+                <div class="sim-row" id="simRow2">
+                  <span class="sim-icon" aria-hidden="true">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+                  </span>
+                  <span class="sim-title">https://api.oldproject-dead-domain.io/v1 (404 Dead)</span>
+                  <span class="sim-tag sim-tag-pending" id="simTag2">Waiting</span>
+                </div>
+                <div class="sim-row" id="simRow3">
+                  <span class="sim-icon" aria-hidden="true">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="6" y1="3" x2="6" y2="15"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M18 9a9 9 0 0 1-9 9"/></svg>
+                  </span>
+                  <span class="sim-title">https://github.com/torvalds/linux (GitHub Ecosystem)</span>
+                  <span class="sim-tag sim-tag-pending" id="simTag3">Waiting</span>
+                </div>
+                <div class="sim-row" id="simRow4">
+                  <span class="sim-icon" aria-hidden="true">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                  </span>
+                  <span class="sim-title">https://www.figma.com/design/x7y8z9 (Design Specs)</span>
+                  <span class="sim-tag sim-tag-pending" id="simTag4">Waiting</span>
+                </div>
+                <div class="sim-row" id="simRow5">
+                  <span class="sim-icon" aria-hidden="true">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg>
+                  </span>
+                  <span class="sim-title">https://aws.amazon.com/console/ec2 (AWS Cloud)</span>
+                  <span class="sim-tag sim-tag-pending" id="simTag5">Waiting</span>
+                </div>
+              </div>
+
+              <!-- 3-Tab Action Playbook Drawer -->
+              <div class="simulation-cta hidden" id="simCtaBox">
+                <div class="sim-cta-header">
+                  <div class="sim-cta-text" data-i18n-html="demo.ctaSuccess"><strong>3.2s Audit Done:</strong> 142 real dead links isolated, 486 dev links clustered, 28 private docs shielded — with 1-click undo ready.</div>
+                  <div class="sim-scarcity-callout" data-i18n="demo.scarcity">Early-bird launch price ($14.90 vs $29 regular)</div>
+                </div>
+
+                <div class="sim-playbook-tabs" id="simPlaybookTabs" role="tablist" aria-label="Simulation Action Playbook">
+                  <div class="tab-indicator" aria-hidden="true"></div>
+                  <button type="button" class="sim-playbook-tab active" data-sim-tab="sim-tab-dead" role="tab" aria-selected="true" aria-controls="sim-tab-dead" data-i18n="demo.tabDead">Dead Links (142)</button>
+                  <button type="button" class="sim-playbook-tab" data-sim-tab="sim-tab-eco" role="tab" aria-selected="false" aria-controls="sim-tab-eco" data-i18n="demo.tabEco">16 Cloud Ecosystems (486)</button>
+                  <button type="button" class="sim-playbook-tab" data-sim-tab="sim-tab-docs" role="tab" aria-selected="false" aria-controls="sim-tab-docs" data-i18n="demo.tabDocs">Auth-Gated Docs (28)</button>
+                </div>
+
+                <div class="sim-playbook-panels">
+                  <div class="sim-playbook-panel active" id="sim-tab-dead" role="tabpanel">
+                    <ul class="sim-playbook-list">
+                      <li><code>api.oldproject-dead-domain.io/v1</code><span class="sim-tag sim-tag-dead">NXDOMAIN (DoH 1.1.1.1)</span></li>
+                      <li><code>docs.legacy-sdk.dev/v2/auth</code><span class="sim-tag sim-tag-dead">HTTP 404 (Range-GET)</span></li>
+                      <li><code>blog.sunset-startup.co/post-19</code><span class="sim-tag sim-tag-dead">HTTP 410 Gone</span></li>
+                    </ul>
+                    <p class="sim-playbook-summary" data-i18n="demo.panelDeadSummary">Action Playbook: Quarantine all 142 verified dead links in 1 click with automatic Netscape HTML backup &amp; Time-Machine undo.</p>
+                  </div>
+
+                  <div class="sim-playbook-panel" id="sim-tab-eco" role="tabpanel">
+                    <ul class="sim-playbook-list">
+                      <li><code>github.com/* · raw.githubusercontent.com</code><span class="sim-tag sim-tag-eco">GitHub Ecosystem (164)</span></li>
+                      <li><code>console.aws.amazon.com/* · docs.aws.*</code><span class="sim-tag sim-tag-eco">AWS Cloud (118)</span></li>
+                      <li><code>dash.cloudflare.com/* · console.cloud.google.com</code><span class="sim-tag sim-tag-eco">Cloudflare &amp; GCP (204)</span></li>
+                    </ul>
+                    <p class="sim-playbook-summary" data-i18n="demo.panelEcoSummary">Action Playbook: Auto-cluster 486 engineering URLs into 16 Cloud &amp; Dev Ecosystems folders in 0.8s without cloud uploads.</p>
+                  </div>
+
+                  <div class="sim-playbook-panel" id="sim-tab-docs" role="tabpanel">
+                    <ul class="sim-playbook-list">
+                      <li><code>figma.com/design/x7y8z9-core-ui</code><span class="sim-tag sim-tag-shield">Figma · Shielded</span></li>
+                      <li><code>notion.so/eng-team/q4-runbook</code><span class="sim-tag sim-tag-shield">Notion · Auth-Gated</span></li>
+                      <li><code>docs.google.com/document/d/1aBc...</code><span class="sim-tag sim-tag-shield">Google Docs · Protected</span></li>
+                    </ul>
+                    <p class="sim-playbook-summary" data-i18n="demo.panelDocsSummary">Action Playbook: 28 login-gated workspaces isolated from false 401/403 deletions and RFC 1918 intranets skipped safely.</p>
+                  </div>
+                </div>
+
+                <div class="sim-cta-actions sim-playbook-actions">
+                  <a href="https://chromewebstore.google.com/detail/nomieaphhhhhikklfhmhhjcdgicaikgn" target="_blank" rel="noopener noreferrer" class="btn btn-cws btn-sm" id="simCwsInstallBtn" data-i18n="demo.ctaInstall">Scan My Real Bookmarks (Free)</a>
+                  <a href="https://dengli.gumroad.com/l/bhm-pro-lifetime?wanted=true" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm gumroad-button" id="simBuyLtdBtn" data-gumroad-single-product="true" onclick="openCheckout('LIFETIME', event)" data-i18n="demo.ctaBuyLtd">Unlock Lifetime Pro ($14.90)</a>
+                  <a href="https://dengli.gumroad.com/l/bhm-pro-team?wanted=true" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm gumroad-button" id="simBuyTeamBtn" data-gumroad-single-product="true" onclick="openCheckout('TEAM', event)" data-i18n="demo.ctaBuyTeam">5-Seat Team Pack ($39)</a>
+                </div>
               </div>
             </div>
           </div>
+        </div>
 
-          <div class="badge-gen-snippets">
-            <div class="badge-snippet-group">
-              <div class="badge-snippet-header">
-                <span class="badge-snippet-label" data-i18n="badgeGen.mdLabel">Markdown (GitHub README / Notion)</span>
-                <button type="button" class="btn btn-primary btn-sm" id="copyBadgeMdBtn" data-i18n="badgeGen.copyMd">Copy Markdown</button>
+        <!-- Hero Visual Showcase -->
+        <div class="hero-mockup-wrapper">
+          <div class="browser-header">
+            <div class="browser-dots" aria-hidden="true">
+              <span class="browser-dot red"></span>
+              <span class="browser-dot yellow"></span>
+              <span class="browser-dot green"></span>
+            </div>
+            <div class="browser-address">chrome://extensions/?id=nomieaphhhhhikklfhmhhjcdgicaikgn</div>
+            <div class="browser-spacer" aria-hidden="true"></div>
+          </div>
+          <img src="assets/01-health-scan-doh.png" alt="BHM-PRO Health Scan with DNS-over-HTTPS Diagnostics" class="mockup-image" width="1280" height="800" loading="eager" fetchpriority="high">
+        </div>
+      </div>
+    </section>
+
+    <!-- Problem vs Solution Section -->
+    <section class="section reveal-section" id="comparison">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title" data-i18n="comp.title">Most Bookmark Cleaners Delete Valid Links—and Leak Your Private URLs.</h2>
+          <p class="section-desc" data-i18n="comp.desc">Simple HTTP scripts weren't built for modern WAFs, private SaaS workspaces, or corporate intranets. Here is why engineers switch to BHM-PRO.</p>
+        </div>
+
+        <div class="comparison-grid">
+          <div class="comparison-card bad spotlight-panel">
+            <div class="card-badge bad">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+              <span data-i18n="comp.badBadge">Outdated Naive Cleaners</span>
+            </div>
+            <ul class="comparison-list">
+              <li>
+                <svg class="comparison-icon bad" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                <div data-i18n-html="comp.bad1"><strong>WAF False 404s:</strong> Naive HEAD requests get blocked by Cloudflare &amp; Akamai bot challenges, falsely flagging live documentation as dead.</div>
+              </li>
+              <li>
+                <svg class="comparison-icon bad" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                <div data-i18n-html="comp.bad2"><strong>Private Docs &amp; Intranet Probing:</strong> Clumsy scripts hit corporate subnets and auth-walled links, triggering security alarms or reporting false 401/403 failures.</div>
+              </li>
+              <li>
+                <svg class="comparison-icon bad" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                <div data-i18n-html="comp.bad3"><strong>Cloud Telemetry &amp; URL Leaks:</strong> Uploads your entire bookmark library and sensitive tokens to untrusted third-party servers for remote parsing.</div>
+              </li>
+              <li>
+                <svg class="comparison-icon bad" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                <div data-i18n-html="comp.bad4"><strong>Destructive Mass Deletions:</strong> Hard-deletes bookmarks in mass batches without backups, causing sync conflicts and permanent data loss.</div>
+              </li>
+              <li>
+                <svg class="comparison-icon bad" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                <div data-i18n-html="comp.bad5"><strong>Messy Flat Graveyards:</strong> Leaves thousands of developer consoles, staging links, and APIs piled into flat, chaotic bookmark dumps.</div>
+              </li>
+            </ul>
+          </div>
+
+          <div class="comparison-card good spotlight-panel">
+            <div class="card-badge good">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              <span data-i18n="comp.goodBadge">BHM-PRO Engineering Edge</span>
+            </div>
+            <ul class="comparison-list">
+              <li>
+                <svg class="comparison-icon good" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <div data-i18n-html="comp.good1"><strong>Multi-Stage DoH Verification:</strong> Shields 401/403/429 WAF blocks via Range: bytes=0-100 GET and validates DNS transport via Cloudflare (1.1.1.1) DoH on network errors to distinguish genuine NXDOMAIN dead links from timeouts.</div>
+              </li>
+              <li>
+                <svg class="comparison-icon good" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <div data-i18n-html="comp.good2"><strong>Auth &amp; Intranet Shielding:</strong> Hardened fuse bypasses RFC 1918 subnets (10.*, 192.168.*) and isolates auth-gated SaaS (Notion, Figma, Google Docs, Lark).</div>
+              </li>
+              <li>
+                <svg class="comparison-icon good" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <div data-i18n-html="comp.good3"><strong>100% Local-First Sandbox:</strong> Every check, regex evaluation, and index snapshot runs in-memory with credentials: 'omit'. Zero cloud telemetry.</div>
+              </li>
+              <li>
+                <svg class="comparison-icon good" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <div data-i18n-html="comp.good4"><strong>Zero-Data-Loss Engine:</strong> Mandates Netscape HTML backups, non-destructive soft Quarantine, 50ms sync throttling, and Sibling-Anchor Move Journals for 1-click lossless rollback.</div>
+              </li>
+              <li>
+                <svg class="comparison-icon good" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <div data-i18n-html="comp.good5"><strong>16 Ecosystems + Native SidePanel:</strong> Instantly clusters AWS, GCP, Azure, Cloudflare, GitHub, and Apple into structured trees with persistent SidePanel search.</div>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Features Showcase -->
+    <section class="section reveal-section" id="features">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title" data-i18n="feat.title">Built for Power Users, Developers &amp; Curators</h2>
+          <p class="section-desc" data-i18n="feat.desc">Explore the five core pillars that make BHM-PRO the most dependable bookmark manager in the Chrome ecosystem.</p>
+        </div>
+
+        <div class="features-tabs-nav" role="tablist" aria-label="BHM-PRO Feature Pillars">
+          <div class="tab-indicator" aria-hidden="true"></div>
+          <button type="button" class="tab-btn active" data-tab="tab-doh" role="tab" aria-selected="true" aria-controls="tab-doh" data-i18n="feat.tab1Btn">1. DoH Dead Link Diagnostics</button>
+          <button type="button" class="tab-btn" data-tab="tab-titans" role="tab" aria-selected="false" aria-controls="tab-titans" data-i18n="feat.tab2Btn">2. 16 Cloud &amp; Dev Ecosystems</button>
+          <button type="button" class="tab-btn" data-tab="tab-ugc" role="tab" aria-selected="false" aria-controls="tab-ugc" data-i18n="feat.tab3Btn">3. Auth-Gated Cloud Docs &amp; Workspaces</button>
+          <button type="button" class="tab-btn" data-tab="tab-undo" role="tab" aria-selected="false" aria-controls="tab-undo" data-i18n="feat.tab4Btn">4. Atomic Time-Machine Rollback</button>
+          <button type="button" class="tab-btn" data-tab="tab-sidepanel" role="tab" aria-selected="false" aria-controls="tab-sidepanel" data-i18n="feat.tab5Btn">5. Native SidePanel Workflow</button>
+        </div>
+
+        <!-- Tab 1: DoH -->
+        <div class="tab-panel active" id="tab-doh" role="tabpanel">
+          <div class="tab-content">
+            <h3 data-i18n="feat.tab1Title">Dual-Stage DNS-over-HTTPS (DoH) Prober</h3>
+            <p data-i18n="feat.tab1Desc">When a bookmark link fails an initial HEAD check, traditional tools immediately declare it "dead". BHM-PRO retries with a Range: bytes=0-100 GET probe (shielding 401/403/429 WAF gates) and triggers a Cloudflare DoH (1.1.1.1) lookup on network/DNS errors to check if the domain still resolves.</p>
+            <ul class="tab-feature-bullets">
+              <li>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span data-i18n="feat.tab1Bullet1">Filters out temporary network dropouts and aggressive WAF bot challenges.</span>
+              </li>
+              <li>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span data-i18n="feat.tab1Bullet2">Confirms NXDOMAIN (unregistered domain) vs HTTP 404 / 500 status codes.</span>
+              </li>
+              <li>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span data-i18n="feat.tab1Bullet3">Smart quarantine: moves dead links into an isolated quarantine folder before any deletion.</span>
+              </li>
+            </ul>
+            <a href="#pricing" class="btn btn-primary" data-i18n="feat.tab1Cta">Try DoH Diagnostics</a>
+          </div>
+          <div class="tab-media">
+            <img src="assets/01-health-scan-doh.png" alt="DoH Dead Link Diagnostics Preview" width="1280" height="800" loading="lazy">
+          </div>
+        </div>
+
+        <!-- Tab 2: Ecosystems -->
+        <div class="tab-panel" id="tab-titans" role="tabpanel">
+          <div class="tab-content">
+            <h3 data-i18n="feat.tab2Title">16 Cloud &amp; Dev Ecosystems Auto-Clustering</h3>
+            <p data-i18n="feat.tab2Desc">Tired of hunting for the AWS Console, Google Cloud Run, GitHub Repo, or Cloudflare DNS settings buried in bookmarks? BHM-PRO uses regex heuristics to identify official platforms and group them into pristine ecosystem folders.</p>
+            <ul class="tab-feature-bullets">
+              <li>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span data-i18n="feat.tab2Bullet1">Ecosystems: AWS, Google, Microsoft (Azure &amp; GitHub), Cloudflare, Apple, Meta, ByteDance, NVIDIA, Huawei, Alibaba, Tencent, Baidu, Xiaomi, JD.com, OpenAI, and Anthropic (plus Custom Domain Rules).</span>
+              </li>
+              <li>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span data-i18n="feat.tab2Bullet2">Smart subdomain mapping: accurately differentiates public documentation from tenant apps via Longest-Suffix Specificity.</span>
+              </li>
+              <li>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span data-i18n="feat.tab2Bullet3">Protected Folder Whitelists, Default Loose-Root Safe Scope &amp; Personal Custom Domain Rules — never scrambles your existing folders.</span>
+              </li>
+            </ul>
+            <a href="#pricing" class="btn btn-primary" data-i18n="feat.tab2Cta">Explore 16 Ecosystems Organizer</a>
+          </div>
+          <div class="tab-media">
+            <img src="assets/02-16-titans-organizer.png" alt="16 Cloud &amp; Dev Ecosystems Organizer Preview" width="1280" height="800" loading="lazy">
+          </div>
+        </div>
+
+        <!-- Tab 3: Auth-Gated Cloud Docs -->
+        <div class="tab-panel" id="tab-ugc" role="tabpanel">
+          <div class="tab-content">
+            <h3 data-i18n="feat.tab3Title">Auth-Gated Cloud Docs &amp; Workspaces Smart Isolation</h3>
+            <p class="tab-desc" data-i18n="feat.tab3Desc">Modern workflows live in collaborative cloud documents and private workspaces. Clumsy cleaners often treat private Notion pages, Google Docs, Figma workspaces, or Lark/Feishu bases as broken links or lump them into generic company folders.</p>
+            <ul class="tab-feature-bullets">
+              <li>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                <span data-i18n-html="feat.tab3Bullet1"><strong>Zero Accidental Deletions:</strong> Dedicated isolation layer shields Notion, Google Docs, Sheets, Slides, Feishu/Lark, and Figma links from bulk quarantines.</span>
+              </li>
+              <li>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                <span data-i18n-html="feat.tab3Bullet2"><strong>Authentication Awareness:</strong> Recognizes private intranet and login-required collaborative doc URLs, preventing false 401/403 "dead link" misdiagnoses.</span>
+              </li>
+              <li>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                <span data-i18n-html="feat.tab3Bullet3"><strong>Workspace Preserving:</strong> Keeps shared team links pristine and accessible without disturbing custom titles or sharing parameters.</span>
+              </li>
+            </ul>
+            <a href="#pricing" class="btn btn-primary" data-i18n="feat.tab3Cta">Protect Auth-Gated Workspaces</a>
+          </div>
+          <div class="tab-media">
+            <img src="assets/02-16-titans-organizer.png" alt="Auth-Gated Cloud Docs &amp; Workspaces Smart Isolation Preview" width="1280" height="800" loading="lazy">
+          </div>
+        </div>
+
+        <!-- Tab 4: Undo -->
+        <div class="tab-panel" id="tab-undo" role="tabpanel">
+          <div class="tab-content">
+            <h3 data-i18n="feat.tab4Title">Sibling-Anchor Atomic Rollback Journal</h3>
+            <p data-i18n="feat.tab4Desc">Never fear reorganizing or cleaning bookmarks again. Every batch action taken in BHM-PRO creates a timestamped Move Journal and Netscape HTML snapshot in your browser's private local storage.</p>
+            <ul class="tab-feature-bullets">
+              <li>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
+                <span data-i18n="feat.tab4Bullet1">Restores exact index positions, parent folder IDs, and sibling hierarchy.</span>
+              </li>
+              <li>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
+                <span data-i18n="feat.tab4Bullet2">Full history log with date, action type, and total items impacted.</span>
+              </li>
+              <li>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
+                <span data-i18n="feat.tab4Bullet3">Instant one-click rollback even if Chrome restarts.</span>
+              </li>
+            </ul>
+            <a href="#pricing" class="btn btn-primary" data-i18n="feat.tab4Cta">Experience Zero-Risk Undo</a>
+          </div>
+          <div class="tab-media">
+            <img src="assets/03-time-machine-undo.png" alt="Atomic Undo Journal Preview" width="1280" height="800" loading="lazy">
+          </div>
+        </div>
+
+        <!-- Tab 5: SidePanel -->
+        <div class="tab-panel" id="tab-sidepanel" role="tabpanel">
+          <div class="tab-content">
+            <h3 data-i18n="feat.tab5Title">Native Chrome SidePanel Interface</h3>
+            <p data-i18n="feat.tab5Desc">No annoying popups that close when you click elsewhere. BHM-PRO lives seamlessly inside the official Chrome SidePanel, allowing you to audit and organize bookmarks side-by-side with your active browser tabs.</p>
+            <ul class="tab-feature-bullets">
+              <li>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><line x1="15" y1="3" x2="15" y2="21"/></svg>
+                <span data-i18n="feat.tab5Bullet1">Zero popup dismissal — inspect bookmarks while browsing live documentation.</span>
+              </li>
+              <li>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><line x1="15" y1="3" x2="15" y2="21"/></svg>
+                <span data-i18n="feat.tab5Bullet2">Clean dark telemetry UI matching Chrome SidePanel typography and keyboard navigation.</span>
+              </li>
+              <li>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><line x1="15" y1="3" x2="15" y2="21"/></svg>
+                <span data-i18n="feat.tab5Bullet3">Keyboard shortcuts and fast search filter for instant navigation.</span>
+              </li>
+            </ul>
+            <a href="https://chromewebstore.google.com/detail/nomieaphhhhhikklfhmhhjcdgicaikgn" target="_blank" rel="noopener noreferrer" class="btn btn-cws" data-i18n="feat.tab5Cta">Install Extension Free</a>
+          </div>
+          <div class="tab-media">
+            <img src="assets/04-native-sidepanel.png" alt="Native SidePanel Workflow Preview" width="1280" height="800" loading="lazy">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Technical Architecture & Security Section -->
+    <section class="section section-alt reveal-section" id="architecture">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title" data-i18n="arch.title">Cryptographic Integrity &amp; Local-First Design</h2>
+          <p class="section-desc" data-i18n="arch.desc">We designed BHM-PRO to provide enterprise-grade reliability without compromising your privacy.</p>
+        </div>
+
+        <div class="arch-grid">
+          <div class="arch-card spotlight-panel">
+            <div class="arch-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            </div>
+            <h4 data-i18n="arch.card1Title">Ed25519 Cryptographic Licensing</h4>
+            <p data-i18n="arch.card1Desc">Pro activation uses offline asymmetric digital signatures (RFC 8032). The extension verifies your license key locally using our public key in milliseconds — zero "phone-home" licensing pings.</p>
+          </div>
+
+          <div class="arch-card spotlight-panel">
+            <div class="arch-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </div>
+            <h4 data-i18n="arch.card2Title">Zero Telemetry &amp; RFC 1918 Intranet Fuse</h4>
+            <p data-i18n="arch.card2Desc">BHM-PRO has no telemetry collectors, analytics beacons, or remote logging servers. Your bookmark names, folder structures, and web history never leave your computer. Prober automatically shields RFC 1918 private subnets from SSRF.</p>
+          </div>
+
+          <div class="arch-card spotlight-panel">
+            <div class="arch-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+            </div>
+            <h4 data-i18n="arch.card3Title">Chrome Manifest V3 Compliant</h4>
+            <p data-i18n="arch.card3Desc">Complies strictly with Google's Manifest V3 security model. No remotely hosted scripts, sandboxed execution, and memory-efficient service workers.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section class="section reveal-section" id="pricing">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title" data-i18n="price.title">Pay Once. Own Your Bookmarks Forever.</h2>
+          <p class="section-desc" data-i18n="price.desc">Because BHM-PRO runs 100% locally with zero cloud servers to maintain, we don't charge monthly rent. Run a full diagnostic for free—upgrade only when you're ready for 1-click cleanup and organization.</p>
+        </div>
+
+        <div class="pricing-grid">
+          <!-- Tier 1: Free -->
+          <div class="pricing-card spotlight-panel">
+            <h3 class="plan-name" data-i18n="price.freeName">Free</h3>
+            <p class="plan-subtitle" data-i18n="price.freeSubtitle">Diagnostic &amp; Manual</p>
+            <p class="plan-desc" data-i18n="price.freeDesc">Audit bookmark health with zero risk.</p>
+            <div class="plan-price tabular">
+              <span class="currency" data-i18n="price.freeCurrency">$</span>
+              <span class="amount" data-i18n="price.freeAmount">0</span>
+              <span class="period" data-i18n="price.freePeriod">/ forever</span>
+            </div>
+            <ul class="plan-features">
+              <li>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span data-i18n="price.freePerk1">Full scan &amp; audit report</span>
+              </li>
+              <li>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span data-i18n="price.freePerk2">Dual-stage DoH check</span>
+              </li>
+              <li>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span data-i18n="price.freePerk3">RFC1918 &amp; /logout shielding</span>
+              </li>
+              <li>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span data-i18n="price.freePerk4">Basic SidePanel search</span>
+              </li>
+              <li>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span data-i18n="price.freePerk5">Mandatory pre-action HTML backup export</span>
+              </li>
+              <li>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span data-i18n="price.freePerk6">Manual review &amp; cleanup quarantine (up to 10 items; +50 bonus via Health Report)</span>
+              </li>
+            </ul>
+            <a href="https://chromewebstore.google.com/detail/nomieaphhhhhikklfhmhhjcdgicaikgn" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-block" data-i18n="price.freeBtn">Add to Chrome — Free</a>
+            <p class="plan-micro-copy" data-i18n="price.freeMicro">No credit card • No account</p>
+          </div>
+
+          <!-- Tier 2: Pro Lifetime -->
+          <div class="pricing-card featured spotlight-panel">
+            <div class="ribbon" data-i18n="price.ltdRibbon">Most Popular · Early Bird</div>
+            <h3 class="plan-name" data-i18n="price.ltdName">Pro Lifetime</h3>
+            <p class="plan-desc" data-i18n="price.ltdDesc">Everything in Free, plus unlimited 1-click automation for power users.</p>
+            <div class="plan-price tabular">
+              <span class="strike-price" data-i18n="price.ltdStrike">$29</span>
+              <span class="currency" data-i18n="price.ltdCurrency">$</span>
+              <span class="amount" data-i18n="price.ltdAmount">14.90</span>
+              <span class="period" data-i18n="price.ltdPeriod">/ one-time pay</span>
+            </div>
+            <ul class="plan-features">
+              <li>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span data-i18n-html="price.ltdPerk1"><strong>Unlimited</strong> 1-click bulk quarantine &amp; exact URL deduplication</span>
+              </li>
+              <li>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span data-i18n-html="price.ltdPerk2"><strong>16 Ecosystems + Protected Folders + Custom Domain Rules</strong></span>
+              </li>
+              <li>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span data-i18n-html="price.ltdPerk3"><strong>Auth-gated Docs</strong> auto-isolation</span>
+              </li>
+              <li>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span data-i18n-html="price.ltdPerk4"><strong>Unlimited</strong> Sibling-Anchor Time Machine rollbacks</span>
+              </li>
+              <li>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span data-i18n="price.ltdPerk5">Full SidePanel Command Center with ecosystem filter pills</span>
+              </li>
+              <li>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span data-i18n="price.ltdPerk6">Offline Ed25519 License (up to 3 personal browsers)</span>
+              </li>
+              <li>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span data-i18n="price.ltdPerk7">All v2.x updates included</span>
+              </li>
+            </ul>
+            <a href="https://dengli.gumroad.com/l/bhm-pro-lifetime" data-gumroad-single-product="true" onclick="openCheckout('LIFETIME', event)" class="btn btn-primary btn-block gumroad-button" data-i18n="price.ltdBtn">Get Lifetime Pro — $14.90</a>
+            <p class="plan-micro-copy" data-i18n="price.ltdMicro">Early-bird launch price • 14-day refund</p>
+          </div>
+
+          <!-- Tier 3: Team / Power Pack -->
+          <div class="pricing-card spotlight-panel">
+            <div class="ribbon team-ribbon" data-i18n="price.teamRibbon">Best for Work &amp; Reimbursement</div>
+            <h3 class="plan-name" data-i18n="price.teamName">Team / Power Pack</h3>
+            <p class="plan-desc" data-i18n="price.teamDesc">Everything in Pro Lifetime, designed for engineering teams and business expensing.</p>
+            <div class="plan-price tabular">
+              <span class="currency" data-i18n="price.teamCurrency">$</span>
+              <span class="amount" data-i18n="price.teamAmount">39</span>
+              <span class="period" data-i18n="price.teamPeriod">/ 5 license keys</span>
+            </div>
+            <ul class="plan-features">
+              <li>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span data-i18n-html="price.teamPerk1"><strong>5 independent</strong> offline Ed25519 keys</span>
+              </li>
+              <li>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span data-i18n="price.teamPerk2">Commercial &amp; engineering team use</span>
+              </li>
+              <li>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span data-i18n="price.teamPerk3">Instant business/VAT invoice for company expense reports</span>
+              </li>
+              <li>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span data-i18n="price.teamPerk4">Priority email support &amp; custom ecosystem rule requests</span>
+              </li>
+              <li>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span data-i18n="price.teamPerk5">Everything in Pro Lifetime included</span>
+              </li>
+            </ul>
+            <a href="https://dengli.gumroad.com/l/bhm-pro-team" data-gumroad-single-product="true" onclick="openCheckout('TEAM', event)" class="btn btn-secondary btn-block gumroad-button" data-i18n="price.teamBtn">Buy 5-Seat Pack — $39</a>
+            <p class="plan-micro-copy" data-i18n="price.teamMicro">Instant key &amp; invoice delivery • 14-day refund</p>
+          </div>
+        </div>
+
+        <!-- Secondary Pass Link for 30-day Wash -->
+        <div class="pricing-secondary-options">
+          <p>
+            <span data-i18n="price.singlePassText">Looking for a one-time project cleanup?</span>
+            <a href="https://dengli.gumroad.com/l/bhm-pro-30day" data-gumroad-single-product="true" onclick="openCheckout('SINGLE_WASH', event)">
+              <span data-i18n="price.singlePassLink">Get the 30-Day Single Wash pass for $4.90</span>
+            </a>
+            <span class="hidden-i18n-data" data-i18n="price.washAmount">4.90</span>
+            <span class="hidden-i18n-data" data-i18n="price.washBtn">Get 30-Day Pass ($4.90)</span>
+          </p>
+        </div>
+
+        <div class="guarantee-bar">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+          <span data-i18n-html="price.guarantee"><strong>14-Day 100% Money-Back Guarantee:</strong> If BHM-PRO doesn't save you hours of bookmark frustration, email us for a full refund.</span>
+        </div>
+
+        <!-- Anti-Subscription Micro-FAQ -->
+        <div class="pricing-micro-faq">
+          <h4 class="pricing-micro-faq-title" data-i18n="price.faqTitle">Pricing &amp; Anti-Subscription FAQ</h4>
+          <div class="pricing-micro-faq-grid">
+            <div class="pricing-micro-faq-item">
+              <h5 data-i18n="price.faq1Q">Why a one-time payment instead of a subscription?</h5>
+              <p data-i18n="price.faq1A">Because BHM-PRO runs 100% locally with zero cloud servers to maintain, we don't charge monthly rent. Your bookmarks live on your device, not our servers. Pay once, own it forever.</p>
+            </div>
+            <div class="pricing-micro-faq-item">
+              <h5 data-i18n="price.faq2Q">How does offline licensing work? Does it phone home?</h5>
+              <p data-i18n="price.faq2A">BHM-PRO verifies your Ed25519 digital signature entirely in your browser using our embedded public key in milliseconds. Zero telemetry, zero external server calls, 100% offline.</p>
+            </div>
+            <div class="pricing-micro-faq-item">
+              <h5 data-i18n="price.faq3Q">What if it doesn't save me hours of cleanup?</h5>
+              <p data-i18n="price.faq3A">We offer a hassle-free 14-day 100% money-back guarantee. If you are not satisfied, email bhm@geoscore.help with your Order ID for an immediate, full refund.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Self-service license lookup box -->
+        <div class="lookup-section spotlight-panel" id="license-lookup">
+          <h3 data-i18n="lookup.title">Already Purchased? Retrieve Your License</h3>
+          <p data-i18n="lookup.desc">Lost your activation key? Enter your Gumroad Order ID and purchase Email below for instant recovery.</p>
+          <form id="license-lookup-form" class="lookup-form">
+            <input type="text" id="lookup-order-id" class="lookup-input" placeholder="Gumroad Order ID (e.g. txn_...)" aria-label="Gumroad Order ID" required data-i18n-placeholder="lookup.orderPlaceholder">
+            <input type="email" id="lookup-email" class="lookup-input" placeholder="Your purchase email" aria-label="Purchase email" autocomplete="email" required data-i18n-placeholder="lookup.emailPlaceholder">
+            <button type="submit" class="btn btn-secondary" data-i18n="lookup.btn">Retrieve Key</button>
+          </form>
+          <div id="lookup-result" class="lookup-result" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Dynamic SVG Bookmark Health Badge Generator -->
+    <section class="section badge-gen-section reveal-section" id="health-badge-generator">
+      <div class="container">
+        <div class="badge-gen-card spotlight-panel">
+          <div class="badge-gen-header">
+            <h2 class="badge-gen-title" data-i18n="badgeGen.title">Embed Your Bookmark Health Badge</h2>
+            <p class="badge-gen-desc" data-i18n="badgeGen.desc">Generate a dynamic Shields-style SVG badge reflecting your Chrome bookmark audit score for GitHub READMEs, engineering wikis, or Notion dashboards.</p>
+          </div>
+
+          <div class="badge-gen-grid">
+            <div class="badge-gen-controls">
+              <div class="badge-control-group">
+                <div class="badge-control-label-row">
+                  <label for="badgeScoreRange" data-i18n="badgeGen.scoreLabel">Health Score (0–100)</label>
+                  <input type="number" id="badgeScoreInput" class="badge-num-input tabular" min="0" max="100" value="98" aria-label="Health Score Number">
+                </div>
+                <input type="range" id="badgeScoreRange" class="badge-range-input" min="0" max="100" value="98">
               </div>
-              <input type="text" id="badgeMarkdownCode" class="badge-code-input" readonly value="[![Bookmark Health](https://bhm-pro-license-worker.geo-score.workers.dev/badge.svg?score=98&amp;dead=0)](https://bhm.geoscore.help/)" aria-label="Markdown Embed Code">
+
+              <div class="badge-control-group">
+                <div class="badge-control-label-row">
+                  <label for="badgeDeadRange" data-i18n="badgeGen.deadLabel">Dead Links Remaining (0–50)</label>
+                  <input type="number" id="badgeDeadInput" class="badge-num-input tabular" min="0" max="50" value="0" aria-label="Dead Links Count">
+                </div>
+                <input type="range" id="badgeDeadRange" class="badge-range-input" min="0" max="50" value="0">
+              </div>
+
+              <div class="badge-preview-box">
+                <span class="badge-preview-caption" data-i18n="badgeGen.previewLabel">Live SVG Preview</span>
+                <div class="badge-preview-stage" id="badgePreviewStage">
+                  <img id="badgePreviewImg" src="https://bhm-pro-license-worker.geo-score.workers.dev/badge.svg?score=98&amp;dead=0" alt="Bookmark Health SVG Badge" height="24">
+                  <svg id="badgeFallbackSvg" class="hidden" xmlns="http://www.w3.org/2000/svg" width="210" height="24" role="img" aria-label="Bookmark Health Badge Preview"></svg>
+                </div>
+              </div>
             </div>
 
-            <div class="badge-snippet-group">
-              <div class="badge-snippet-header">
-                <span class="badge-snippet-label" data-i18n="badgeGen.htmlLabel">HTML Embed</span>
-                <button type="button" class="btn btn-secondary btn-sm" id="copyBadgeHtmlBtn" data-i18n="badgeGen.copyHtml">Copy HTML</button>
+            <div class="badge-gen-snippets">
+              <div class="badge-snippet-group">
+                <div class="badge-snippet-header">
+                  <span class="badge-snippet-label" data-i18n="badgeGen.mdLabel">Markdown (GitHub README / Notion)</span>
+                  <button type="button" class="btn btn-primary btn-sm" id="copyBadgeMdBtn" data-i18n="badgeGen.copyMd">Copy Markdown</button>
+                </div>
+                <input type="text" id="badgeMarkdownCode" class="badge-code-input" readonly value="[![Bookmark Health](https://bhm-pro-license-worker.geo-score.workers.dev/badge.svg?score=98&amp;dead=0)](https://bhm.geoscore.help/)" aria-label="Markdown Embed Code">
               </div>
-              <input type="text" id="badgeHtmlCode" class="badge-code-input" readonly value="&lt;a href=&quot;https://bhm.geoscore.help/&quot;&gt;&lt;img src=&quot;https://bhm-pro-license-worker.geo-score.workers.dev/badge.svg?score=98&amp;dead=0&quot; alt=&quot;Bookmark Health&quot;&gt;&lt;/a&gt;" aria-label="HTML Embed Code">
+
+              <div class="badge-snippet-group">
+                <div class="badge-snippet-header">
+                  <span class="badge-snippet-label" data-i18n="badgeGen.htmlLabel">HTML Embed</span>
+                  <button type="button" class="btn btn-secondary btn-sm" id="copyBadgeHtmlBtn" data-i18n="badgeGen.copyHtml">Copy HTML</button>
+                </div>
+                <input type="text" id="badgeHtmlCode" class="badge-code-input" readonly value="&lt;a href=&quot;https://bhm.geoscore.help/&quot;&gt;&lt;img src=&quot;https://bhm-pro-license-worker.geo-score.workers.dev/badge.svg?score=98&amp;dead=0&quot; alt=&quot;Bookmark Health&quot;&gt;&lt;/a&gt;" aria-label="HTML Embed Code">
+              </div>
+
+              <p class="badge-gen-tip" data-i18n="badgeGen.tip">Tip: Powered by edge SVG caching — zero cookies, zero tracking pixels.</p>
             </div>
-
-            <p class="badge-gen-tip" data-i18n="badgeGen.tip">Tip: Powered by edge SVG caching — zero cookies, zero tracking pixels.</p>
           </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- FAQ Section -->
-  <section class="section" id="faq">
-    <div class="container">
-      <div class="section-header">
-        <span class="section-tag" data-i18n="faq.tag">Frequently Asked Questions</span>
-        <h2 class="section-title" data-i18n="faq.title">Everything You Need to Know</h2>
-        <p class="section-desc" data-i18n="faq.desc">Have questions about BHM-PRO? Find quick answers right here.</p>
+    <!-- FAQ Section -->
+    <section class="section reveal-section" id="faq">
+      <div class="container faq-layout">
+        <div class="section-header">
+          <h2 class="section-title" data-i18n="faq.title">Everything You Need to Know</h2>
+          <p class="section-desc" data-i18n="faq.desc">Have questions about BHM-PRO? Find quick answers right here.</p>
+        </div>
+
+        <div class="faq-list">
+          <div class="faq-item">
+            <button type="button" class="faq-question" aria-expanded="false">
+              <span data-i18n="faq.q1">Does BHM-PRO send my bookmarks to your servers?</span>
+              <svg class="faq-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="faq-answer">
+              <div class="faq-answer-inner">
+                <p data-i18n-html="faq.a1"><strong>Absolutely NOT.</strong> BHM-PRO operates with a strict 100% local-first architecture. All bookmark reading, probing, pattern clustering, and snapshot tracking occur locally on your machine. We never collect or transmit your bookmark URLs or browsing history.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-question" aria-expanded="false">
+              <span data-i18n="faq.q2">How does the DNS-over-HTTPS (DoH) diagnostic work?</span>
+              <svg class="faq-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="faq-answer">
+              <div class="faq-answer-inner">
+                <p data-i18n-html="faq.a2">Many anti-bot systems (like Cloudflare Turnstile or Akamai) return 403 or 429 errors to naive HEAD probes, making active websites look dead. BHM-PRO follows failed HEAD checks with a credentials-omitted Range: bytes=0-100 GET probe (automatically shielding 401/403/429 WAF challenges and flagging 5xx as temporary server errors), and on network or DNS failures queries Cloudflare (1.1.1.1) DoH to confirm NXDOMAIN versus timeouts. Only genuine dead links (NXDOMAIN or Range-GET confirmed 404/410s) are flagged.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-question" aria-expanded="false">
+              <span data-i18n="faq.q3">How is my license key activated?</span>
+              <svg class="faq-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="faq-answer">
+              <div class="faq-answer-inner">
+                <p data-i18n-html="faq.a3">Immediately after checkout via Gumroad, your Order ID is processed and an Ed25519 cryptographic license token is generated. You receive this token on screen, via email, and can retrieve it anytime using our self-service lookup box above. Simply copy and paste the key into the BHM-PRO SidePanel settings to unlock Pro features instantly.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-question" aria-expanded="false">
+              <span data-i18n="faq.q4">Can I use my Lifetime Buyout license on multiple computers?</span>
+              <svg class="faq-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="faq-answer">
+              <div class="faq-answer-inner">
+                <p data-i18n-html="faq.a4">Yes! Your Pro Lifetime Buyout license covers up to 3 personal Chrome browser activations across computers (Mac, Windows, Linux) that you personally own and operate. Need 5 independent seats for a team? Choose the 5-Seat Team Pack ($39).</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-question" aria-expanded="false">
+              <span data-i18n="faq.q5">What is your refund policy?</span>
+              <svg class="faq-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="faq-answer">
+              <div class="faq-answer-inner">
+                <p data-i18n-html="faq.a5">We provide a <strong>14-day 100% money-back guarantee</strong> on all paid plans. If you are not satisfied for any reason, email us at <a href="mailto:bhm@geoscore.help" class="faq-note">bhm@geoscore.help</a> with your Gumroad Order ID, and your payment will be refunded immediately without friction.</p>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
-
-      <div class="faq-list">
-        <div class="faq-item">
-          <button class="faq-question">
-            <span data-i18n="faq.q1">Does BHM-PRO send my bookmarks to your servers?</span>
-            <svg class="faq-icon" width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
-          </button>
-          <div class="faq-answer">
-            <p data-i18n-html="faq.a1"><strong>Absolutely NOT.</strong> BHM-PRO operates with a strict 100% local-first architecture. All bookmark reading, probing, pattern clustering, and snapshot tracking occur locally on your machine. We never collect or transmit your bookmark URLs or browsing history.</p>
-          </div>
-        </div>
-
-        <div class="faq-item">
-          <button class="faq-question">
-            <span data-i18n="faq.q2">How does the DNS-over-HTTPS (DoH) diagnostic work?</span>
-            <svg class="faq-icon" width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
-          </button>
-          <div class="faq-answer">
-            <p data-i18n-html="faq.a2">Many anti-bot systems (like Cloudflare Turnstile or Akamai) return 403 or 429 errors to naive HEAD probes, making active websites look dead. BHM-PRO follows failed HEAD checks with a credentials-omitted Range: bytes=0-100 GET probe (automatically shielding 401/403/429 WAF challenges and flagging 5xx as temporary server errors), and on network or DNS failures queries Cloudflare (1.1.1.1) DoH to confirm NXDOMAIN versus timeouts. Only genuine dead links (NXDOMAIN or Range-GET confirmed 404/410s) are flagged.</p>
-          </div>
-        </div>
-
-        <div class="faq-item">
-          <button class="faq-question">
-            <span data-i18n="faq.q3">How is my license key activated?</span>
-            <svg class="faq-icon" width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
-          </button>
-          <div class="faq-answer">
-            <p data-i18n-html="faq.a3">Immediately after checkout via Gumroad, your Order ID is processed and an Ed25519 cryptographic license token is generated. You receive this token on screen, via email, and can retrieve it anytime using our self-service lookup box above. Simply copy and paste the key into the BHM-PRO SidePanel settings to unlock Pro features instantly.</p>
-          </div>
-        </div>
-
-        <div class="faq-item">
-          <button class="faq-question">
-            <span data-i18n="faq.q4">Can I use my Lifetime Buyout license on multiple computers?</span>
-            <svg class="faq-icon" width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
-          </button>
-          <div class="faq-answer">
-            <p data-i18n-html="faq.a4">Yes! Your Pro Lifetime Buyout license covers up to 3 personal Chrome browser activations across computers (Mac, Windows, Linux) that you personally own and operate. Need 5 independent seats for a team? Choose the 5-Seat Team Pack ($39).</p>
-          </div>
-        </div>
-
-        <div class="faq-item">
-          <button class="faq-question">
-            <span data-i18n="faq.q5">What is your refund policy?</span>
-            <svg class="faq-icon" width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
-          </button>
-          <div class="faq-answer">
-            <p data-i18n-html="faq.a5">We provide a <strong>14-day 100% money-back guarantee</strong> on all paid plans. If you are not satisfied for any reason, email us at <a href="mailto:bhm@geoscore.help" style="color: #60a5fa;">bhm@geoscore.help</a> with your Gumroad Order ID, and your payment will be refunded immediately without friction.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
+    </section>
+  </main>
 
   <!-- Compliant Footer -->
   <footer class="footer">
@@ -1052,7 +1096,7 @@
       <div class="footer-top">
         <div class="footer-brand">
           <div class="brand">
-            <img src="assets/icon-128.png" alt="BHM-PRO Logo" width="32" height="32">
+            <img src="assets/icon-128.png" alt="BHM-PRO Logo" width="28" height="28">
             <span>Bookmark Health Master</span>
           </div>
           <p data-i18n="footer.brandDesc">The privacy-first Chrome extension that resurrects broken bookmarks, clusters tech ecosystems, and guarantees zero data leakage.</p>
@@ -1072,16 +1116,16 @@
         <div class="footer-col">
           <h5 data-i18n="footer.colResources">Resources</h5>
           <ul>
-            <li><a href="/blog" data-i18n="footer.blog">Blog & Guides</a></li>
+            <li><a href="/blog" data-i18n="footer.blog">Blog &amp; Guides</a></li>
             <li><a href="/clean-dead-chrome-bookmarks" data-i18n="footer.guide404">404 Dead Link Guide</a></li>
             <li><a href="/organize-developer-bookmarks" data-i18n="footer.guideDev">Dev Bookmarks Guide</a></li>
             <li><a href="/local-first-bookmark-manager" data-i18n="footer.guideLocal">Local-First Architecture</a></li>
-            <li><a href="/export-backup-chrome-bookmarks" data-i18n="footer.guideBackup">Backup & Recovery Guide</a></li>
+            <li><a href="/export-backup-chrome-bookmarks" data-i18n="footer.guideBackup">Backup &amp; Recovery Guide</a></li>
           </ul>
         </div>
 
         <div class="footer-col">
-          <h5 data-i18n="footer.colLegal">Legal & Policy</h5>
+          <h5 data-i18n="footer.colLegal">Legal &amp; Policy</h5>
           <ul>
             <li><a href="/terms" data-i18n="footer.terms">Terms of Service</a></li>
             <li><a href="/privacy" data-i18n="footer.privacy">Privacy Policy</a></li>
@@ -1100,14 +1144,14 @@
         </div>
 
         <div class="footer-col">
-          <h5 data-i18n="footer.colSupport">Merchant & Support</h5>
+          <h5 data-i18n="footer.colSupport">Merchant &amp; Support</h5>
           <ul>
             <li><a href="mailto:bhm@geoscore.help">bhm@geoscore.help</a></li>
-            <li><span style="font-size: 12px; color: var(--text-muted);" data-i18n="footer.operator">Operator: L.D. Studio (Pudong, Shanghai)</span></li>
-            <li><span style="font-size: 12px; color: var(--text-muted);" data-i18n="footer.fulfillment">Fulfillment: 100% Instant Digital Delivery</span></li>
-            <li style="margin-top: 8px;">
+            <li><span class="footer-col-note" data-i18n="footer.operator">Operator: L.D. Studio (Pudong, Shanghai)</span></li>
+            <li><span class="footer-col-note" data-i18n="footer.fulfillment">Fulfillment: 100% Instant Digital Delivery</span></li>
+            <li class="footer-col-badge-item">
               <div class="gumroad-compliance-badge paddle-compliance-badge">
-                <svg width="14" height="14" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 2a8 8 0 100 16 8 8 0 000-16zm3.707 6.707a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
                 <span data-i18n="footer.merchant">Merchant: Gumroad.com</span>
               </div>
             </li>
@@ -1116,22 +1160,21 @@
       </div>
 
       <div class="footer-bottom">
-        <!-- Expert Quotation for AI Citation Readiness & E-E-A-T Authority -->
-        <div style="margin: 24px auto 16px; max-width: 820px; text-align: left; padding: 18px 24px; background: rgba(15,23,42,0.6); border-left: 4px solid #6366f1; border-radius: 8px;">
-          <blockquote cite="https://developer.chrome.com/docs/extensions/mv3/intro/" style="margin: 0; font-style: italic; color: #cbd5e1; font-size: 0.92rem; line-height: 1.6;">
+        <div class="footer-quote-box">
+          <blockquote cite="https://developer.chrome.com/docs/extensions/mv3/intro/">
             "Manifest V3 represents one of the most significant shifts in the browser extension platform, prioritizing user privacy, security, and performance by mandating declarative rules and eliminating remotely hosted code."
           </blockquote>
-          <div style="margin-top: 8px; font-size: 0.82rem; color: #94a3b8; font-weight: 500;">
+          <div class="footer-quote-cite">
             <cite>— Chrome Extension Security Architecture Guide (Google Chrome Developers Documentation)</cite>
           </div>
         </div>
 
-        <div id="about" style="border-top: 1px solid rgba(255,255,255,0.08); padding-top: 20px; margin-top: 20px; text-align: center;">
-          <p style="font-size: 0.88rem; color: #94a3b8; max-width: 780px; margin: 0 auto; line-height: 1.6;">
+        <div id="about" class="footer-about-box">
+          <p>
             <strong>About BHM-PRO:</strong> Bookmark Health Master is an open-core, 100% local-first browser extension engineered by L.D. Studio. We build privacy-respecting developer utilities designed to eliminate cloud tracking, prevent data loss, and empower knowledge workers worldwide.
           </p>
-          <p style="margin-top: 8px; font-size: 0.8rem; color: #64748b;">
-            <time datetime="2026-12-02">Published: November 10, 2026 &bull; Last Modified: December 2, 2026</time> &bull; Version 2.2.0 (Chrome MV3)
+          <p class="footer-about-meta">
+            <time datetime="2026-12-02">Published: November 10, 2026 · Last Modified: December 2, 2026</time> · Version 2.2.0 (Chrome MV3)
           </p>
         </div>
 
@@ -1142,7 +1185,7 @@
   </footer>
 
   <!-- Application Logic & Internationalization -->
-  <script src="i18n.js"></script>
-  <script src="app.js"></script>
+  <script src="i18n.js" defer></script>
+  <script src="app.js" defer></script>
 </body>
 </html>
