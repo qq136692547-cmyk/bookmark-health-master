@@ -145,7 +145,7 @@
         <div class="lang-zh">
           <span class="lang-badge lang-badge-zh">中文</span>
           <strong class="privacy-highlight-title">零遥测与 100% 本地运算安全承诺</strong>
-          书签健康卫士（BHM-PRO）自立项之初即采用纯本地离线优先架构。
+          书签健康管家（BHM-PRO）自立项之初即采用纯本地离线优先架构。
           <strong>我们绝不收集、绝不传输、绝不存储、绝不跟踪、绝不出售您的任何书签 URL、网页标题、浏览历史或个人身份标识信息。</strong>
         </div>
       </div>
@@ -158,7 +158,7 @@
             <h2>1. Information We Do NOT Collect &amp; Website Analytics Disclosure</h2>
             <p>Unlike cloud-based bookmark aggregators, the BHM-PRO Chrome extension operates with zero remote telemetry:</p>
             <ul>
-              <li><strong>No Bookmark Synchronizing:</strong> Your bookmarks remain strictly inside your browser's native SQLite storage (<code>chrome.bookmarks</code>). We operate zero remote user bookmark databases.</li>
+              <li><strong>No Bookmark Synchronizing:</strong> Your bookmarks remain strictly inside your browser's native local bookmark store (<code>chrome.bookmarks</code>) and private extension storage (<code>chrome.storage.local</code>). We operate zero remote user bookmark databases.</li>
               <li><strong>Zero Telemetry Inside the Extension:</strong> The Chrome extension itself embeds zero Google Analytics, Mixpanel, Segment, Hotjar, or third-party tracking SDKs, and sends zero analytics beacons.</li>
               <li><strong>Official Website Analytics (<code>bhm.geoscore.help</code> only):</strong> Our public marketing website uses <strong>Google Analytics 4 (<code>G-E242MNXMRD</code>)</strong> and <strong>Cloudflare Web Analytics</strong> solely to measure aggregated page views and checkout CTA engagement. GA4 may set first-party measurement cookies (<code>_ga</code> / <code>_ga_*</code>) strictly on <code>bhm.geoscore.help</code>, while Cloudflare Web Analytics is cookieless. These web-page metrics never run inside the extension and never access your bookmarks or browsing history.</li>
               <li><strong>No Browsing Fingerprinting:</strong> The extension performs zero device canvas fingerprinting or browsing activity profiling.</li>
@@ -169,7 +169,7 @@
             <h2>1. 我们绝不收集的隐私信息与官网统计披露</h2>
             <p>与依赖云端同步的传统书签清理工具截然不同，BHM-PRO Chrome 扩展程序本体坚持纯粹的零遥测原则：</p>
             <ul>
-              <li><strong>无云端同步与存储：</strong>您的所有书签数据均严格保存在本地浏览器的原生 SQLite 存储区（<code>chrome.bookmarks</code>）。我们不设立任何远程书签云端数据库。</li>
+              <li><strong>无云端同步与存储：</strong>您的所有书签数据均严格保存在本地浏览器的原生书签存储（<code>chrome.bookmarks</code>）与扩展私有存储区（<code>chrome.storage.local</code>）。我们不设立任何远程书签云端数据库。</li>
               <li><strong>扩展本体严格零遥测：</strong>Chrome 扩展程序内部绝不集成 Google Analytics、Mixpanel、Segment、Hotjar 或任何第三方用户画像追踪 SDK，不发送任何遥测信标。</li>
               <li><strong>官方网站流量统计（仅限 <code>bhm.geoscore.help</code> 网页）：</strong>我们的公开宣传官网使用 <strong>Google Analytics 4（<code>G-E242MNXMRD</code>）</strong> 与 <strong>Cloudflare Web Analytics</strong> 统计网页访问量与购买按钮点击转化数据。GA4 仅在 <code>bhm.geoscore.help</code> 域名下写入第一方统计 Cookie（<code>_ga</code> / <code>_ga_*</code>），Cloudflare Web Analytics 采用无 Cookie 模式。该统计仅作用于公开官网页面，绝不会运行在扩展程序内部，也绝不接触您的任何书签数据或浏览历史。</li>
               <li><strong>无设备指纹与浏览追踪：</strong>扩展程序绝不生成 Canvas 硬件指纹，也不对您的日常网络浏览行为进行任何形式的分析与留存。</li>
@@ -256,7 +256,7 @@
           <div class="lang-en">
             <span class="lang-badge lang-badge-en">EN</span>
             <h2>5. Payment &amp; Merchant Data (Gumroad)</h2>
-            <p>When you purchase a Pro license (Single Wash Pass or Lifetime Buyout), transactions are securely processed by <strong>Gumroad, Inc. ("Gumroad")</strong> as our Merchant of Record:</p>
+            <p>When you purchase a Pro license (Single Wash Pass, Pro Lifetime Buyout, or 5-Seat Team Pack), transactions are securely processed by <strong>Gumroad, Inc. ("Gumroad")</strong> as our Merchant of Record:</p>
             <ul>
               <li>Payment details (credit card number, PayPal account, billing address) are collected and processed directly by Gumroad under strict <strong>PCI-DSS Level 1</strong> compliance. We never see or store your payment card numbers.</li>
               <li>Gumroad communicates with our automated license issuance gateway via secure Webhooks to mint an Ed25519 digital license token for your order.</li>
@@ -266,7 +266,7 @@
           <div class="lang-zh">
             <span class="lang-badge lang-badge-zh">中文</span>
             <h2>5. 支付与商户数据规范（Gumroad）</h2>
-            <p>当您购买专业版授权（单次清洗体验卡或终身买断授权）时，所有交易均由全球法定商户 <strong>Gumroad, Inc.（“Gumroad”）</strong>安全托管：</p>
+            <p>当您购买专业版授权（单次清洗体验卡、Pro 终身买断授权或 5 席团队包）时，所有交易均由全球法定商户 <strong>Gumroad, Inc.（“Gumroad”）</strong>安全托管：</p>
             <ul>
               <li>您的支付敏感信息（信用卡号、PayPal 账户、账单地址等）由 Gumroad 在严格的 <strong>PCI-DSS Level 1</strong> 国际金融最高安全标准下直接处理。我们绝无权限查看或存储您的银行卡信息。</li>
               <li>Gumroad 仅在支付授权成功后，通过端到端加密的 Webhook 向我们的自动化发码网关传递必要参数，用于签发对应的 Ed25519 密码学许可密钥。</li>

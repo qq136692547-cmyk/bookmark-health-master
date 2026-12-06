@@ -14,7 +14,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title data-i18n="blog.metaTitle">BHM-PRO Technical Blog &amp; Engineering Guides — Zero 404s, 16 Cloud &amp; Dev Ecosystems &amp; Local-First</title>
-  <meta name="description" content="Engineering guides for Bookmark Health Master (BHM-PRO): Chrome 404 dead link cleanup, RFC 8484 DoH diagnostics, 16 ecosystems, and local-first privacy.">
+  <meta name="description" content="Engineering guides for Bookmark Health Master (BHM-PRO): Chrome 404 dead link cleanup, Cloudflare DoH diagnostics, 16 ecosystems, and local-first privacy.">
   <link rel="canonical" href="https://bhm.geoscore.help/blog">
 
   <link rel="alternate" hreflang="en" href="https://bhm.geoscore.help/blog?lang=en">
@@ -25,11 +25,11 @@
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://bhm.geoscore.help/blog">
   <meta property="og:title" content="BHM-PRO Technical Blog &amp; Engineering Guides — Zero 404s, 16 Cloud &amp; Dev Ecosystems &amp; Local-First">
-  <meta property="og:description" content="Engineering guides for Bookmark Health Master (BHM-PRO): Chrome 404 dead link cleanup, RFC 8484 DoH diagnostics, 16 ecosystems, and local-first privacy.">
+  <meta property="og:description" content="Engineering guides for Bookmark Health Master (BHM-PRO): Chrome 404 dead link cleanup, Cloudflare DoH diagnostics, 16 ecosystems, and local-first privacy.">
   <meta property="og:image" content="https://bhm.geoscore.help/assets/twitter-card.png">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="BHM-PRO Technical Blog &amp; Engineering Guides — Zero 404s, 16 Cloud &amp; Dev Ecosystems &amp; Local-First">
-  <meta name="twitter:description" content="Engineering guides for Bookmark Health Master (BHM-PRO): Chrome 404 dead link cleanup, RFC 8484 DoH diagnostics, 16 ecosystems, and local-first privacy.">
+  <meta name="twitter:description" content="Engineering guides for Bookmark Health Master (BHM-PRO): Chrome 404 dead link cleanup, Cloudflare DoH diagnostics, 16 ecosystems, and local-first privacy.">
   <meta name="twitter:image" content="https://bhm.geoscore.help/assets/twitter-card.png">
 
   <link rel="icon" type="image/png" href="assets/icon-128.png">
@@ -74,7 +74,7 @@
     "@context": "https://schema.org",
     "@type": "BlogPosting",
     "headline": "BHM-PRO Technical Blog & Engineering Architecture Guides",
-    "description": "Comprehensive engineering guides covering Chrome 404 dead link detection with RFC 8484 DoH, 16 Cloud & Dev Ecosystems clustering, and 100% local-first privacy.",
+    "description": "Comprehensive engineering guides covering Chrome 404 dead link detection with Cloudflare DoH, 16 Cloud & Dev Ecosystems clustering, and 100% local-first privacy.",
     "url": "https://bhm.geoscore.help/blog",
     "datePublished": "2026-11-10T08:00:00Z",
     "dateModified": "2026-12-02T18:45:00Z",
@@ -294,13 +294,13 @@
           {
             "@type": "TechArticle",
             "@id": "https://bhm.geoscore.help/fix-cloudflare-403-bookmark-checkers#article",
-            "headline": "Why Bookmark Checkers Trigger False 404/403 on Cloudflare — And How RFC 8484 DoH Fixes It",
-            "description": "Engineering breakdown of Cloudflare/Akamai WAF 403 false positives on naive HEAD requests, and BHM-PRO's Range-GET + credentials: 'omit' + RFC 8484 DoH fix.",
+            "headline": "Why Bookmark Checkers Trigger False 404/403 on Cloudflare — And How Cloudflare DoH Fixes It",
+            "description": "Engineering breakdown of Cloudflare/Akamai WAF 403 false positives on naive HEAD requests, and BHM-PRO's Range-GET + credentials: 'omit' + Cloudflare DoH fix.",
             "url": "https://bhm.geoscore.help/fix-cloudflare-403-bookmark-checkers",
             "datePublished": "2026-11-21T08:00:00Z",
             "dateModified": "2026-12-02T18:45:00Z",
             "image": "https://bhm.geoscore.help/assets/01-health-scan-doh.png",
-            "articleSection": "WAF Diagnostics & RFC 8484 DoH",
+            "articleSection": "WAF Diagnostics & Cloudflare DoH",
             "timeRequired": "PT5M",
             "author": {
               "@type": "Organization",
@@ -381,7 +381,7 @@
         <li><a href="/#pricing" data-i18n="nav.pricing">Pricing</a></li>
         <li><a href="/#faq" data-i18n="nav.faq">FAQ</a></li>
         <li><a href="/blog" class="active" aria-current="page" data-i18n="nav.blog">Blog</a></li>
-        <li><a href="https://github.com/qq136692547-cmyk/bookmark-health-master" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+        <li class="mobile-only-item"><a href="https://github.com/qq136692547-cmyk/bookmark-health-master" target="_blank" rel="noopener noreferrer">GitHub</a></li>
         <li><a href="/terms" data-i18n="nav.terms">Terms</a></li>
         <li><a href="/privacy" data-i18n="nav.privacy">Privacy</a></li>
         <li class="mobile-lang-item">
@@ -505,7 +505,7 @@
             <h3 class="blog-card-title">
               <a href="/clean-dead-chrome-bookmarks" data-i18n="blog.card1Title">How to Delete Dead &amp; Broken Bookmarks in Chrome (Without False Positives)</a>
             </h3>
-            <p class="blog-card-desc" data-i18n="blog.card1Desc">Why naive HTTP checkers trigger Cloudflare 403 blocks and delete active bookmarks. Learn how BHM-PRO's dual-stage RFC8484 DoH prober verifies true NXDOMAIN dead links with atomic quarantine.</p>
+            <p class="blog-card-desc" data-i18n="blog.card1Desc">Why naive HTTP checkers trigger Cloudflare 403 blocks and delete active bookmarks. Learn how BHM-PRO's dual-stage Cloudflare DoH prober verifies true NXDOMAIN dead links with atomic quarantine.</p>
             <div class="blog-card-footer">
               <span class="blog-author">By BHM-PRO Core Architecture Team</span>
               <a href="/clean-dead-chrome-bookmarks" class="btn btn-primary btn-sm" data-i18n="blog.card1Btn">Read Guide →</a>
@@ -614,11 +614,11 @@
           </div>
           <div class="blog-card-body">
             <div class="blog-meta-row">
-              <span class="blog-tag" data-i18n="blog.card6Tag">WAF &amp; DNS · RFC 8484 DoH</span>
+              <span class="blog-tag" data-i18n="blog.card6Tag">WAF &amp; DNS · Cloudflare DoH</span>
               <span class="blog-read-time" data-i18n="blog.card6ReadTime">5 min read</span>
             </div>
             <h3 class="blog-card-title">
-              <a href="/fix-cloudflare-403-bookmark-checkers" data-i18n="blog.card6Title">Why Bookmark Checkers Trigger False 404/403 on Cloudflare — And How RFC 8484 DoH Fixes It</a>
+              <a href="/fix-cloudflare-403-bookmark-checkers" data-i18n="blog.card6Title">Why Bookmark Checkers Trigger False 404/403 on Cloudflare — And How Cloudflare DoH Fixes It</a>
             </h3>
             <p class="blog-card-desc" data-i18n="blog.card6Desc">Deep dive into Cloudflare/Akamai WAF blocks on naive HEAD requests, and how Range-GET fallback, credentials: 'omit', and DoH NXDOMAIN checks prevent false deletions.</p>
             <div class="blog-card-footer">
@@ -691,7 +691,7 @@
       </p>
       <ul class="blog-standards-list">
         <li>
-          <strong>RFC 8484 DNS Queries over HTTPS (DoH):</strong> Specification defining binary DNS wireformat encapsulation over HTTP/2 and HTTP/3 transport for tamper-resistant resolution. Reference: <a href="https://datatracker.ietf.org/doc/html/rfc8484" target="_blank" rel="noopener noreferrer">IETF RFC 8484 Specification</a>.
+          <strong>Cloudflare DNS-over-HTTPS (JSON DoH API):</strong> Encrypted HTTPS DNS resolution via <code>https://cloudflare-dns.com/dns-query</code> (<code>Accept: application/dns-json</code>) for tamper-resistant NXDOMAIN checks alongside the <a href="https://datatracker.ietf.org/doc/html/rfc8484" target="_blank" rel="noopener noreferrer">IETF RFC 8484</a> DoH standard. Reference: <a href="https://developers.cloudflare.com/1.1.1.1/encryption/dns-over-https/make-api-requests/dns-json/" target="_blank" rel="noopener noreferrer">Cloudflare DoH JSON API Docs</a>.
         </li>
         <li>
           <strong>W3C Web Cryptography API:</strong> Native browser cryptographic interface providing asynchronous Ed25519 asymmetric signature verification without external JavaScript dependencies. Reference: <a href="https://www.w3.org/TR/WebCryptoAPI/" target="_blank" rel="noopener noreferrer">W3C WebCrypto Recommendation</a>.

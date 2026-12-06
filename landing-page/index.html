@@ -135,7 +135,7 @@
             "name": "How is my license key activated?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Immediately after checkout via Gumroad, your Order ID is processed and an Ed25519 cryptographic license token is generated. You receive this token on screen, via email, and can retrieve it anytime using our self-service lookup box. Simply copy and paste the key into the BHM-PRO settings to unlock Pro features instantly."
+              "text": "Immediately after checkout via Gumroad, your Order ID is processed and an Ed25519 cryptographic license token is generated. You receive this token on screen, via email, and can retrieve it anytime using our self-service lookup box above. Open the BHM-PRO Dashboard, go to Tab 5 (Upgrade Pro), and paste the key to unlock Pro features offline instantly."
             }
           },
           {
@@ -281,7 +281,7 @@
         <li><a href="#pricing" data-i18n="nav.pricing">Pricing</a></li>
         <li><a href="#faq" data-i18n="nav.faq">FAQ</a></li>
         <li><a href="/blog" data-i18n="nav.blog">Blog</a></li>
-        <li><a href="https://github.com/qq136692547-cmyk/bookmark-health-master" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+        <li class="mobile-only-item"><a href="https://github.com/qq136692547-cmyk/bookmark-health-master" target="_blank" rel="noopener noreferrer">GitHub</a></li>
         <li><a href="/terms" data-i18n="nav.terms">Terms</a></li>
         <li><a href="/privacy" data-i18n="nav.privacy">Privacy</a></li>
         <li class="mobile-lang-item">
@@ -336,7 +336,7 @@
           <div class="hero-copy">
             <a href="https://chromewebstore.google.com/detail/nomieaphhhhhikklfhmhhjcdgicaikgn" target="_blank" rel="noopener noreferrer" class="hero-pill">
               <span class="status-led" aria-hidden="true"></span>
-              <span data-i18n="hero.pill">Live on Chrome Web Store • Manifest V3 • 100% Local Execution</span>
+              <span data-i18n="hero.pill">Chrome Web Store • Manifest V3 • 100% Local</span>
             </a>
 
             <h1 class="hero-title" data-i18n-html="hero.title">Clean &amp; Organize 1,000+ Bookmarks in Seconds. Zero False 404s. Zero Cloud Uploads.</h1>
@@ -420,7 +420,7 @@
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
                   </span>
                   <span class="sim-title">Reading list / Dev resources (Unsorted)</span>
-                  <span class="sim-tag sim-tag-idle">Original Clutter</span>
+                  <span class="sim-tag sim-tag-idle" data-i18n="demo.row1Tag">Original Clutter</span>
                 </div>
                 <div class="sim-row" id="simRow2">
                   <span class="sim-icon" aria-hidden="true">
@@ -433,7 +433,7 @@
                   <span class="sim-icon" aria-hidden="true">
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="6" y1="3" x2="6" y2="15"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M18 9a9 9 0 0 1-9 9"/></svg>
                   </span>
-                  <span class="sim-title">https://github.com/torvalds/linux (GitHub Ecosystem)</span>
+                  <span class="sim-title">https://github.com/microsoft/vscode (Microsoft Ecosystem)</span>
                   <span class="sim-tag sim-tag-pending" id="simTag3">Waiting</span>
                 </div>
                 <div class="sim-row" id="simRow4">
@@ -478,7 +478,7 @@
 
                   <div class="sim-playbook-panel" id="sim-tab-eco" role="tabpanel">
                     <ul class="sim-playbook-list">
-                      <li><code>github.com/* · raw.githubusercontent.com</code><span class="sim-tag sim-tag-eco">GitHub Ecosystem (164)</span></li>
+                      <li><code>github.com/microsoft/* · learn.microsoft.com</code><span class="sim-tag sim-tag-eco">Microsoft &amp; GitHub (164)</span></li>
                       <li><code>console.aws.amazon.com/* · docs.aws.*</code><span class="sim-tag sim-tag-eco">AWS Cloud (118)</span></li>
                       <li><code>dash.cloudflare.com/* · console.cloud.google.com</code><span class="sim-tag sim-tag-eco">Cloudflare &amp; GCP (204)</span></li>
                     </ul>
@@ -497,8 +497,8 @@
 
                 <div class="sim-cta-actions sim-playbook-actions">
                   <a href="https://chromewebstore.google.com/detail/nomieaphhhhhikklfhmhhjcdgicaikgn" target="_blank" rel="noopener noreferrer" class="btn btn-cws btn-sm" id="simCwsInstallBtn" data-i18n="demo.ctaInstall">Scan My Real Bookmarks (Free)</a>
-                  <a href="https://dengli.gumroad.com/l/bhm-pro-lifetime?wanted=true" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm gumroad-button" id="simBuyLtdBtn" data-gumroad-single-product="true" onclick="openCheckout('LIFETIME', event)" data-i18n="demo.ctaBuyLtd">Unlock Lifetime Pro ($14.90)</a>
-                  <a href="https://dengli.gumroad.com/l/bhm-pro-team?wanted=true" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm gumroad-button" id="simBuyTeamBtn" data-gumroad-single-product="true" onclick="openCheckout('TEAM', event)" data-i18n="demo.ctaBuyTeam">5-Seat Team Pack ($39)</a>
+                  <a href="https://dengli.gumroad.com/l/bhm-pro-lifetime" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm" id="simBuyLtdBtn" data-gumroad-single-product="true" onclick="openCheckout('LIFETIME', event)" data-i18n="demo.ctaBuyLtd">Unlock Lifetime Pro ($14.90)</a>
+                  <a href="https://dengli.gumroad.com/l/bhm-pro-team" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm" id="simBuyTeamBtn" data-gumroad-single-product="true" onclick="openCheckout('TEAM', event)" data-i18n="demo.ctaBuyTeam">5-Seat Team Pack ($39)</a>
                 </div>
               </div>
             </div>
@@ -603,7 +603,7 @@
           <div class="tab-indicator" aria-hidden="true"></div>
           <button type="button" class="tab-btn active" data-tab="tab-doh" role="tab" aria-selected="true" aria-controls="tab-doh" data-i18n="feat.tab1Btn">1. DoH Dead Link Diagnostics</button>
           <button type="button" class="tab-btn" data-tab="tab-titans" role="tab" aria-selected="false" aria-controls="tab-titans" data-i18n="feat.tab2Btn">2. 16 Cloud &amp; Dev Ecosystems</button>
-          <button type="button" class="tab-btn" data-tab="tab-ugc" role="tab" aria-selected="false" aria-controls="tab-ugc" data-i18n="feat.tab3Btn">3. Auth-Gated Cloud Docs &amp; Workspaces</button>
+          <button type="button" class="tab-btn" data-tab="tab-ugc" role="tab" aria-selected="false" aria-controls="tab-ugc" data-i18n="feat.tab3Btn">3. Auth-Gated Cloud Docs</button>
           <button type="button" class="tab-btn" data-tab="tab-undo" role="tab" aria-selected="false" aria-controls="tab-undo" data-i18n="feat.tab4Btn">4. Atomic Time-Machine Rollback</button>
           <button type="button" class="tab-btn" data-tab="tab-sidepanel" role="tab" aria-selected="false" aria-controls="tab-sidepanel" data-i18n="feat.tab5Btn">5. Native SidePanel Workflow</button>
         </div>
@@ -630,7 +630,7 @@
             <a href="#pricing" class="btn btn-primary" data-i18n="feat.tab1Cta">Try DoH Diagnostics</a>
           </div>
           <div class="tab-media">
-            <img src="assets/01-health-scan-doh.png" alt="DoH Dead Link Diagnostics Preview" width="1280" height="800" loading="lazy">
+            <img src="assets/01-health-scan-doh.png" alt="DoH Dead Link Diagnostics Preview" width="1280" height="800" loading="eager" decoding="async">
           </div>
         </div>
 
@@ -656,7 +656,7 @@
             <a href="#pricing" class="btn btn-primary" data-i18n="feat.tab2Cta">Explore 16 Ecosystems Organizer</a>
           </div>
           <div class="tab-media">
-            <img src="assets/02-16-titans-organizer.png" alt="16 Cloud &amp; Dev Ecosystems Organizer Preview" width="1280" height="800" loading="lazy">
+            <img src="assets/02-16-titans-organizer.png" alt="16 Cloud &amp; Dev Ecosystems Organizer Preview" width="1280" height="800" loading="eager" decoding="async">
           </div>
         </div>
 
@@ -682,7 +682,7 @@
             <a href="#pricing" class="btn btn-primary" data-i18n="feat.tab3Cta">Protect Auth-Gated Workspaces</a>
           </div>
           <div class="tab-media">
-            <img src="assets/02-16-titans-organizer.png" alt="Auth-Gated Cloud Docs &amp; Workspaces Smart Isolation Preview" width="1280" height="800" loading="lazy">
+            <img src="assets/02-16-titans-organizer.png" alt="Auth-Gated Cloud Docs &amp; Workspaces Smart Isolation Preview" width="1280" height="800" loading="eager" decoding="async">
           </div>
         </div>
 
@@ -708,7 +708,7 @@
             <a href="#pricing" class="btn btn-primary" data-i18n="feat.tab4Cta">Experience Zero-Risk Undo</a>
           </div>
           <div class="tab-media">
-            <img src="assets/03-time-machine-undo.png" alt="Atomic Undo Journal Preview" width="1280" height="800" loading="lazy">
+            <img src="assets/03-time-machine-undo.png" alt="Atomic Undo Journal Preview" width="1280" height="800" loading="eager" decoding="async">
           </div>
         </div>
 
@@ -734,7 +734,7 @@
             <a href="https://chromewebstore.google.com/detail/nomieaphhhhhikklfhmhhjcdgicaikgn" target="_blank" rel="noopener noreferrer" class="btn btn-cws" data-i18n="feat.tab5Cta">Install Extension Free</a>
           </div>
           <div class="tab-media">
-            <img src="assets/04-native-sidepanel.png" alt="Native SidePanel Workflow Preview" width="1280" height="800" loading="lazy">
+            <img src="assets/04-native-sidepanel.png" alt="Native SidePanel Workflow Preview" width="1280" height="800" loading="eager" decoding="async">
           </div>
         </div>
       </div>
@@ -866,7 +866,7 @@
                 <span data-i18n="price.ltdPerk7">All v2.x updates included</span>
               </li>
             </ul>
-            <a href="https://dengli.gumroad.com/l/bhm-pro-lifetime" data-gumroad-single-product="true" onclick="openCheckout('LIFETIME', event)" class="btn btn-primary btn-block gumroad-button" data-i18n="price.ltdBtn">Get Lifetime Pro — $14.90</a>
+            <a href="https://dengli.gumroad.com/l/bhm-pro-lifetime" target="_blank" rel="noopener noreferrer" data-gumroad-single-product="true" onclick="openCheckout('LIFETIME', event)" class="btn btn-primary btn-block" data-i18n="price.ltdBtn">Get Lifetime Pro — $14.90</a>
             <p class="plan-micro-copy" data-i18n="price.ltdMicro">Early-bird launch price • 14-day refund</p>
           </div>
 
@@ -902,7 +902,7 @@
                 <span data-i18n="price.teamPerk5">Everything in Pro Lifetime included</span>
               </li>
             </ul>
-            <a href="https://dengli.gumroad.com/l/bhm-pro-team" data-gumroad-single-product="true" onclick="openCheckout('TEAM', event)" class="btn btn-secondary btn-block gumroad-button" data-i18n="price.teamBtn">Buy 5-Seat Pack — $39</a>
+            <a href="https://dengli.gumroad.com/l/bhm-pro-team" target="_blank" rel="noopener noreferrer" data-gumroad-single-product="true" onclick="openCheckout('TEAM', event)" class="btn btn-secondary btn-block" data-i18n="price.teamBtn">Buy 5-Seat Pack — $39</a>
             <p class="plan-micro-copy" data-i18n="price.teamMicro">Instant key &amp; invoice delivery • 14-day refund</p>
           </div>
         </div>
@@ -911,9 +911,10 @@
         <div class="pricing-secondary-options">
           <p>
             <span data-i18n="price.singlePassText">Looking for a one-time project cleanup?</span>
-            <a href="https://dengli.gumroad.com/l/bhm-pro-30day" data-gumroad-single-product="true" onclick="openCheckout('SINGLE_WASH', event)">
+            <a href="https://dengli.gumroad.com/l/bhm-pro-30day" target="_blank" rel="noopener noreferrer" data-gumroad-single-product="true" onclick="openCheckout('SINGLE_WASH', event)">
               <span data-i18n="price.singlePassLink">Get the 30-Day Single Wash pass for $4.90</span>
             </a>
+            <span class="single-pass-scope" data-i18n="price.singlePassScope">Includes up to 500 dead-link quarantines for 30 days (excludes 16 Ecosystems reorganization &amp; Custom Domain Rules — upgrade to Lifetime Pro for full automation).</span>
             <span class="hidden-i18n-data" data-i18n="price.washAmount">4.90</span>
             <span class="hidden-i18n-data" data-i18n="price.washBtn">Get 30-Day Pass ($4.90)</span>
           </p>
@@ -948,7 +949,7 @@
           <h3 data-i18n="lookup.title">Already Purchased? Retrieve Your License</h3>
           <p data-i18n="lookup.desc">Lost your activation key? Enter your Gumroad Order ID and purchase Email below for instant recovery.</p>
           <form id="license-lookup-form" class="lookup-form">
-            <input type="text" id="lookup-order-id" class="lookup-input" placeholder="Gumroad Order ID (e.g. txn_...)" aria-label="Gumroad Order ID" required data-i18n-placeholder="lookup.orderPlaceholder">
+            <input type="text" id="lookup-order-id" class="lookup-input" placeholder="Gumroad Order ID (e.g. 12345678 or Sale ID)" aria-label="Gumroad Order ID" required data-i18n-placeholder="lookup.orderPlaceholder">
             <input type="email" id="lookup-email" class="lookup-input" placeholder="Your purchase email" aria-label="Purchase email" autocomplete="email" required data-i18n-placeholder="lookup.emailPlaceholder">
             <button type="submit" class="btn btn-secondary" data-i18n="lookup.btn">Retrieve Key</button>
           </form>
@@ -1011,6 +1012,7 @@
               </div>
 
               <p class="badge-gen-tip" data-i18n="badgeGen.tip">Tip: Powered by edge SVG caching — zero cookies, zero tracking pixels.</p>
+              <div id="badgeCopyStatus" class="badge-copy-status" aria-live="polite"></div>
             </div>
           </div>
         </div>
@@ -1057,7 +1059,7 @@
             </button>
             <div class="faq-answer">
               <div class="faq-answer-inner">
-                <p data-i18n-html="faq.a3">Immediately after checkout via Gumroad, your Order ID is processed and an Ed25519 cryptographic license token is generated. You receive this token on screen, via email, and can retrieve it anytime using our self-service lookup box above. Simply copy and paste the key into the BHM-PRO SidePanel settings to unlock Pro features instantly.</p>
+                <p data-i18n-html="faq.a3">Immediately after checkout via Gumroad, your Order ID is processed and an Ed25519 cryptographic license token is generated. You receive this token on screen, via email, and can retrieve it anytime using our self-service lookup box above. Open the BHM-PRO Dashboard, go to Tab 5 (Upgrade Pro), and paste the key to unlock Pro features offline instantly.</p>
               </div>
             </div>
           </div>
@@ -1161,19 +1163,19 @@
 
       <div class="footer-bottom">
         <div class="footer-quote-box">
-          <blockquote cite="https://developer.chrome.com/docs/extensions/mv3/intro/">
+          <blockquote cite="https://developer.chrome.com/docs/extensions/mv3/intro/" data-i18n="footer.mv3Quote">
             "Manifest V3 represents one of the most significant shifts in the browser extension platform, prioritizing user privacy, security, and performance by mandating declarative rules and eliminating remotely hosted code."
           </blockquote>
           <div class="footer-quote-cite">
-            <cite>— Chrome Extension Security Architecture Guide (Google Chrome Developers Documentation)</cite>
+            <cite data-i18n="footer.mv3Cite">— Chrome Extension Security Architecture Guide (Google Chrome Developers Documentation)</cite>
           </div>
         </div>
 
         <div id="about" class="footer-about-box">
-          <p>
+          <p data-i18n-html="footer.aboutHtml">
             <strong>About BHM-PRO:</strong> Bookmark Health Master is an open-core, 100% local-first browser extension engineered by L.D. Studio. We build privacy-respecting developer utilities designed to eliminate cloud tracking, prevent data loss, and empower knowledge workers worldwide.
           </p>
-          <p class="footer-about-meta">
+          <p class="footer-about-meta" data-i18n-html="footer.aboutMeta">
             <time datetime="2026-12-02">Published: November 10, 2026 · Last Modified: December 2, 2026</time> · Version 2.2.0 (Chrome MV3)
           </p>
         </div>

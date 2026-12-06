@@ -20,7 +20,8 @@ async function main() {
   assert(indexHtml.includes('https://gumroad.com/js/gumroad.js'), 'index.html must include gumroad.js');
   assert(indexHtml.includes('https://dengli.gumroad.com/l/bhm-pro-lifetime'), 'index.html must link to Lifetime Buyout on Gumroad');
   assert(indexHtml.includes('https://dengli.gumroad.com/l/bhm-pro-30day'), 'index.html must link to 30-Day Pass on Gumroad');
-  assert(indexHtml.includes('gumroad-button'), 'index.html must have gumroad-button classes for modal overlay');
+  assert(indexHtml.includes('data-gumroad-single-product="true"'), 'index.html must include data-gumroad-single-product overlay checkout links');
+  assert(!indexHtml.includes('gumroad-button'), 'index.html must NOT apply gumroad-button CSS hijack class over dark Carbon Telemetry CTAs');
   console.log('  ✓ Test 2: Landing page includes Gumroad JS SDK and official checkout links');
 
   // Test 3: Verify Pricing in i18n.js matches Option A ($4.90 / ¥35 and $14.90 / ¥99)

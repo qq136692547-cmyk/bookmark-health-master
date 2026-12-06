@@ -358,8 +358,8 @@ async function handleLicenseLookup(e) {
           ? '一键复制全部 ' + data.licenseKeys.length + ' 枚密钥'
           : 'Copy All ' + data.licenseKeys.length + ' Keys');
         const safeTierHintHtml = isZh
-          ? '授权版本: <strong>' + safeTier + '</strong> • 每位团队成员使用独立席位密钥粘贴至 BHM-PRO 即可激活。'
-          : 'Tier: <strong>' + safeTier + '</strong> • Assign one independent seat key per team member to activate BHM-PRO.';
+          ? '授权版本: <strong>' + safeTier + '</strong> • 每位团队成员打开 BHM-PRO 全景大盘 → 升级 Pro 标签页粘贴独立席位密钥即可激活。'
+          : 'Tier: <strong>' + safeTier + '</strong> • Each team member pastes one seat key in BHM-PRO Dashboard → Upgrade Pro tab to activate.';
 
         const safeKeysHtml = data.licenseKeys.map((rawKey, idx) => {
           const safeSeatKey = escapeHtml(rawKey);
@@ -390,8 +390,8 @@ async function handleLicenseLookup(e) {
         const safeSuccessTitle = escapeHtml(isZh ? '授权密钥查询成功：' : 'License Retrieved Successfully:');
         const safeCopyBtnText = escapeHtml(isZh ? '复制授权码' : 'Copy License Key');
         const safeTierHintHtml = isZh
-          ? '授权版本: <strong>' + safeTier + '</strong> • 复制后粘贴至 BHM-PRO 侧边栏或大盘即可直接激活。'
-          : 'Tier: <strong>' + safeTier + '</strong> • Paste into BHM-PRO SidePanel or Dashboard to activate.';
+          ? '授权版本: <strong>' + safeTier + '</strong> • 复制后打开 BHM-PRO 全景大盘 → 升级 Pro 标签页粘贴即可离线激活。'
+          : 'Tier: <strong>' + safeTier + '</strong> • Open BHM-PRO Dashboard → Upgrade Pro tab and paste to activate offline.';
 
         resultBox.innerHTML = `
           <strong>${safeSuccessTitle}</strong>
@@ -700,6 +700,7 @@ function setupHeroSimulation() {
 
   let simTimers = [];
   let simRunning = false;
+  let simPhase = 'idle';
 
   function clearSimTimers() {
     simTimers.forEach(id => clearTimeout(id));
@@ -710,6 +711,34 @@ function setupHeroSimulation() {
     if (statsBar) {
       statsBar.style.setProperty('--scan-progress', String(ratio));
     }
+  }
+
+  function syncSimLocale(lang) {
+    const isZh = (lang || window.BHM_CURRENT_LANG) === 'zh';
+    const labelEl = runBtn.querySelector('[data-i18n]') || runBtn.querySelector('span') || runBtn;
+    if (simPhase === 'running') {
+      labelEl.textContent = isZh ? '正在本地沙箱极速重构...' : 'Simulating Local Sandbox Engine...';
+    } else if (simPhase === 'done') {
+      labelEl.textContent = isZh ? '再次体验重构' : 'Re-run Simulation';
+    } else {
+      const defLabel = window.BHM_LANDING_I18N ? window.BHM_LANDING_I18N.t('demo.runBtn') : '';
+      if (defLabel && defLabel !== 'demo.runBtn') labelEl.textContent = defLabel;
+    }
+
+    const rowMap = [
+      { row: simRows[0], tag: simTag2, zhDone: '404 死链 (DoH 确诊)', enDone: '404 Dead (DoH Confirmed)' },
+      { row: simRows[1], tag: simTag3, zhDone: '已归拢: 微软 / GitHub 生态', enDone: 'Clustered: Microsoft / GitHub' },
+      { row: simRows[2], tag: simTag4, zhDone: '已保护: Figma 协作库', enDone: 'Shielded: Figma' },
+      { row: simRows[3], tag: simTag5, zhDone: '已归拢: AWS 云生态', enDone: 'Clustered: AWS Cloud' }
+    ];
+    rowMap.forEach(({ row, tag, zhDone, enDone }) => {
+      if (!tag) return;
+      if (row && row.classList.contains('is-resolved')) {
+        tag.textContent = isZh ? zhDone : enDone;
+      } else {
+        tag.textContent = isZh ? '等待探测' : 'Waiting';
+      }
+    });
   }
 
   function resetRows(isZh) {
@@ -728,6 +757,7 @@ function setupHeroSimulation() {
     const isAuto = !!(options && options.isAuto);
     if (simRunning) return;
     simRunning = true;
+    simPhase = 'running';
     clearSimTimers();
 
     if (!isAuto) {
@@ -775,7 +805,7 @@ function setupHeroSimulation() {
       animateCount(simEcoVal, 0, 210, 450);
       if (simTag3) {
         simTag3.className = 'sim-tag sim-tag-eco';
-        simTag3.textContent = isZh ? '已归拢: GitHub 生态' : 'Clustered: GitHub';
+        simTag3.textContent = isZh ? '已归拢: 微软 / GitHub 生态' : 'Clustered: Microsoft / GitHub';
         triggerClassPop(simTag3, 'is-popping');
       }
     }, 950));
@@ -804,7 +834,8 @@ function setupHeroSimulation() {
 
       runBtn.disabled = false;
       simRunning = false;
-      labelEl.textContent = isZh ? '再次体验重构' : 'Re-run Simulation';
+      simPhase = 'done';
+      syncSimLocale(window.BHM_CURRENT_LANG);
       if (ctaBox) {
         ctaBox.classList.remove('hidden');
         if (simPlaybookIndicatorCtrl) {
@@ -815,6 +846,10 @@ function setupHeroSimulation() {
   }
 
   runBtn.addEventListener('click', () => runSimulation({ isAuto: false }));
+  window.addEventListener('bhm-lang-changed', (e) => {
+    syncSimLocale((e && e.detail && e.detail.lang) || window.BHM_CURRENT_LANG);
+  });
+  syncSimLocale(window.BHM_CURRENT_LANG);
 
   if (!prefersReducedMotion()) {
     setTimeout(() => runSimulation({ isAuto: true }), 400);
@@ -991,23 +1026,53 @@ function setupBadgeGenerator() {
   deadRange.addEventListener('input', () => updateBadge(scoreInput.value, deadRange.value, true));
   deadInput.addEventListener('input', () => updateBadge(scoreInput.value, deadInput.value, true));
 
+  const copyStatusEl = document.getElementById('badgeCopyStatus');
+  let copyStatusTimer = null;
+
+  function fallbackCopyInput(inputEl) {
+    try {
+      inputEl.focus();
+      inputEl.select();
+      document.execCommand('copy');
+    } catch (e) {}
+  }
+
   function copySnippet(btn, inputEl, eventName) {
     if (!btn || !inputEl) return;
     const text = inputEl.value;
     if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).catch(() => {});
+      try {
+        navigator.clipboard.writeText(text).catch(() => fallbackCopyInput(inputEl));
+      } catch (e) {
+        fallbackCopyInput(inputEl);
+      }
     } else {
-      inputEl.select();
-      document.execCommand('copy');
+      fallbackCopyInput(inputEl);
     }
     const isZh = window.BHM_CURRENT_LANG === 'zh';
-    const prevText = btn.textContent;
-    btn.textContent = isZh ? '已复制' : 'Copied';
+    if (!btn.dataset.origLabel) {
+      btn.dataset.origLabel = btn.textContent;
+    }
+    if (btn._copyTimer) clearTimeout(btn._copyTimer);
+    if (copyStatusTimer) clearTimeout(copyStatusTimer);
+
+    btn.textContent = isZh ? '已复制' : 'Copied!';
     btn.classList.add('is-copied');
-    setTimeout(() => {
-      btn.textContent = prevText;
+    if (copyStatusEl) {
+      copyStatusEl.textContent = isZh ? '已复制到剪贴板。' : 'Snippet copied to clipboard.';
+    }
+
+    btn._copyTimer = setTimeout(() => {
+      const i18nKey = btn.getAttribute('data-i18n');
+      const liveText = (i18nKey && window.BHM_LANDING_I18N) ? window.BHM_LANDING_I18N.t(i18nKey) : '';
+      btn.textContent = (liveText && liveText !== i18nKey) ? liveText : (btn.dataset.origLabel || 'Copy');
       btn.classList.remove('is-copied');
-    }, 2000);
+    }, 2500);
+
+    copyStatusTimer = setTimeout(() => {
+      if (copyStatusEl) copyStatusEl.textContent = '';
+    }, 2500);
+
     trackGA4Event(eventName, { event_category: 'engagement' });
   }
 

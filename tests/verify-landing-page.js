@@ -557,6 +557,12 @@ for (const asset of textAssetsToAudit) {
   assert(!/\bIndexedDB\b/i.test(txt), `${asset} must not falsely claim IndexedDB (safety journals/snapshots use chrome.storage.local)`);
   assert(!/cryptographic delta|cryptographically hashed delta/i.test(txt), `${asset} must not falsely claim cryptographic delta/hashed MoveJournals`);
 }
+assert(!privacyHtml.includes('SQLite'), 'privacy.html must not misclaim Chrome native SQLite storage for chrome.bookmarks');
+assert(!indexHtml.includes('torvalds/linux'), 'index.html sandbox must not showcase third-party github.com/torvalds/linux as matched ecosystem');
+assert(!indexHtml.includes('SidePanel settings'), 'index.html must direct activation to Dashboard Tab 5 (Upgrade Pro), not nonexistent SidePanel settings');
+assert(!blogHtml.includes('wireformat'), 'blog.html must not claim binary DNS wireformat when prober uses Cloudflare JSON DoH API');
+assert(!indexHtml.includes('txn_...'), 'index.html lookup input must not use leftover Paddle txn_... placeholder');
+assert(!privacyHtml.includes('书签健康卫士') && !termsHtml.includes('书签健康卫士'), 'Legal pages must use consistent Chinese brand name 书签健康管家');
 console.log('  ✓ [PASS] All 17 landing-page HTML/JS/JSON/TXT assets match extension code (DoH, Range 0-100, 16 ecosystems, 10+50 quota, 3 activations, chrome.storage.local)');
 
 // 7. Live HTTP & CORS Preflight Tests via Proxy

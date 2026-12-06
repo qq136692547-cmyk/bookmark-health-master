@@ -23,7 +23,7 @@ const BHM_I18N_DICT = {
     "nav.addChrome": "Add to Chrome (Free)",
 
     // Hero Section
-    "hero.pill": "Live on Chrome Web Store • Manifest V3 • 100% Local Execution",
+    "hero.pill": "Chrome Web Store • Manifest V3 • 100% Local",
     "hero.title": "Clean & Organize 1,000+ Bookmarks in Seconds. Zero False 404s. Zero Cloud Uploads.",
     "hero.subtitle": "The privacy-first Chrome SidePanel extension engineered for developers and power users. Cross-checks dead links via <strong>DNS-over-HTTPS</strong> to stop WAF false alarms, auto-clusters <strong>16 dev & cloud ecosystems</strong>, and guards every change with <strong>atomic 1-click rollback</strong>.",
     "hero.ctaAdd": "Add to Chrome — Free Health Audit",
@@ -61,7 +61,7 @@ const BHM_I18N_DICT = {
     "feat.desc": "Explore the five core pillars that make BHM-PRO the most dependable bookmark manager in the Chrome ecosystem.",
     "feat.tab1Btn": "1. DoH Dead Link Diagnostics",
     "feat.tab2Btn": "2. 16 Cloud & Dev Ecosystems",
-    "feat.tab3Btn": "3. Auth-Gated Cloud Docs & Workspaces",
+    "feat.tab3Btn": "3. Auth-Gated Cloud Docs",
     "feat.tab4Btn": "4. Atomic Time-Machine Rollback",
     "feat.tab5Btn": "5. Native SidePanel Workflow",
 
@@ -178,6 +178,7 @@ const BHM_I18N_DICT = {
 
     "price.singlePassText": "Looking for a one-time project cleanup?",
     "price.singlePassLink": "Get the 30-Day Single Wash pass for $4.90",
+    "price.singlePassScope": "Includes up to 500 dead-link quarantines for 30 days (excludes 16 Ecosystems reorganization & Custom Domain Rules — upgrade to Lifetime Pro for full automation).",
 
     "price.faqTitle": "Pricing & Anti-Subscription FAQ",
     "price.faq1Q": "Why a one-time payment instead of a subscription?",
@@ -192,7 +193,7 @@ const BHM_I18N_DICT = {
     // License Lookup
     "lookup.title": "Already Purchased? Retrieve Your License",
     "lookup.desc": "Lost your activation key? Enter your Gumroad Order ID and purchase Email below for instant recovery.",
-    "lookup.orderPlaceholder": "Gumroad Order ID (e.g. txn_...)",
+    "lookup.orderPlaceholder": "Gumroad Order ID (e.g. 12345678 or Sale ID)",
     "lookup.emailPlaceholder": "Your purchase email",
     "lookup.btn": "Retrieve Key",
 
@@ -207,7 +208,7 @@ const BHM_I18N_DICT = {
     "faq.a2": "Many anti-bot systems (like Cloudflare Turnstile or Akamai) return 403 or 429 errors to naive HEAD probes, making active websites look dead. BHM-PRO follows failed HEAD checks with a credentials-omitted Range: bytes=0-100 GET probe (automatically shielding 401/403/429 WAF challenges and flagging 5xx as temporary server errors), and on network or DNS failures queries Cloudflare (1.1.1.1) DoH to confirm NXDOMAIN versus timeouts. Only genuine dead links (NXDOMAIN or Range-GET confirmed 404/410s) are flagged.",
 
     "faq.q3": "How is my license key activated?",
-    "faq.a3": "Immediately after checkout via Gumroad, your Order ID is processed and an Ed25519 cryptographic license token is generated. You receive this token on screen, via email, and can retrieve it anytime using our self-service lookup box above. Simply copy and paste the key into the BHM-PRO SidePanel settings to unlock Pro features instantly.",
+    "faq.a3": "Immediately after checkout via Gumroad, your Order ID is processed and an Ed25519 cryptographic license token is generated. You receive this token on screen, via email, and can retrieve it anytime using our self-service lookup box above. Open the BHM-PRO Dashboard, go to Tab 5 (Upgrade Pro), and paste the key to unlock Pro features offline instantly.",
 
     "faq.q4": "Can I use my Lifetime Buyout license on multiple computers?",
     "faq.a4": "Yes! Your Pro Lifetime Buyout license covers up to 3 personal Chrome browser activations across computers (Mac, Windows, Linux) that you personally own and operate. Need 5 independent seats for a team? Choose the 5-Seat Team Pack ($39).",
@@ -245,10 +246,14 @@ const BHM_I18N_DICT = {
     "footer.merchant": "Merchant: Gumroad.com",
     "footer.copyright": "© 2026 Bookmark Health Master (BHM-PRO) by L.D. Studio. All rights reserved. Merchant of Record: Gumroad, Inc.",
     "footer.disclaimer": "Chrome is a registered trademark of Google LLC. BHM-PRO is an independent extension built for Google Chrome.",
+    "footer.mv3Quote": "\"Manifest V3 represents one of the most significant shifts in the browser extension platform, prioritizing user privacy, security, and performance by mandating declarative rules and eliminating remotely hosted code.\"",
+    "footer.mv3Cite": "— Chrome Extension Security Architecture Guide (Google Chrome Developers Documentation)",
+    "footer.aboutHtml": "<strong>About BHM-PRO:</strong> Bookmark Health Master is an open-core, 100% local-first browser extension engineered by L.D. Studio. We build privacy-respecting developer utilities designed to eliminate cloud tracking, prevent data loss, and empower knowledge workers worldwide.",
+    "footer.aboutMeta": "<time datetime=\"2026-12-02\">Published: November 10, 2026 · Last Modified: December 2, 2026</time> · Version 2.2.0 (Chrome MV3)",
 
     // Blog Portal & Guides
     "blog.metaTitle": "BHM-PRO Technical Blog & Engineering Guides — Zero 404s, 16 Cloud & Dev Ecosystems & Local-First",
-    "blog.metaDesc": "Engineering guides for Bookmark Health Master (BHM-PRO): Chrome 404 dead link cleanup, RFC 8484 DoH diagnostics, 16 ecosystems, and local-first privacy.",
+    "blog.metaDesc": "Engineering guides for Bookmark Health Master (BHM-PRO): Chrome 404 dead link cleanup, Cloudflare DoH diagnostics, 16 ecosystems, and local-first privacy.",
     "blog.heroTag": "Engineering Blog & Guides",
     "blog.heroTitle": "Deep Engineering Guides & Browser Architecture",
     "blog.heroDesc": "In-depth tutorials, privacy analysis, and algorithmic breakdowns for mastering your Chrome bookmark ecosystem.",
@@ -257,7 +262,7 @@ const BHM_I18N_DICT = {
     "blog.card1Tag": "404 Cleaner · DoH Diagnostics",
     "blog.card1ReadTime": "3 min read",
     "blog.card1Title": "How to Delete Dead & Broken Bookmarks in Chrome (Without False Positives)",
-    "blog.card1Desc": "Why naive HTTP checkers trigger Cloudflare 403 blocks and delete active bookmarks. Learn how BHM-PRO's dual-stage RFC8484 DoH prober verifies true NXDOMAIN dead links with atomic quarantine.",
+    "blog.card1Desc": "Why naive HTTP checkers trigger Cloudflare 403 blocks and delete active bookmarks. Learn how BHM-PRO's dual-stage Cloudflare DoH prober verifies true NXDOMAIN dead links with atomic quarantine.",
     "blog.card1Btn": "Read Guide →",
     "blog.card2Tag": "Developer Tools · 16 Ecosystems",
     "blog.card2ReadTime": "4 min read",
@@ -279,9 +284,9 @@ const BHM_I18N_DICT = {
     "blog.card5Title": "Local-First Raindrop.io Alternative for Chrome (Zero Cloud Sync, Zero Subscription)",
     "blog.card5Desc": "Head-to-head comparison between Raindrop.io ($28/yr cloud subscription) and BHM-PRO ($14.90 lifetime, 100% local MV3 sandbox, DoH validation, and atomic rollback).",
     "blog.card5Btn": "Read Guide →",
-    "blog.card6Tag": "WAF & DNS · RFC 8484 DoH",
+    "blog.card6Tag": "WAF & DNS · Cloudflare DoH",
     "blog.card6ReadTime": "5 min read",
-    "blog.card6Title": "Why Bookmark Checkers Trigger False 404/403 on Cloudflare — And How RFC 8484 DoH Fixes It",
+    "blog.card6Title": "Why Bookmark Checkers Trigger False 404/403 on Cloudflare — And How Cloudflare DoH Fixes It",
     "blog.card6Desc": "Deep dive into Cloudflare/Akamai WAF blocks on naive HEAD requests, and how Range-GET fallback, credentials: 'omit', and DoH NXDOMAIN checks prevent false deletions.",
     "blog.card6Btn": "Read Guide →",
     "blog.card7Tag": "Dev Teams · 16 Ecosystems",
@@ -304,6 +309,7 @@ const BHM_I18N_DICT = {
     "guide.ctaDesc": "100% Free Health Audit · Zero Telemetry · Local MV3 Sandbox · 14-Day Money-Back Guarantee",
     "guide.ctaInstall": "Add to Chrome (Free)",
     "guide.ctaLifetime": "Get Lifetime Pro — $14.90",
+    "guide.ctaTeam": "5-Seat Team Pack ($39)",
     "guide.backBlog": "← Back to Engineering Guides",
 
     // Demo Sandbox
@@ -314,6 +320,7 @@ const BHM_I18N_DICT = {
     "demo.statDead": "Dead 404s Detected:",
     "demo.statEco": "16 Ecosystems Clustered:",
     "demo.statShielded": "Shielded Docs:",
+    "demo.row1Tag": "Original Clutter",
     "demo.ctaSuccess": "<strong>3.2s Audit Done:</strong> 142 real dead links isolated, 486 dev links clustered, 28 private docs shielded — with 1-click undo ready.",
     "demo.tabDead": "Dead Links (142)",
     "demo.tabEco": "16 Cloud Ecosystems (486)",
@@ -357,12 +364,12 @@ const BHM_I18N_DICT = {
     "nav.addChrome": "免费添加至 Chrome",
 
     // Hero Section
-    "hero.pill": "已正式上架 Google Chrome 官方商店 • Manifest V3 • 100% 本地纯离线运行",
+    "hero.pill": "已上架 Google Chrome 商店 • MV3 • 100% 本地离线",
     "hero.title": "秒级智能整理 1,000+ 书签。零 WAF 防火墙误杀 · 零云端隐私上传",
     "hero.subtitle": "专为开发者与重度知识工作者打造的隐私原生 Chrome 侧边栏扩展。通过 <strong>DNS-over-HTTPS</strong> 双阶段深度确诊彻底消灭 WAF 假死误杀，自动规整 <strong>16 大云平台与研发生态</strong>，并以<strong>同级锚点事务日志</strong>保障一键无损撤销。",
     "hero.ctaAdd": "添加至 Chrome — 免费全库健康体检",
     "hero.ctaGithub": "在 GitHub 关注开源 (MIT)",
-    "hero.ctaPricing": "获取终身 Pro 授权 — $14.90 (¥99)",
+    "hero.ctaPricing": "获取终身 Pro 授权 — $14.90 (约 ¥99)",
     "hero.microcopy": "无需注册账号 • 100% 浏览器本地沙箱运行 • 14 天无条件全额退款保证",
     "hero.proofLocal": "100% 本地沙箱运行",
     "hero.proofMit": "核心开源 (MIT 协议)",
@@ -395,7 +402,7 @@ const BHM_I18N_DICT = {
     "feat.desc": "探索构筑 BHM-PRO 极客工程品质的五大核心技术支柱，重新定义书签管理体验。",
     "feat.tab1Btn": "1. DoH 深度死链嗅探",
     "feat.tab2Btn": "2. 16 云平台与研发生态聚类",
-    "feat.tab3Btn": "3. 鉴权云端文档与工作空间沙箱隔离",
+    "feat.tab3Btn": "3. 鉴权云端文档隔离",
     "feat.tab4Btn": "4. 原子级镜像与撤销回退",
     "feat.tab5Btn": "5. Chrome 原生侧边栏工作流",
 
@@ -472,9 +479,9 @@ const BHM_I18N_DICT = {
     "price.ltdName": "Pro 终身买断版",
     "price.ltdStrike": "¥199",
     "price.ltdDesc": "包含免费版全部功能，专为极客与重度用户解锁无限制一键整理。",
-    "price.ltdCurrency": "¥",
+    "price.ltdCurrency": "约 ¥",
     "price.ltdAmount": "99",
-    "price.ltdPeriod": "($14.90 USD) / 一次买断永久有效",
+    "price.ltdPeriod": "($14.90 USD 结算) / 一次买断永久有效",
     "price.ltdPerk1": "<strong>无限制</strong>一键批量隔离与深度去重",
     "price.ltdPerk2": "<strong>16 大生态 + 受保护文件夹 + 自定义域名规则</strong>",
     "price.ltdPerk3": "<strong>私有鉴权云端文档</strong>智能安全隔离",
@@ -482,36 +489,37 @@ const BHM_I18N_DICT = {
     "price.ltdPerk5": "完整 SidePanel 控制中心与生态筛选胶囊",
     "price.ltdPerk6": "Ed25519 纯离线授权 (最多支持 3 台个人浏览器)",
     "price.ltdPerk7": "包含所有 v2.x 重磅新版本免费升级",
-    "price.ltdBtn": "获取终身 Pro — $14.90 (¥99)",
+    "price.ltdBtn": "获取终身 Pro — $14.90 (约 ¥99)",
     "price.ltdMicro": "早鸟首发特惠价 • 14 天无条件退款",
 
     "price.teamRibbon": "团队商用 · 差旅报销首选",
     "price.teamName": "团队 5 席畅享包",
     "price.teamDesc": "包含 Pro 终身版全部特权，专为研发团队协同与公司财务报销定制。",
-    "price.teamCurrency": "¥",
+    "price.teamCurrency": "约 ¥",
     "price.teamAmount": "269",
-    "price.teamPeriod": "($39 USD) / 5 个独立授权码",
+    "price.teamPeriod": "($39 USD 结算) / 5 个独立授权码",
     "price.teamPerk1": "<strong>5 个独立</strong>离线 Ed25519 商业授权码",
     "price.teamPerk2": "支持商业团队与企业工程部门合规使用",
     "price.teamPerk3": "即时开具含税商业发票/VAT 凭证便于报销",
     "price.teamPerk4": "优先邮件支持通道 & 定制团队专属生态规则",
     "price.teamPerk5": "包含 Pro 终身版所有高级特性与持续更新",
-    "price.teamBtn": "购买 5 席特惠包 — $39 (¥269)",
+    "price.teamBtn": "购买 5 席特惠包 — $39 (约 ¥269)",
     "price.teamMicro": "密钥与凭证即时下发 • 14 天退款保障",
 
     "price.washName": "30 天大扫除体验卡",
     "price.washDesc": "适合一次性大扫除海量积压旧书签，全面恢复目录整洁。",
-    "price.washCurrency": "¥",
+    "price.washCurrency": "约 ¥",
     "price.washAmount": "35",
-    "price.washPeriod": "($4.90 USD) / 30 天有效",
+    "price.washPeriod": "($4.90 USD 结算) / 30 天有效",
     "price.washPerk1": "<strong>500 个失效死链</strong>批量一键隔离回收配额",
     "price.washPerk2": "开启 DoH (DNS-over-HTTPS) 权威防误杀深度诊断",
     "price.washPerk3": "完整同级锚点原子级快照与事务回滚记录",
     "price.washPerk4": "Ed25519 数字许可证秒级自动下发",
-    "price.washBtn": "获取 30 天体验卡 (¥35 / $4.90)",
+    "price.washBtn": "获取 30 天体验卡 ($4.90 · 约 ¥35)",
 
     "price.singlePassText": "仅需临时项目大扫除？",
-    "price.singlePassLink": "获取 30 天大扫除体验卡 (¥35 / $4.90)",
+    "price.singlePassLink": "获取 30 天大扫除体验卡 ($4.90 · 约 ¥35)",
+    "price.singlePassScope": "含 30 天内最多 500 条死链批量清理配额（不含 16 大生态重构与自定义域名规则；如需全自动归类请选 Pro 终身版）。",
 
     "price.faqTitle": "方案定价与反订阅常见问题",
     "price.faq1Q": "为什么采用一次性付费而非按月订阅？",
@@ -526,7 +534,7 @@ const BHM_I18N_DICT = {
     // License Lookup
     "lookup.title": "已经购买？自助找回您的授权码",
     "lookup.desc": "找不到授权密钥邮件？输入购买时的 Gumroad 订单号与邮箱，系统将立即从边缘数据库中重新取回您的 Ed25519 密钥。",
-    "lookup.orderPlaceholder": "Gumroad 订单号 (例如 txn_...)",
+    "lookup.orderPlaceholder": "Gumroad 订单号 (例如 12345678 或 Sale ID)",
     "lookup.emailPlaceholder": "下单时填写的邮箱地址",
     "lookup.btn": "立即找回密钥",
 
@@ -541,7 +549,7 @@ const BHM_I18N_DICT = {
     "faq.a2": "许多主流网站（如 Cloudflare、Akamai 保护的站点）对普通 HEAD 探测默认返回 403 或 429 拦截码，容易被普通工具误判为失效。BHM-PRO 在 HEAD 异常后会回退执行不带 Cookie 的 Range: bytes=0-100 GET 复核（自动保护 401/403/429 防爬拦截，将 5xx 标为临时服务端故障，仅对 Range-GET 确认的 404/410 判死）；若遭遇网络超时或 DNS 连接异常，则立即通过 Cloudflare (1.1.1.1) DoH 查询核验是否真实注销（NXDOMAIN），极大避免误杀。",
 
     "faq.q3": "购买后如何激活我的 Pro 商业授权？",
-    "faq.a3": "通过 Gumroad 完成结算后，系统将自动基于非对称密码算法签发独立的 Ed25519 授权密钥。您将在页面上直接看到该密钥，同时也会收到一封包含密钥的确认邮件。在任何时候，您都可以使用本页面的「自助找回密钥」模块快速取回。复制该密钥粘贴至扩展 SidePanel 或全景大盘的授权输入框中，即可实现毫秒级脱机离线激活。",
+    "faq.a3": "通过 Gumroad 完成结算后，系统将自动基于非对称密码算法签发独立的 Ed25519 授权密钥。您将在页面上直接看到该密钥，同时也会收到一封包含密钥的确认邮件。在任何时候，您都可以使用本页面的「自助找回密钥」模块快速取回。打开 BHM-PRO 全景大盘进入第 5 个标签页（升级 Pro），粘贴密钥即可实现毫秒级脱机离线激活。",
 
     "faq.q4": "终身买断版可以在我的多台电脑和多个浏览器配置上使用吗？",
     "faq.a4": "<strong>可以！</strong>Pro 终身买断许可证支持在您个人名下拥有的 Mac、Windows、Linux 电脑上激活最多 <strong>3 台个人浏览器</strong>。如果您的研发团队需要 5 个独立席位或商业授权，推荐选择团队 5 席畅享包（$39 / ¥269）。",
@@ -579,10 +587,14 @@ const BHM_I18N_DICT = {
     "footer.merchant": "签约商户: Gumroad.com",
     "footer.copyright": "© 2026 Bookmark Health Master (BHM-PRO) by L.D. Studio. 保留所有权利。名义商户代管: Gumroad, Inc.",
     "footer.disclaimer": "Chrome 是 Google LLC 的注册商标。BHM-PRO 是专为 Google Chrome 打造的独立第三方浏览器扩展。",
+    "footer.mv3Quote": "“Manifest V3 代表了浏览器扩展平台最具深远意义的变革之一，通过强制声明式规则并消除远程托管代码，将用户隐私、安全与性能置于首位。”",
+    "footer.mv3Cite": "— Chrome 扩展安全架构指南（Google Chrome 开发者官方文档）",
+    "footer.aboutHtml": "<strong>关于 BHM-PRO：</strong>书签健康管家（Bookmark Health Master）是由 L.D. Studio 打造的开源核心、100% 本地优先浏览器扩展。我们专注构建尊重隐私的开发者效率工具，消除云端追踪、杜绝数据丢失，赋能全球知识工作者。",
+    "footer.aboutMeta": "<time datetime=\"2026-12-02\">首次发布：2026 年 11 月 10 日 · 最近更新：2026 年 12 月 2 日</time> · 版本 v2.2.0 (Chrome MV3)",
 
     // Blog Portal & Guides
-    "blog.metaTitle": "技术博客与深度指南 — 书签健康卫士 (BHM-PRO) 官方知识库",
-    "blog.metaDesc": "书签健康卫士 (BHM-PRO) 官方技术博客与工程指南：Chrome 404 死链清理、RFC 8484 DoH 诊断、16 大云端与开发生态聚类与本地优先架构。",
+    "blog.metaTitle": "技术博客与深度指南 — 书签健康管家 (BHM-PRO) 官方知识库",
+    "blog.metaDesc": "书签健康管家 (BHM-PRO) 官方技术博客与工程指南：Chrome 404 死链清理、Cloudflare DoH 诊断、16 大云端与开发生态聚类与本地优先架构。",
     "blog.heroTag": "技术博客 · 深度工程指南",
     "blog.heroTitle": "极客深度指南与浏览器底层架构解析",
     "blog.heroDesc": "深度教程、隐私架构拆解与算法原理解析，助您彻底掌控 Chrome 原生书签生态。",
@@ -613,9 +625,9 @@ const BHM_I18N_DICT = {
     "blog.card5Title": "为什么选择本地优先的 Raindrop.io 替代方案？零云端同步、零年费订阅",
     "blog.card5Desc": "硬核对比 Raindrop.io（$28/年云端订阅）与 BHM-PRO（$14.90 终身买断、100% 本地 MV3 沙箱、DoH 死链复核与原子级时光机回滚）。",
     "blog.card5Btn": "阅读指南 →",
-    "blog.card6Tag": "WAF 防误杀 · RFC 8484 DoH",
+    "blog.card6Tag": "WAF 防误杀 · Cloudflare DoH",
     "blog.card6ReadTime": "5 分钟精读",
-    "blog.card6Title": "为什么书签检测器在 Cloudflare 上会误报 404/403？RFC 8484 DoH 工程解药",
+    "blog.card6Title": "为什么书签检测器在 Cloudflare 上会误报 404/403？Cloudflare DoH 工程解药",
     "blog.card6Desc": "深度拆解 Cloudflare/Akamai WAF 拦截普通 HEAD 请求的根因，及双阶段 Range-GET + credentials: 'omit' + DoH NXDOMAIN 核验方案。",
     "blog.card6Btn": "阅读指南 →",
     "blog.card7Tag": "研发团队 · 16 大生态",
@@ -637,7 +649,8 @@ const BHM_I18N_DICT = {
     "guide.ctaTitle": "准备好在本地安全整理您的 Chrome 书签了吗？",
     "guide.ctaDesc": "100% 免费健康体检 · 零云端遥测 · 本地 MV3 沙箱 · 14 天全额退款保障",
     "guide.ctaInstall": "免费添加至 Chrome",
-    "guide.ctaLifetime": "获取终身 Pro — $14.90 (¥99)",
+    "guide.ctaLifetime": "获取终身 Pro — $14.90 (约 ¥99)",
+    "guide.ctaTeam": "5 席团队包 ($39 · 约 ¥269)",
     "guide.backBlog": "← 返回工程指南列表",
 
     // Demo Sandbox
@@ -648,6 +661,7 @@ const BHM_I18N_DICT = {
     "demo.statDead": "已揪出死链 (404/DoH):",
     "demo.statEco": "16 大生态智能归拢:",
     "demo.statShielded": "安全保护协同文档:",
+    "demo.row1Tag": "原始杂乱",
     "demo.ctaSuccess": "<strong>3.2 秒本地重构模拟完成！</strong> 揪出 142 个失效死链、物理聚类 486 个大厂生态、安全隔离 28 份协作文档，并已生成时光机无损快照。",
     "demo.tabDead": "失效死链 (142)",
     "demo.tabEco": "16 大云生态 (486)",
@@ -748,19 +762,19 @@ function applyLanguage(lang) {
   if (typeof document !== 'undefined') {
     if (isTerms) {
       document.title = (lang === 'zh')
-        ? "服务条款 (Terms of Service) - 书签健康卫士 (BHM-PRO)"
+        ? "服务条款 (Terms of Service) - 书签健康管家 (BHM-PRO)"
         : "Terms of Service - Bookmark Health Master (BHM-PRO)";
     } else if (isPrivacy) {
       document.title = (lang === 'zh')
-        ? "隐私政策 (Privacy Policy) - 书签健康卫士 (BHM-PRO)"
+        ? "隐私政策 (Privacy Policy) - 书签健康管家 (BHM-PRO)"
         : "Privacy Policy - Bookmark Health Master (BHM-PRO)";
     } else if (isRefund) {
       document.title = (lang === 'zh')
-        ? "退款政策 (Refund Policy) - 书签健康卫士 (BHM-PRO)"
+        ? "退款政策 (Refund Policy) - 书签健康管家 (BHM-PRO)"
         : "Refund Policy - Bookmark Health Master (BHM-PRO)";
     } else if (isBlog) {
       document.title = (lang === 'zh')
-        ? "技术博客与深度指南 — 书签健康卫士 (BHM-PRO) 官方知识库"
+        ? "技术博客与深度指南 — 书签健康管家 (BHM-PRO) 官方知识库"
         : "BHM-PRO Technical Blog & Engineering Guides — Zero 404s, 16 Cloud & Dev Ecosystems & Local-First";
     } else if (isHome && dict["meta.title"] && typeof document.title !== 'undefined') {
       document.title = dict["meta.title"];
@@ -772,20 +786,20 @@ function applyLanguage(lang) {
     if (metaDesc) {
       if (isTerms) {
         metaDesc.setAttribute('content', (lang === 'zh')
-          ? "书签健康卫士 (BHM-PRO) 官方服务条款：MIT 开源核心及 30 天单次清洗、终身买断版（3 台浏览器）与 5 席团队包 Ed25519 商业授权规范。"
+          ? "书签健康管家 (BHM-PRO) 官方服务条款：MIT 开源核心及 30 天单次清洗、终身买断版（3 台浏览器）与 5 席团队包 Ed25519 商业授权规范。"
           : "BHM-PRO Terms of Service: MIT open-core and commercial Ed25519 licensing for Single Wash, Lifetime Pro (3 browsers), and 5-Seat Team Pack via Gumroad.");
       } else if (isPrivacy) {
         metaDesc.setAttribute('content', (lang === 'zh')
-          ? "书签健康卫士 (BHM-PRO) 隐私政策：100% 本地 Chrome MV3 沙箱、扩展零遥测、RFC 1918 内网熔断与纯离线 Ed25519 密钥验真承诺。"
+          ? "书签健康管家 (BHM-PRO) 隐私政策：100% 本地 Chrome MV3 沙箱、扩展零遥测、RFC 1918 内网熔断与纯离线 Ed25519 密钥验真承诺。"
           : "BHM-PRO Privacy Policy: 100% local Chrome MV3 sandbox with zero extension telemetry, RFC 1918 intranet shielding, and offline Ed25519 key verification.");
       } else if (isRefund) {
         metaDesc.setAttribute('content', (lang === 'zh')
-          ? "书签健康卫士 (BHM-PRO) 14 天 100% 全额退款保障政策：涵盖单次清洗卡 ($4.90)、终身版 ($14.90) 与 5 席团队包 ($39)，由 Gumroad 处理。"
+          ? "书签健康管家 (BHM-PRO) 14 天 100% 全额退款保障政策：涵盖单次清洗卡 ($4.90)、终身版 ($14.90) 与 5 席团队包 ($39)，由 Gumroad 处理。"
           : "BHM-PRO 14-day 100% money-back guarantee refund policy covering Single Wash ($4.90), Pro Lifetime ($14.90), and 5-Seat Team Pack ($39) via Gumroad.");
       } else if (isBlog) {
         metaDesc.setAttribute('content', (lang === 'zh')
-          ? "书签健康卫士 (BHM-PRO) 官方技术博客与工程指南：Chrome 404 死链清理、RFC 8484 DoH 诊断、16 大云端与开发生态聚类与本地优先架构。"
-          : "Engineering guides for Bookmark Health Master (BHM-PRO): Chrome 404 dead link cleanup, RFC 8484 DoH diagnostics, 16 ecosystems, and local-first privacy.");
+          ? "书签健康管家 (BHM-PRO) 官方技术博客与工程指南：Chrome 404 死链清理、Cloudflare DoH 诊断、16 大云端与开发生态聚类与本地优先架构。"
+          : "Engineering guides for Bookmark Health Master (BHM-PRO): Chrome 404 dead link cleanup, Cloudflare DoH diagnostics, 16 ecosystems, and local-first privacy.");
       } else if (isHome && dict["meta.description"]) {
         metaDesc.setAttribute('content', dict["meta.description"]);
       }
