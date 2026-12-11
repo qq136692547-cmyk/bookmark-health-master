@@ -40,6 +40,8 @@
 | 10 | `/raindrop-alternative-local-first` | `raindrop-alternative-local-first.html` | **SEO/GEO Guide 5**: Local-first comparison vs Raindrop.io (`$28/yr` cloud SaaS vs `$14.90` Lifetime Pro) + **3 visible `FAQPage` Q&As** matching JSON-LD. |
 | 11 | `/fix-cloudflare-403-bookmark-checkers` | `fix-cloudflare-403-bookmark-checkers.html` | **SEO/GEO Guide 6**: Engineering breakdown of Cloudflare/Akamai 403/429 false positives and BHM-PRO's `Range: bytes=0-100` + `credentials: 'omit'` + RFC 8484 DoH pipeline + **3 visible `FAQPage` Q&As** matching JSON-LD. |
 | 12 | `/chrome-bookmarks-for-developers` | `chrome-bookmarks-for-developers.html` | **SEO/GEO Guide 7**: Team blueprint for 16 Cloud & Dev Ecosystems, Auth-Gated Cloud Docs isolation (Notion, Figma, Google Docs, Lark/Feishu), and `$39` 5-Seat Team Pack + **3 visible `FAQPage` Q&As** matching JSON-LD. |
+| 13 | `/best-chrome-bookmark-managers-2027` | `best-chrome-bookmark-managers-2027.html` | **BOFU Commercial Roundup**: 2027 side-by-side comparison of BHM-PRO, Raindrop.io, Pinboard, SuperSorter, and Chrome Built-In + **3 visible `FAQPage` Q&As** matching JSON-LD. |
+| — | `404` (`noindex`) | `404.html` | **Non-Indexable Error Route**: Returns genuine HTTP `404` for unknown paths (eliminating soft-404 home fallback). |
 
 ### Meta Description & Heading Rules
 

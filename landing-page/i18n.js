@@ -7,7 +7,7 @@
 const BHM_I18N_DICT = {
   en: {
     // Meta & Head
-    "meta.title": "Bookmark Health Master (BHM-PRO) — Zero 404s. Zero Telemetry. 100% Local.",
+    "meta.title": "BHM-PRO — Local Chrome Bookmark Cleaner & Organizer",
     "meta.description": "Clean 1,000+ Chrome bookmarks locally with zero telemetry. Dual-stage DoH anti-403 diagnostics, 16 cloud ecosystems clustering, and atomic rollback.",
 
     // Navbar
@@ -215,6 +215,11 @@ const BHM_I18N_DICT = {
 
     "faq.q5": "What is your refund policy?",
     "faq.a5": "We provide a <strong>14-day 100% money-back guarantee</strong> on all paid plans. If you are not satisfied for any reason, email us at <a href=\"mailto:bhm@geoscore.help\" class=\"faq-note\">bhm@geoscore.help</a> with your Gumroad Order ID, and your payment will be refunded immediately without friction.",
+
+    // Engineering Guides Hub (index.html)
+    "guidesHub.title": "Engineering Guides & 2027 Benchmarks",
+    "guidesHub.desc": "Deep dives on Cloudflare 403 anti-false-positive probing, 16-ecosystem clustering, local-first privacy, and atomic bookmark rollback.",
+    "guidesHub.viewAll": "Browse All Engineering Guides →",
 
     // Footer
     "footer.brandDesc": "The privacy-first Chrome extension that resurrects broken bookmarks, clusters tech ecosystems, and guarantees zero data leakage.",
@@ -556,6 +561,11 @@ const BHM_I18N_DICT = {
 
     "faq.q5": "你们的退款保障政策是怎样的？",
     "faq.a5": "我们为所有付费方案提供 <strong>14 天内 100% 无条件全额退款承诺</strong>。如果您在体验后有任何不满意，只需发送邮件至 <a href=\"mailto:bhm@geoscore.help\" class=\"faq-note\">bhm@geoscore.help</a> 并附上您的 Gumroad 订单号，我们将在审核后极速原路全额退款，没有任何推诿或繁琐借口。",
+
+    // Engineering Guides Hub (index.html)
+    "guidesHub.title": "工程指南与 2027 对比评测",
+    "guidesHub.desc": "深度拆解 Cloudflare 403 防误杀探针、16 大生态自动归拢、纯本地隐私架构与同级锚点原子级回滚。",
+    "guidesHub.viewAll": "浏览全部技术博客与指南 →",
 
     // Footer
     "footer.brandDesc": "守护隐私的 Chrome 原生扩展。深度体检复活死链、归拢全球 16 大云端与开发生态，100% 本地运行坚决捍卫数据隐私。",

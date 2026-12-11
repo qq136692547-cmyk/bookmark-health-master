@@ -13,7 +13,7 @@
 
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Backup &amp; Restore Chrome Bookmarks Safely (Atomic Undo Time-Machine)</title>
+  <title>Backup &amp; Restore Chrome Bookmarks Safely (Atomic Undo)</title>
   <meta name="description" content="Back up and restore Chrome bookmarks safely with Netscape HTML exports, sibling-anchor MoveJournal tracking, and 1-click lossless atomic rollback.">
   <meta name="keywords" content="backup chrome bookmarks before cleaning, undo deleted bookmark folder chrome, recover accidentally deleted bookmarks, time machine bookmark backup">
   <link rel="canonical" href="https://bhm.geoscore.help/export-backup-chrome-bookmarks">
@@ -177,24 +177,108 @@
     <section class="guide-card spotlight-panel">
       <h2>Sibling-Anchor Index Tracking Architecture</h2>
       <p>
-        Traditional cleaners simply delete URLs. If you make a mistake, there is no undo button in Chrome's native bookmark manager.
+        Traditional cleaners and bulk bookmark organizers execute live tree mutations inside Chrome without transaction safety. Once Chrome Sync propagates a mis-sorted folder or accidental deletion across devices, Chrome's native Bookmark Manager offers no multi-step undo log or automated structural snapshot.
       </p>
       <p>
-        <strong>BHM-PRO's Move Journal Engine:</strong> Before every single batch quarantine or reorganization action, BHM-PRO records an append-only Move Journal in local storage (<code>chrome.storage.local</code>) capturing:
+        <strong>BHM-PRO's Safety Engine (<code>core/safety.js</code>):</strong> Every single batch quarantine, deduplication pass, or 16-ecosystem clustering run writes both a universal Netscape HTML pre-action backup (<code>bhm_snapshots</code>, up to 10 rolling snapshots) and an append-only Move Journal (<code>bhm_journals</code>, up to 25 journals) strictly inside private local extension storage (<code>chrome.storage.local</code>, zero cloud uploads), capturing:
       </p>
       <ul>
-        <li>Exact original parent folder ID and title hierarchy.</li>
-        <li>Original numeric index within that folder.</li>
-        <li>Restoration order sorted ascending by original index to prevent index-shift corruption.</li>
-        <li>Full Netscape HTML offline export ready for universal browser import.</li>
+        <li>Exact original parent folder ID (<code>oldParentId</code>), created temporary folder IDs (<code>createdFolderIds</code>), and title hierarchy.</li>
+        <li>Original numeric index (<code>oldIndex</code>) plus adjacent sibling anchors (<code>prevSiblingId</code> and <code>nextSiblingId</code>) within each source folder.</li>
+        <li>Cross-tab concurrency guard powered by <code>navigator.locks.request("bhm_journal")</code> (Web Locks API) and an in-process Promise queue so overlapping events never corrupt journal entries.</li>
+        <li>A controlled <code>50ms</code> micro-batch move throttle designed to keep Google Chrome Cloud Sync consistent without generating duplicate bookmark nodes.</li>
+        <li>Ascending-index restoration order so moving an item back into slot <code>#0</code> never shifts slot <code>#1</code> or <code>#2</code> out of place.</li>
       </ul>
     </section>
 
     <section class="guide-card spotlight-panel reveal-section">
-      <h2>1-Click Lossless In-Place Rollback</h2>
+      <h2>Chrome Manual HTML Export vs. BHM-PRO Atomic Time-Machine</h2>
       <p>
-        Made a mistake or changed your mind? Simply navigate to Tab 4 (Time Machine Snapshots) and click <strong>Rollback</strong>. With a single click, every moved bookmark is transported back to its exact original slot in ascending index order without generating duplicate folders.
+        Exporting Chrome bookmarks manually from <code>chrome://bookmarks</code> is essential for cold archiving, but it cannot surgically undo a reorganization inside existing folders without creating duplicates.
       </p>
+      <div class="guide-table-wrap">
+        <table class="guide-table">
+          <thead>
+            <tr>
+              <th>Recovery Dimension</th>
+              <th>Manual Chrome HTML Export &amp; Re-Import</th>
+              <th>BHM-PRO Move Journal + HTML Snapshot</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Folder Hierarchy on Restore</strong></td>
+              <td>Re-importing creates an extra <code>Imported</code> folder with duplicate copies alongside modified folders</td>
+              <td>Moves bookmarks back to exact original <code>oldParentId</code> and <code>oldIndex</code> in-place</td>
+            </tr>
+            <tr>
+              <td><strong>Index-Shift Prevention</strong></td>
+              <td>Manual drag-and-drop easily loses sibling ordering across 500+ items</td>
+              <td>Restores in ascending index sequence using <code>prevSiblingId</code> / <code>nextSiblingId</code> anchors</td>
+            </tr>
+            <tr>
+              <td><strong>Pre-Cleanup Protection</strong></td>
+              <td>Requires remembering to export manually before every cleanup run</td>
+              <td>Mandatory pre-action Netscape HTML backup + automatic journal entry in <code>chrome.storage.local</code></td>
+            </tr>
+            <tr>
+              <td><strong>Chrome Sync Stability</strong></td>
+              <td>Large multi-folder imports can collide with background sync states</td>
+              <td>Protected by <code>Web Locks</code> mutex and <code>50ms</code> move throttling</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="guide-card spotlight-panel reveal-section">
+      <h2>3-Step Checklist Before Cleaning 1,000+ Chrome Bookmarks</h2>
+      <ol>
+        <li><strong>Export Your Baseline Netscape HTML File:</strong> Run an initial audit in BHM-PRO to inspect suspected 404s (validated via <a href="/fix-cloudflare-403-bookmark-checkers">Range-GET + Cloudflare DoH</a>) and download the universal Netscape HTML snapshot onto your local drive.</li>
+        <li><strong>Isolate Auth-Gated &amp; Intranet Routes First:</strong> Keep Protected Folder Whitelists active and confirm Notion, Figma, Google Docs, and RFC 1918 intranet routes are shielded before moving links to Quarantine.</li>
+        <li><strong>1-Click Lossless In-Place Rollback Anytime:</strong> Made a mistake or changed your mind after reorganizing? Simply navigate to Tab 4 (Time Machine Snapshots) and click <strong>Rollback</strong>. With a single click, every moved bookmark is transported back to its exact original slot in ascending index order without generating duplicate folders.</li>
+      </ol>
+    </section>
+
+    <section class="guide-card spotlight-panel reveal-section">
+      <h2>Related Engineering Guides</h2>
+      <div class="related-guides-grid">
+        <a href="/best-chrome-bookmark-managers-2027" class="related-guide-card">
+          <span class="related-guide-tag">2027 Roundup</span>
+          <span class="related-guide-title">Best Chrome Bookmark Managers &amp; Cleaners</span>
+          <span class="related-guide-desc">Compare BHM-PRO, Raindrop.io, Pinboard, SuperSorter, and Chrome native tools.</span>
+        </a>
+        <a href="/clean-dead-chrome-bookmarks" class="related-guide-card">
+          <span class="related-guide-tag">404 Cleanup</span>
+          <span class="related-guide-title">Clean Dead &amp; Broken Chrome Bookmarks</span>
+          <span class="related-guide-desc">Safely isolate dead 404/410 and NXDOMAIN bookmarks into Quarantine.</span>
+        </a>
+        <a href="/fix-cloudflare-403-bookmark-checkers" class="related-guide-card">
+          <span class="related-guide-tag">Anti-WAF Probing</span>
+          <span class="related-guide-title">Fix Cloudflare 403 False Positives</span>
+          <span class="related-guide-desc">Why bare HEAD probes fail behind WAFs and how Range-GET + DoH prevents misreads.</span>
+        </a>
+        <a href="/organize-developer-bookmarks" class="related-guide-card">
+          <span class="related-guide-tag">16 Ecosystems</span>
+          <span class="related-guide-title">Chrome Bookmark Organizer for Engineers</span>
+          <span class="related-guide-desc">Group AWS, Google Cloud, Microsoft/GitHub, and OpenAI links automatically.</span>
+        </a>
+        <a href="/local-first-bookmark-manager" class="related-guide-card">
+          <span class="related-guide-tag">Zero Telemetry</span>
+          <span class="related-guide-title">Local-First Privacy Architecture</span>
+          <span class="related-guide-desc">Run diagnostics inside Chrome MV3 without external bookmark storage.</span>
+        </a>
+        <a href="/raindrop-alternative-local-first" class="related-guide-card">
+          <span class="related-guide-tag">1v1 Comparison</span>
+          <span class="related-guide-title">Local-First Raindrop.io Alternative</span>
+          <span class="related-guide-desc">Import Netscape HTML from Raindrop into local Chrome management.</span>
+        </a>
+        <a href="/chrome-bookmarks-for-developers" class="related-guide-card">
+          <span class="related-guide-tag">Team Blueprint</span>
+          <span class="related-guide-title">Chrome Bookmarks for Cloud &amp; Dev Teams</span>
+          <span class="related-guide-desc">Standardize 5-seat engineering libraries with $39 Team Pack &amp; VAT invoices.</span>
+        </a>
+      </div>
     </section>
 
     <section class="guide-cta-box spotlight-panel reveal-section">

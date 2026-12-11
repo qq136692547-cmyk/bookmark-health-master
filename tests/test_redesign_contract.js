@@ -17,7 +17,8 @@ const HTML_FILES = [
   'export-backup-chrome-bookmarks.html',
   'raindrop-alternative-local-first.html',
   'fix-cloudflare-403-bookmark-checkers.html',
-  'chrome-bookmarks-for-developers.html'
+  'chrome-bookmarks-for-developers.html',
+  'best-chrome-bookmark-managers-2027.html'
 ];
 
 const GUIDE_FILES = [
@@ -27,14 +28,16 @@ const GUIDE_FILES = [
   'export-backup-chrome-bookmarks.html',
   'raindrop-alternative-local-first.html',
   'fix-cloudflare-403-bookmark-checkers.html',
-  'chrome-bookmarks-for-developers.html'
+  'chrome-bookmarks-for-developers.html',
+  'best-chrome-bookmark-managers-2027.html'
 ];
 
 const FAQ_PAGES = [
   'blog.html',
   'chrome-bookmarks-for-developers.html',
   'fix-cloudflare-403-bookmark-checkers.html',
-  'raindrop-alternative-local-first.html'
+  'raindrop-alternative-local-first.html',
+  'best-chrome-bookmark-managers-2027.html'
 ];
 
 const LEGAL_FILES = ['privacy.html', 'terms.html', 'refund.html'];
@@ -181,12 +184,14 @@ console.log('================================================================');
 console.log('   BHM-PRO REDESIGN CONTRACT & COMPLIANCE TEST SUITE (M5)');
 console.log('================================================================');
 
-const discoveredHtml = fs.readdirSync(LANDING_DIR).filter(f => f.endsWith('.html')).sort();
+const discoveredHtml = fs.readdirSync(LANDING_DIR).filter(f => f.endsWith('.html') && f !== '404.html').sort();
 assert.deepStrictEqual(
   discoveredHtml,
   [...HTML_FILES].sort(),
-  `Expected exact 12 HTML pages in landing-page/, found: ${discoveredHtml.join(', ')}`
+  `Expected exact ${HTML_FILES.length} indexable HTML pages in landing-page/, found: ${discoveredHtml.join(', ')}`
 );
+const error404Html = readText(path.join(LANDING_DIR, '404.html'));
+assert(/noindex/i.test(error404Html), '404.html must include noindex robots meta tag');
 
 const htmlContents = {};
 for (const file of HTML_FILES) {
@@ -314,6 +319,7 @@ runCheck(3, 'Zero UI emojis/pictographs and zero inline style="..." across HTML,
 
   const targets = [
     ...HTML_FILES.map(f => ({ name: f, text: htmlContents[f] })),
+    { name: '404.html', text: error404Html },
     { name: 'styles.css', text: stylesCss },
     { name: 'app.js', text: appJs },
     { name: 'i18n.js', text: i18nJs }

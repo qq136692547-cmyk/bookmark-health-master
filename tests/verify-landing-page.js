@@ -52,14 +52,20 @@ const files = [
   'export-backup-chrome-bookmarks.html',
   'raindrop-alternative-local-first.html',
   'fix-cloudflare-403-bookmark-checkers.html',
-  'chrome-bookmarks-for-developers.html'
+  'chrome-bookmarks-for-developers.html',
+  'best-chrome-bookmark-managers-2027.html'
 ];
 
-const discoveredHtmlFiles = fs.readdirSync(dir).filter(f => f.endsWith('.html')).sort();
+const discoveredHtmlFiles = fs.readdirSync(dir).filter(f => f.endsWith('.html') && f !== '404.html').sort();
 assert(
   JSON.stringify(discoveredHtmlFiles) === JSON.stringify([...files].sort()),
   `All HTML files in landing-page/ must be covered (${discoveredHtmlFiles.length} discovered vs ${files.length} configured)`
 );
+
+const error404Path = path.join(dir, '404.html');
+assert(fs.existsSync(error404Path), 'landing-page/404.html must exist to prevent soft-404 fallbacks');
+const error404Content = fs.readFileSync(error404Path, 'utf8');
+assert(/noindex/i.test(error404Content) && /<h1\b/i.test(error404Content) && error404Content.includes('styles.css') && hasStrictGa4HostIsolation(error404Content), '404.html must be noindex, have single h1, styles.css, and host-isolated GA4');
 
 let totalErrors = 0;
 
@@ -355,7 +361,8 @@ for (const articleFile of [
   'export-backup-chrome-bookmarks.html',
   'raindrop-alternative-local-first.html',
   'fix-cloudflare-403-bookmark-checkers.html',
-  'chrome-bookmarks-for-developers.html'
+  'chrome-bookmarks-for-developers.html',
+  'best-chrome-bookmark-managers-2027.html'
 ]) {
   const nodes = flattenGraph(parsedJsonLdByFile.get(articleFile) || []);
   const art = nodes.find(n => n['@type'] === 'Article');
@@ -687,6 +694,7 @@ async function runLiveTests() {
       { route: '/raindrop-alternative-local-first', isHtml: true, mustInclude: ['1.1.1.1'], mustExclude: ['8.8.8.8', 'Vercel'] },
       { route: '/fix-cloudflare-403-bookmark-checkers', isHtml: true, mustInclude: ['bytes=0-100'], mustExclude: ['bytes=0-0', '8.8.8.8'] },
       { route: '/chrome-bookmarks-for-developers', isHtml: true, mustInclude: ['16 Cloud'], mustExclude: ['Docker', 'Vercel'] },
+      { route: '/best-chrome-bookmark-managers-2027', isHtml: true, mustInclude: ['2027', 'Raindrop.io', 'BHM-PRO Core Architecture Team'], mustExclude: ['8.8.8.8', 'Docker', 'Vercel'] },
       { route: '/app.js', mustInclude: ["if (PRIMARY_PAYMENT === 'paddle')"], mustExclude: [] },
       { route: '/i18n.js', mustInclude: ['chrome.storage.local'], mustExclude: ['IndexedDB', 'cryptographic delta'] },
       { route: '/llms.txt', mustInclude: ['10 items'], mustExclude: ['20 items', '8.8.8.8', 'Docker', 'Vercel'] },
@@ -728,7 +736,15 @@ async function runLiveTests() {
       }
     }
 
-    // E: Social Preview Image
+    // E: Custom 404 Non-Soft-404 Probe & Social Preview Image
+    const notFoundProbe = await makeProxyReq('https://bhm.geoscore.help/bhm-nonexistent-404-probe');
+    if (notFoundProbe.statusCode === 404 && notFoundProbe.body.includes('Route Not Found')) {
+      console.log(`  ✓ [PASS] Live 404 route (/bhm-nonexistent-404-probe) returned genuine HTTP 404 (zero soft-404)`);
+    } else {
+      console.error(`  ❌ [FAIL] Live 404 route returned HTTP ${notFoundProbe.statusCode} instead of 404`);
+      totalErrors++;
+    }
+
     const img = await makeProxyReq('https://bhm.geoscore.help/assets/twitter-card.png', { method: 'HEAD' });
     if (img.statusCode === 200 && img.headers['content-type'] === 'image/png') {
       console.log(`  ✓ [PASS] Social preview image (assets/twitter-card.png) returned HTTP 200 with image/png`);

@@ -2755,6 +2755,108 @@ html[lang="zh-CN"] .guide-lang-banner {
   max-width: 100%;
 }
 
+.related-guides-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 14px;
+  margin-top: 16px;
+}
+
+.related-guide-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 16px;
+  background: var(--bg-recessed);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--r-ctrl);
+  text-decoration: none;
+  transition: border-color 0.18s var(--ease-ui), background-color 0.18s var(--ease-ui);
+}
+
+.related-guide-card:hover {
+  border-color: var(--accent-border);
+  background: var(--bg-elevated);
+}
+
+.related-guide-tag {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.related-guide-title {
+  font-family: var(--font-display);
+  font-size: 14.5px;
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--text-primary);
+}
+
+.related-guide-desc {
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+
+.guides-hub-cta-row {
+  margin-top: 24px;
+  display: flex;
+  justify-content: center;
+}
+
+.error-404-section {
+  padding: 72px 0 84px;
+}
+
+.error-404-panel {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 36px 28px;
+  background: var(--bg-panel);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--r-panel);
+  text-align: center;
+}
+
+.error-404-code {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  color: #FCA5A5;
+  background: var(--sem-dead-bg);
+  border: 1px solid rgba(239, 68, 68, 0.35);
+  border-radius: var(--r-chip);
+  padding: 4px 10px;
+  margin-bottom: 16px;
+}
+
+.error-404-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 3vw, 2.25rem);
+  font-weight: 800;
+  color: var(--text-primary);
+  margin-bottom: 12px;
+}
+
+.error-404-desc {
+  font-size: 15px;
+  line-height: 1.65;
+  color: var(--text-secondary);
+  margin-bottom: 24px;
+}
+
+.error-404-actions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
 /* ==========================================================================
    Legal Documents & Bilingual Mode Switcher
    ========================================================================== */
