@@ -37,9 +37,14 @@
       "limit": "5 independent offline Ed25519 keys, commercial & engineering team use, instant VAT invoice, priority support"
     }
   },
+  "guides": {
+    "bofuComparison2027": "https://bhm.geoscore.help/best-chrome-bookmark-managers-2027",
+    "dohAnti403": "https://bhm.geoscore.help/fix-cloudflare-403-bookmark-checkers",
+    "backupAtomicUndo": "https://bhm.geoscore.help/export-backup-chrome-bookmarks"
+  },
   "contact": {
     "supportEmail": "bhm@geoscore.help",
     "refundPolicy": "14-Day 100% Money-Back Guarantee, no questions asked"
   },
-  "updatedAt": "2026-12-02"
+  "updatedAt": "2026-12-11"
 }
